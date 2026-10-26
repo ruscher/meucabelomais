@@ -1,6 +1,6 @@
 # Briefing e direção
 
-## Estado encontrado
+## Estado encontrado (primeira versão)
 
 - Repositório Git sem commits, em `main`, com a pasta `material/` não rastreada.
 - Master localizado em `material/logo-meu-cabelo-mais.svg` e copiado sem alteração para `assets/brand/source/logo-meu-cabelo-mais.svg`.
@@ -12,6 +12,10 @@
 - Ferramentas disponíveis: Node 24, npm 12, ImageMagick, librsvg, Blender e Python. Inkscape não está instalado. O wrapper Chromium do sistema está quebrado; a validação web usa Chromium do Playwright.
 - A renderização intrínseca foi comparada entre Chromium 141 e librsvg em canvas equivalente: RMSE normalizado `0,01637`; não houve clipping ou perda de texto visível. As diferenças residuais são de antialiasing/renderização tipográfica.
 
+## Evolução 2.0
+
+A segunda etapa partiu do repositório publicado (24 mockups, manual e deck em PDF) e priorizou qualidade sobre volume: wordmark em curvas, correção da versão para fundo escuro, renders 3D com o logotipo vetorial real, manual e apresentação reconstruídos a partir de um conteúdo único, e um showroom pré-renderizado. Inkscape continua ausente; as curvas foram geradas com Chromium + fontTools. Blender 5.2 (Cycles, GPU AMD via HIP) passou a renderizar as cenas.
+
 ## Premissas
 
 O tipo de operação não foi confirmado. “Meu Cabelo Mais Ltda.”, o CNPJ `69.781.073/0001-64` e o domínio `meucabelomais.com.br` foram informados em `material/info.txt`; telefone, e-mail, endereço, profissionais, serviços e credenciais não foram fornecidos.
@@ -22,7 +26,7 @@ O tipo de operação não foi confirmado. “Meu Cabelo Mais Ltda.”, o CNPJ `6
 
 A referência cromática está arquivada em `assets/brand/audit/palette/referencia-produtos.jpg`. Ela orienta apenas temperatura, contraste e proporção de cor; marca, layout, textos e elementos próprios do produto fotografado não são reproduzidos.
 
-As imagens-base de fachada, recepção, embalagens e retrato foram geradas por IA para este projeto, sem marcas ou textos. O logotipo verdadeiro é aplicado em composição posterior. As demais cenas são composições vetoriais autorais.
+As imagens-base de fachada, recepção e retrato foram geradas por IA para este projeto, sem marcas ou textos; o logotipo verdadeiro entra depois, como letras 3D renderizadas a partir do SVG. As demais cenas são renders 3D originais (Blender) ou peças gráficas compostas com os vetores do kit. A base de embalagens gerada por IA deixou de ser usada.
 
 ## Referências estudadas
 

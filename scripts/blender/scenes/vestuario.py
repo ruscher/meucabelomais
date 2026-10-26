@@ -193,7 +193,7 @@ def pouch_mesh(name, w=0.24, d=0.095, h=0.15, top_d=0.022, step=0.006):
     return obj
 
 
-def simulate_cloth(obj, frames=45, pressure=3.0, mass=0.3, stiffness=25, bending=4.0, shrink=0.0, floor=None, pin_group=None):
+def simulate_cloth(obj, frames=45, pressure=3.0, mass=0.3, stiffness=25, bending=4.0, shrink=0.0, floor=None, pin_group=None, rest_key=None):
     scene = bpy.context.scene
     mod = obj.modifiers.new("tecido", "CLOTH")
     st = mod.settings
@@ -208,6 +208,9 @@ def simulate_cloth(obj, frames=45, pressure=3.0, mass=0.3, stiffness=25, bending
     st.shrink_min = shrink
     if pin_group:
         st.vertex_group_mass = pin_group
+        st.pin_stiffness = 1.0
+    if rest_key:
+        st.rest_shape_key = obj.data.shape_keys.key_blocks[rest_key]
     mod.collision_settings.distance_min = 0.0015
     mod.collision_settings.use_self_collision = False
     if floor is not None:
@@ -218,9 +221,14 @@ def simulate_cloth(obj, frames=45, pressure=3.0, mass=0.3, stiffness=25, bending
     scene.frame_start, scene.frame_end = 1, frames
     for f in range(1, frames + 1):
         scene.frame_set(f)
-    bpy.context.view_layer.objects.active = obj
-    obj.select_set(True)
-    bpy.ops.object.modifier_apply(modifier=mod.name)
+    # Congela o resultado em malha nova (modifier_apply não aceita malha com shape keys).
+    dg = bpy.context.evaluated_depsgraph_get()
+    baked = bpy.data.meshes.new_from_object(obj.evaluated_get(dg))
+    old = obj.data
+    obj.modifiers.remove(mod)
+    obj.data = baked
+    if old.users == 0:
+        bpy.data.meshes.remove(old)
     scene.frame_set(1)
     return obj
 
@@ -373,8 +381,21 @@ def apron_mesh(name, top_w=0.26, skirt_w=0.60, bib_h=0.27, length=0.84, step=0.0
         if abs(c.x) > half(d):
             dead.append(f)
     bmesh.ops.delete(bm, geom=dead, context="FACES")
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context="VERTS")
+    # Borda lisa: vértices do contorno lateral vão exatamente para a curva do molde.
+    for v in bm.verts:
+        if v.is_boundary:
+            d = length / 2 - v.co.y
+            if abs(v.co.x) > top_w / 2 - 0.004 and d > 0.002:
+                v.co.x = math.copysign(half(d), v.co.x)
     bm.to_mesh(me)
     bm.free()
+    # UV métrica refeita após o ajuste da borda.
+    uv = me.uv_layers[0]
+    for poly in me.polygons:
+        for li in poly.loop_indices:
+            c = me.vertices[me.loops[li].vertex_index].co
+            uv.data[li].uv = (c.x + W / 2, c.y + length / 2)
     return obj
 
 
@@ -434,18 +455,23 @@ def uniforme():
     bpy.context.view_layer.objects.active = apron
     apron.select_set(True)
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-    # Inclina o pano para fora na base: ao cair, encosta na parede e forma dobras.
-    for v in apron.data.vertices:
-        d = bib_top - v.co.z
-        v.co.y = hang_y - 0.10 * (d / L) ** 1.2
     pins = apron.vertex_groups.new(name="pinos")
     corners = [v.index for v in apron.data.vertices if v.co.z > bib_top - 0.012 and abs(abs(v.co.x) - 0.12) < 0.016]
-    top_edge = [v.index for v in apron.data.vertices if v.co.z > bib_top - 0.004]
     pins.add(corners, 1.0, "REPLACE")
-    pins.add([i for i in top_edge if i not in corners], 0.35, "REPLACE")
+    # Forma de repouso = molde plano (Basis). Forma inicial (shape key): a alça puxa os cantos do peito
+    # para dentro e o pano parte inclinado para fora; ao assentar, o tecido forma dobras diagonais.
+    apron.shape_key_add(name="Basis")
+    key = apron.shape_key_add(name="pendurado")
+    for i, v in enumerate(apron.data.vertices):
+        d = bib_top - v.co.z
+        gather = 0.3 * max(0.0, 1 - d / 0.3) ** 1.3
+        key.data[i].co.x = v.co.x * (1 - gather)
+        key.data[i].co.y = hang_y - 0.10 * (d / L) ** 1.2 - 0.012 * math.sin(v.co.x * 23)
+        key.data[i].co.z = v.co.z
+    key.value = 1.0
     wall_obj.modifiers.new("colisao", "COLLISION")
     wall_obj.collision.thickness_outer = 0.002
-    simulate_cloth(apron, frames=70, pressure=0.0, mass=0.012, stiffness=40, bending=1.2, floor=None, pin_group="pinos")
+    simulate_cloth(apron, frames=90, pressure=0.0, mass=0.012, stiffness=40, bending=1.2, floor=None, pin_group="pinos", rest_key="Basis")
     sub = apron.modifiers.new("subdiv", "SUBSURF")
     sub.levels = sub.render_levels = 3
     bpy.context.view_layer.objects.active = apron
@@ -454,7 +480,7 @@ def uniforme():
     sol.thickness = 0.0009
     sol.offset = 1.0
 
-    maps = la.embroidery_maps("bordado-avental", height_mm=70, px_per_mm=30, thread_mm=0.36)
+    maps = la.embroidery_maps("bordado-avental", height_mm=80, px_per_mm=30, thread_mm=0.36)
     Wm, Hm = maps["size_mm"]
     W_uv = 0.62
     lc = (W_uv / 2, L - 0.115)
@@ -474,8 +500,8 @@ def uniforme():
     peg_c = Vector((0.0, wall_y - 0.02 - 0.05, rail_z))
     r = 0.011 + 0.0012
     for side in (-1, 1):
-        cand = co[(np.abs(co[:, 0] - side * 0.12) < 0.012) & (co[:, 2] > co[:, 2].max() - 0.012)]
-        corner = Vector(cand[np.argmax(cand[:, 2])]) + Vector((0, -0.001, -0.004))
+        cand = co[(side * co[:, 0] > 0) & (co[:, 2] > co[:, 2].max() - 0.015)]
+        corner = Vector(cand[np.argmax(side * cand[:, 0])]) + Vector((-side * 0.006, -0.001, -0.004))
         top = peg_c + Vector((side * r, 0, 0.0))
         pts, nrm = [], []
         n = 24
@@ -496,8 +522,8 @@ def uniforme():
         ribbon(f"alca_{side}", pts, 0.025, nrm, strap_mat)
 
     lib.world_hdri("interior", strength=0.25, tint="#e4e5e3")
-    lib.area_light((-2.2, -1.6, 2.1), (0, 0, 1.4), 260, size=(1.0, 1.6), temperature=5800, name="janela")
-    la.spot((0.15, -0.45, 2.75), (0.0, 0.0, 1.5), 120, size_deg=60, blend=0.7, radius=0.05, temperature=3400, name="spot")
+    lib.area_light((-2.0, -0.9, 2.0), (0, 0, 1.4), 300, size=(0.9, 1.6), temperature=5800, name="janela")
+    la.spot((0.15, -0.45, 2.75), (0.0, 0.0, 1.5), 70, size_deg=60, blend=0.7, radius=0.05, temperature=4000, name="spot")
     lib.area_light((1.2, -1.6, 1.4), (0, 0, 1.4), 40, size=(1.2, 1.2), temperature=5000, name="preenchimento", visible_glossy=False)
     cam = la.horizontal_camera((0.22, -1.65, 1.5), look_dir_deg=-7, lens=50, target_z=1.45, frame_h=1.6, fstop=4.5, focus=(0.0, -0.05, 1.42))
     return cam

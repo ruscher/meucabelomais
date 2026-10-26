@@ -13,3 +13,4 @@ assets/renders/*.png
 assets/brand/audit/curvas/*.png
 assets/brand/audit/curvas/medicao.svg
 assets/screenshots/qa/
+__pycache__/
