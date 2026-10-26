@@ -15,7 +15,7 @@ const foot = (/** @type {string} */ label) => `<footer class="s-foot"><span>Meu 
 export function slides(ctx) {
   /** @type {Slide[]} */
   const list = [
-    { titulo: "Capa", cls: "s-cover", thumb: "25-letreiro-aco-escovado", html: `<div class="cover-panel"><img class="cover-mark" src="/brand/assinatura-horizontal-fundo-escuro.svg" alt="Meu Cabelo Mais"><div><p class="s-eyebrow">Proposta de identidade · ${PROJETO.data}</p><h1 class="s-h1">Do símbolo<br>ao mundo.</h1></div></div><div class="cover-image">${pic(ctx, "25-letreiro-aco-escovado")}</div>${cap(ctx, "25-letreiro-aco-escovado")}` },
+    { titulo: "Capa", cls: "s-cover", thumb: "25-letreiro-aco-escovado", html: `<div class="cover-panel"><img class="cover-mark" src="/brand/assinatura-horizontal-fundo-escuro.svg" alt="Meu Cabelo Mais"><div><p class="s-eyebrow">Proposta de identidade · ${PROJETO.data}</p><h2 class="s-h1">Do símbolo<br>ao mundo.</h2></div></div><div class="cover-image">${pic(ctx, "25-letreiro-aco-escovado")}</div>${cap(ctx, "25-letreiro-aco-escovado")}` },
 
     { titulo: "A visão", cls: "s-paper", html: `<div class="s-grid two"><div><p class="s-eyebrow">A visão</p><h2 class="s-h1">Uma marca para se reconhecer.</h2></div>
       <div class="s-stack"><p class="s-lead">Uma marca brasileira de beleza e cuidado capilar que traduz sofisticação em uma experiência humana, clara e coerente.</p><p class="s-note">Posicionamento proposto. O modelo de operação, o público e os diferenciais serão confirmados no discovery.</p></div></div>${foot("02")}` },

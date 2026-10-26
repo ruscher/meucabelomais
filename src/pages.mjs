@@ -3,7 +3,7 @@
 import { ATMOSFERAS, CORES_APOIO, CORES_ORIGINAIS, CRITERIOS, DECISOES, ENTREGAVEIS, ESSENCIA, PERSONALIDADE, POSICIONAMENTO, PROJETO, PROXIMOS_PASSOS, STATUS, TAGLINES, TIPOGRAFIA, VOZ, rgb } from "./content/marca.mjs";
 import { manualPages } from "./content/manual.mjs";
 import { slides } from "./content/deck.mjs";
-import { esc, mockupImg, status } from "./content/util.mjs";
+import { esc, mockupFigure, mockupImg, status } from "./content/util.mjs";
 
 export { mockupImg };
 
@@ -237,6 +237,9 @@ export function manual(/** @type {Ctx} */ ctx) {
 }
 
 /* ------------------------------------------------------------------ Apresentação */
+// Slides distantes carregam imagens sob demanda (site.js hidrata o atual e os vizinhos).
+const deferImages = (/** @type {string} */ html) => html.replace(/<img([^>]*?) src="/g, '<img$1 data-src="');
+
 export function apresentacao(/** @type {Ctx} */ ctx) {
   const list = slides(ctx);
   const body = `
@@ -246,7 +249,7 @@ export function apresentacao(/** @type {Ctx} */ ctx) {
   <div class="actions"><a class="button fill" href="/downloads/apresentacao-meu-cabelo-mais.pdf">Baixar PDF</a><button class="button" type="button" data-fullscreen>Tela cheia</button></div>
 </section>
 <section class="deck-viewer" aria-roledescription="apresentação" aria-label="Apresentação Meu Cabelo Mais">
-  <div class="deck-stage" tabindex="0" data-deck aria-live="polite">${list.map((s, i) => `<section class="slide ${s.cls ?? ""}${i === 0 ? " is-current" : ""}" aria-roledescription="slide" aria-label="${i + 1} de ${list.length}: ${esc(s.titulo)}"${i ? ' aria-hidden="true"' : ""}>${s.html}</section>`).join("")}</div>
+  <div class="deck-stage" tabindex="0" data-deck aria-live="polite">${list.map((s, i) => `<section class="slide ${s.cls ?? ""}${i === 0 ? " is-current" : ""}" aria-roledescription="slide" aria-label="${i + 1} de ${list.length}: ${esc(s.titulo)}"${i ? ' aria-hidden="true"' : ""}>${i < 2 ? s.html : deferImages(s.html)}</section>`).join("")}</div>
   <div class="deck-controls"><button class="icon-button" type="button" data-deck-prev aria-label="Slide anterior">‹</button><span class="counter" data-deck-counter>1 / ${list.length}</span><button class="icon-button" type="button" data-deck-next aria-label="Próximo slide">›</button></div>
   <div class="deck-progress inner" aria-hidden="true"><i></i></div>
   <div class="inner"><p style="text-align:center;font-size:var(--fs-xs);color:#a3a7b0;margin-top:.8rem">Use ← → ou deslize. F para tela cheia.</p>
@@ -312,7 +315,7 @@ export function landingConceito(/** @type {Ctx} */ ctx) {
 </section>
 <section class="section">
   <div class="inner split">
-    <figure class="figure">${mockupImg(ctx, "28-kit-presente-aberto", { sizes: "(min-width: 900px) 50vw, 100vw" })}<figcaption>Simulação conceitual de embalagem — sem produto definido.</figcaption></figure>
+    ${mockupFigure(ctx, "28-kit-presente-aberto", { sizes: "(min-width: 900px) 50vw, 100vw" })}
     <div class="stack"><p class="eyebrow">Possíveis diferenciais ${status("pendente")}</p><h2 class="h2">Hipóteses de posicionamento.</h2>
       <div class="hypothesis"><strong>Hipótese 1 · Experiência estética coerente</strong><p>Do letreiro à embalagem, a mesma linguagem transmite cuidado e consistência.</p></div>
       <div class="hypothesis"><strong>Hipótese 2 · Comunicação responsável</strong><p>Informação clara, sem promessas — diferencial a comprovar frente ao mercado.</p></div>

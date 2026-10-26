@@ -144,8 +144,13 @@ if (stage) {
   const thumbs = $$("[data-goto]");
   let current = 0;
   const fit = () => stage.style.setProperty("--scale", String(stage.clientWidth / 1920));
+  const hydrate = (/** @type {number} */ n) => slides[n]?.querySelectorAll("img[data-src]").forEach((img) => {
+    img.setAttribute("src", img.getAttribute("data-src") ?? "");
+    img.removeAttribute("data-src");
+  });
   const go = (/** @type {number} */ i, focusThumb = false) => {
     current = Math.max(0, Math.min(slides.length - 1, i));
+    [current - 1, current, current + 1, current + 2].forEach(hydrate);
     slides.forEach((s, n) => {
       s.classList.toggle("is-current", n === current);
       s.setAttribute("aria-hidden", String(n !== current));
@@ -162,6 +167,8 @@ if (stage) {
   $("[data-deck-prev]")?.addEventListener("click", () => go(current - 1));
   $("[data-deck-next]")?.addEventListener("click", () => go(current + 1));
   thumbs.forEach((t) => t.addEventListener("click", () => { go(Number(t.dataset.goto)); stage.focus({ preventScroll: true }); }));
+  // Ao entrar em tela cheia ou imprimir pelo navegador, carrega tudo.
+  addEventListener("beforeprint", () => slides.forEach((_, n) => hydrate(n)));
   const fullscreen = () => (document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen?.());
   $("[data-fullscreen]")?.addEventListener("click", fullscreen);
   document.addEventListener("fullscreenchange", fit);
