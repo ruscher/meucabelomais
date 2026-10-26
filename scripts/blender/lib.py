@@ -636,6 +636,21 @@ def blur_mask(png, radius):
 
 # ---------------------------------------------------------------- geometria
 
+def svg_for_3d(variant):
+    """Cópia da variante com a estrela poligonal (ver generate-brand.mjs) para o importador do Blender."""
+    import json
+    import re
+    with open(os.path.join(VECTOR, f"{variant}.svg"), encoding="utf-8") as fh:
+        svg = fh.read()
+    with open(os.path.join(VECTOR, "estrela-poligono-3d.json"), encoding="utf-8") as fh:
+        star = json.load(fh)["path107"]
+    svg = re.sub(r'(<path id="estrela"[^>]*?\sd=")[^"]+(")', lambda m: m.group(1) + star + m.group(2), svg)
+    path = os.path.join(CACHE, f"3d-{variant}.svg")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(svg)
+    return path
+
+
 MONOGRAM_PARTS = ("path103", "path100", "path101", "path102")
 WORDMARK_PARTS = ("meu", "mais", "cabelo", "estrela")
 
@@ -648,7 +663,7 @@ def import_logo(variant="logo-uma-cor-preto", height=1.0, depth=0.02, bevel=0.00
     se encaixam exatamente.
     """
     before = set(bpy.data.objects)
-    bpy.ops.import_curve.svg(filepath=os.path.join(VECTOR, f"{variant}.svg"))
+    bpy.ops.import_curve.svg(filepath=svg_for_3d(variant))
     objs = [o for o in bpy.data.objects if o not in before]
     bpy.context.view_layer.update()
     corners = [o.matrix_world @ Vector(c) for o in objs for c in o.bound_box]
@@ -661,11 +676,25 @@ def import_logo(variant="logo-uma-cor-preto", height=1.0, depth=0.02, bevel=0.00
             if not o.name.split(".")[0] in parts:
                 bpy.data.objects.remove(o)
                 objs.remove(o)
-    bpy.ops.object.select_all(action="DESELECT")
+    # Cada parte vira malha isoladamente: unir curvas antes aplicaria par-ímpar entre formas
+    # sobrepostas (ex.: estrela sobre o pingo do "i") e abriria furos.
+    meshes = []
     for o in objs:
+        o.data.extrude = depth / 2 / scale
+        o.data.bevel_depth = bevel / scale
+        o.data.bevel_resolution = 3
+        o.data.resolution_u = 24
+        o.data.materials.clear()
+        bpy.ops.object.select_all(action="DESELECT")
         o.select_set(True)
-    bpy.context.view_layer.objects.active = objs[0]
-    if len(objs) > 1:
+        bpy.context.view_layer.objects.active = o
+        bpy.ops.object.convert(target="MESH")
+        meshes.append(bpy.context.view_layer.objects.active)
+    bpy.ops.object.select_all(action="DESELECT")
+    for m in meshes:
+        m.select_set(True)
+    bpy.context.view_layer.objects.active = meshes[0]
+    if len(meshes) > 1:
         bpy.ops.object.join()
     obj = bpy.context.view_layer.objects.active
     obj.name = name
@@ -674,15 +703,7 @@ def import_logo(variant="logo-uma-cor-preto", height=1.0, depth=0.02, bevel=0.00
             coll.objects.unlink(obj)
     if obj.name not in bpy.context.scene.collection.objects:
         bpy.context.scene.collection.objects.link(obj)
-    # Curvas 2D não aceitam aplicar transformações: o relevo é definido em unidades da curva
-    # e a escala é aplicada depois da conversão em malha.
-    obj.data.extrude = depth / 2 / scale
-    obj.data.bevel_depth = bevel / scale
-    obj.data.bevel_resolution = 3
-    obj.data.resolution_u = 24
     obj.data.materials.clear()
-    bpy.ops.object.convert(target="MESH")
-    obj = bpy.context.view_layer.objects.active
     bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     for v in obj.data.vertices:
         v.co = (v.co - center) * scale
@@ -859,3 +880,33 @@ def reflection_card(location, target, size=(6, 3), color="#e9eef5", strength=2.0
     obj.visible_transmission = False
     obj.visible_volume_scatter = False
     return obj
+
+
+# ---------------------------------------------------------------- padrões tipográficos e gráficos
+# Famílias instaladas: "Bodoni Moda 28pt" (títulos), "Bodoni Moda 18pt"/"Bodoni Moda 9pt" (texto pequeno),
+# "GFS Didot" (apenas wordmark), "Lato" (rótulos, pesos 300/400; caixa alta com tracking).
+# Já entre aspas CSS: "28pt" não é identificador válido e, sem aspas, o rsvg cai para Times.
+SERIF = "'Bodoni Moda 28pt'"
+SERIF_TEXT = "'Bodoni Moda 9pt'"
+SANS = "Lato"
+
+
+def pattern(width_mm, height_mm, cell=18.0, color="#7086a2", opacity=0.12, variant="monograma-uma-cor-preto"):
+    """Padrão oficial proposto: face do monograma em grade alternada (half-drop), tom sobre tom.
+
+    Retorna conteúdo SVG (sem <svg> externo) para ser usado dentro de art_svg().
+    A cor vem de `color`; o arquivo de origem é a versão de uma cor do kit.
+    """
+    vb, body = logo_inner(variant)
+    body = body.replace("#000000", PALETTE.get(color, color))
+    h = cell * 0.62
+    w = h * vb[2] / vb[3]
+    out = []
+    rows = int(height_mm / cell) + 3
+    cols = int(width_mm / cell) + 3
+    for r in range(-1, rows):
+        for c in range(-1, cols):
+            x = c * cell + (cell / 2 if r % 2 else 0)
+            y = r * cell
+            out.append(f'<svg x="{x - w / 2:.2f}" y="{y - h / 2:.2f}" width="{w:.2f}" height="{h:.2f}" viewBox="{" ".join(map(str, vb))}">{body}</svg>')
+    return f'<g opacity="{opacity}">{"".join(out)}</g>'

@@ -10,9 +10,10 @@ import lib
 
 output, mode = lib.args()[:2]
 night = mode == "noite"
+hero = mode == "hero"  # enquadramento 2:1 com o letreiro no terço direito (texto do site à esquerda)
 
 lib.reset()
-lib.setup_render(2400, 1600, samples=512 if night else 384, exposure=0.0)
+lib.setup_render(2880, 1440, samples=384) if hero else lib.setup_render(2400, 1600, samples=512 if night else 384, exposure=0.0)
 
 # Parede em placas de pedra com juntas (1,2 × 0,6 m).
 wall_mat = lib.stone("pedra_fachada", color="#dcd9d2" if not night else "#2b3038", vein="#cbc7bd" if not night else "#22262d", scale=0.9, roughness=0.55 if not night else 0.4, vein_strength=0.35, stretch=(1, 1, 5))
@@ -58,8 +59,14 @@ else:
     lib.world_hdri("courtyard", strength=0.55, rotation=210, tint="#dfe8f2")
     sun_deg = (42, 0, -50)
     lib.sun(direction_deg=sun_deg, strength=4.0, angle=1.2, temperature=6000)
-    lib.foliage((1.4, 0, 2.4), sun_deg, distance=3.2, count=56, spread=(0.9, 0.7), leaf=(0.035, 0.1))
-    cam = lib.camera((2.05, -3.15, 1.05), (0.05, 0, 1.6), lens=55, fstop=5.6, focus=(0.15, -0.045, 1.6))
+    if hero:
+        lib.foliage((-1.9, 0, 1.7), sun_deg, distance=2.6, count=84, spread=(1.1, 0.9), leaf=(0.04, 0.11), seed=5)
+    else:
+        lib.foliage((1.4, 0, 2.4), sun_deg, distance=3.2, count=56, spread=(0.9, 0.7), leaf=(0.035, 0.1))
+    if hero:
+        cam = lib.camera((1.15, -4.1, 1.25), (0.15, 0, 1.55), lens=38, fstop=6.3, focus=(0.15, -0.045, 1.6), shift=(-0.24, 0.0))
+    else:
+        cam = lib.camera((2.05, -3.15, 1.05), (0.05, 0, 1.6), lens=55, fstop=5.6, focus=(0.15, -0.045, 1.6))
 
 # Céu/rua refletidos no aço: gradiente frio no alto, mais escuro embaixo.
 if night:

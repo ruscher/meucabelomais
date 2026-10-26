@@ -1,61 +1,186 @@
 // @ts-check
+// Interações progressivas do showroom. O HTML chega pronto do build; este arquivo só adiciona comportamento.
 
-const mockups = [
-  ["01-fachada-diurna","Fachada frontal diurna","arquitetura","wide"],["02-fachada-noturna","Fachada noturna","arquitetura","wide"],["03-recepcao-principal","Recepção principal","arquitetura","wide"],["04-recepcao-detalhe","Recepção — detalhe","arquitetura",""],["05-sala-de-espera","Sala de espera","arquitetura",""],["06-porta-de-vidro","Porta de vidro","arquitetura",""],["07-sinalizacao-interna","Sinalização interna","arquitetura",""],["08-cartao-de-visita","Cartão de visita","papelaria",""],["09-papel-timbrado","Papel timbrado","papelaria",""],["10-envelope","Envelope institucional","papelaria",""],["11-pasta-institucional","Pasta institucional","papelaria",""],["12-cartao-agradecimento","Cartão de agradecimento","papelaria",""],["13-cartao-agendamento","Cartão de agendamento","papelaria",""],["14-sacola-premium","Sacola premium","embalagens",""],["15-caixa-rigida","Caixa rígida","embalagens",""],["16-frasco-cosmetico","Frasco conceitual","embalagens",""],["17-etiqueta-adesivo","Etiqueta e adesivo","embalagens",""],["18-necessaire","Nécessaire bordada","vestuario",""],["19-uniforme","Uniforme de atendimento","vestuario",""],["20-cracha","Crachá genérico","vestuario",""],["21-smartphone-landing","Landing page no smartphone","digital",""],["22-notebook-landing","Landing page no notebook","digital","wide"],["23-post-instagram","Post Instagram","digital",""],["24-story-vertical","Story / anúncio vertical","digital",""]
-];
+const $ = (/** @type {string} */ sel, /** @type {ParentNode} */ root = document) => root.querySelector(sel);
+const $$ = (/** @type {string} */ sel, /** @type {ParentNode} */ root = document) => /** @type {HTMLElement[]} */ ([...root.querySelectorAll(sel)]);
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const gallery = (limit = 24) => `<div class="gallery">${mockups.slice(0,limit).map(([slug,title,category,size]) => `<button class="gallery-card ${size}" type="button" data-gallery data-category="${category}" data-src="/mockups/${slug}.webp" data-caption="${title} — proposta conceitual"><img src="/mockups/${slug}.webp" alt="Mockup conceitual: ${title}" loading="lazy" width="800" height="1000"><span>${title}</span></button>`).join("")}</div>`;
+/* Menu móvel */
+const menuButton = /** @type {HTMLButtonElement|null} */ ($(".menu-toggle"));
+const menu = $(".site-nav");
+const setMenu = (/** @type {boolean} */ open) => {
+  menu?.classList.toggle("open", open);
+  menuButton?.setAttribute("aria-expanded", String(open));
+  const label = menuButton?.querySelector(".sr-only");
+  if (label) label.textContent = open ? "Fechar menu" : "Abrir menu";
+};
+menuButton?.addEventListener("click", () => setMenu(menuButton.getAttribute("aria-expanded") !== "true"));
+menu?.addEventListener("click", (e) => { if (e.target instanceof HTMLAnchorElement) setMenu(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menuButton?.getAttribute("aria-expanded") === "true") { setMenu(false); menuButton.focus(); } });
 
-const landing = `
-<section class="hero"><div class="hero-copy"><p class="eyebrow">Identidade em desenvolvimento · 2026</p><h1>Seu cabelo.<em>Seu reconhecer.</em></h1><p class="hero-lead">Uma proposta de marca elegante, humana e contemporânea para transformar cuidado em presença — sem antecipar serviços, promessas ou experiências ainda não validadas.</p><div class="actions"><a class="button fill" href="/apresentacao/">Ver a apresentação</a><a class="button" href="#universo">Conhecer o universo</a></div></div><div class="hero-media"><img src="/images/editorial-cachos.webp" alt="Mulher de perfil com cabelos cacheados em luz natural" width="1122" height="1402" fetchpriority="high"><img class="hero-monogram" src="/brand/monograma.svg" alt=""><p class="hero-note">Direção autoral · imagem gerada por IA</p></div></section>
-<section class="section" id="conceito"><div class="inner concept-grid"><div><p class="eyebrow">A essência</p><p class="concept-quote">“Mais” não é excesso. É a possibilidade de sentir-se mais perto de si.</p></div><div class="concept-list"><div><span>01</span><p><strong>Elegante</strong><br>Refinamento silencioso, sem ostentação.</p></div><div><span>02</span><p><strong>Humana</strong><br>Cuidado expresso com clareza e respeito.</p></div><div><span>03</span><p><strong>Segura</strong><br>Uma presença visual consistente e confiável.</p></div><div><span>04</span><p><strong>Contemporânea</strong><br>Editorial, acessível e preparada para evoluir.</p></div></div></div></section>
-<section class="section mist" id="universo"><div class="inner"><div class="section-head"><div><p class="eyebrow">Três rotas · um mesmo símbolo</p><h2>Um sistema,<br>três atmosferas.</h2></div><p>As rotas mudam materiais, contraste e temperatura — nunca o logotipo aprovado. Editorial Silver é a direção recomendada; as demais ampliam a leitura do sistema.</p></div><div class="route-grid"><article class="route-card silver"><span class="status">Recomendada</span><img src="/brand/monograma.svg" alt="Monograma Meu Cabelo Mais"><div><h3>Editorial Silver</h3><p>Prata fosca, azul-acinzentado, branco quente e ritmo editorial.</p></div></article><article class="route-card deep"><span class="status">Alternativa</span><img src="/brand/monograma.svg" alt="Monograma Meu Cabelo Mais"><div><h3>Deep Signature</h3><p>Grafite profundo, contraste arquitetônico e acabamento marcante.</p></div></article><article class="route-card soft"><span class="status">Alternativa</span><img src="/brand/monograma.svg" alt="Monograma Meu Cabelo Mais"><div><h3>Soft Ritual</h3><p>Neutros luminosos, textura suave e uma atmosfera acolhedora.</p></div></article></div></div></section>
-<section class="feature-photo"><img src="/images/recepcao-base.webp" alt="Recepção conceitual com pedra clara e parede azul-grafite" loading="lazy"><div class="feature-copy"><p class="eyebrow">Presença no espaço</p><h2>Do símbolo<br>ao ambiente.</h2><p>Materiais honestos, iluminação suave e aplicações contidas dão escala à marca. Fachada e interiores são estudos conceituais: medidas, suporte, fixação e instalações devem ser validados por fornecedores.</p><a class="button light" href="/aplicacoes/">Explorar aplicações</a></div></section>
-<section class="section"><div class="inner"><div class="section-head"><div><p class="eyebrow">Princípios de marca</p><h2>O que já pode orientar decisões.</h2></div><p>Enquanto o modelo de operação é confirmado, a comunicação se ancora em princípios — sem inventar serviços, resultados ou credenciais.</p></div><div class="principles"><article class="principle"><span>01</span><h3>Clareza antes da promessa.</h3><p>Explicar o que é real, o que é proposta e o que depende de validação.</p></article><article class="principle"><span>02</span><h3>Cuidado sem estereótipos.</h3><p>Representar diversidade de texturas, identidades e jornadas.</p></article><article class="principle"><span>03</span><h3>Detalhe que gera confiança.</h3><p>Consistência tipográfica, materiais viáveis e linguagem precisa.</p></article><article class="principle"><span>04</span><h3>Beleza com responsabilidade.</h3><p>Sem promessas clínicas ou depoimentos fabricados.</p></article></div></div></section>
-<section class="section dark"><div class="inner"><div class="section-head"><div><p class="eyebrow">Aplicações conceituais</p><h2>Uma marca que já ocupa o mundo.</h2></div><p>Vinte e quatro cenas mostram a identidade em arquitetura, papelaria, embalagens, vestuário e digital.</p></div>${gallery(8)}<div class="actions" style="margin-top:2rem"><a class="button light" href="/aplicacoes/">Ver as 24 aplicações</a><a class="button light" href="/manual/">Abrir manual</a></div></div></section>
-<section class="section" id="proximos-passos"><div class="inner validation"><div><p class="eyebrow">Próximos passos</p><h2>A identidade está pronta para conversar.</h2><ol><li>Confirmar o tipo de operação, público prioritário e proposta comercial.</li><li>Aprovar uma rota de aplicação e a linguagem verbal.</li><li>Fornecer contatos, endereço e informações legais para os canais finais.</li><li>Validar medidas e materiais com fornecedores antes da produção.</li></ol></div><div><p class="eyebrow">Contato · modo demonstração</p><form class="demo-form" data-demo-form><label>Nome<input name="nome" autocomplete="name" disabled></label><label>Mensagem<textarea name="mensagem" rows="5" disabled></textarea></label><button class="button fill" type="submit" disabled>Envio indisponível</button><p class="form-note">Este formulário não coleta nem envia dados. Um canal real será configurado após a cliente informar o contato aprovado.</p></form></div></div></section>`;
+/* Revelação suave ao rolar */
+if (!reduceMotion && "IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
+  }), { rootMargin: "0px 0px -8% 0px" });
+  $$(".reveal").forEach((el) => io.observe(el));
+} else {
+  $$(".reveal").forEach((el) => el.classList.add("in"));
+}
 
-const manualChapters = [
-  ["Essência e conceito","Mais como potência de identidade, não como promessa de resultado."],["Posicionamento","Proposta: uma marca premium acessível, humana e segura. Modelo de negócio a validar."],["Personalidade e público","Elegante, acolhedora, contemporânea. Público é hipótese até o discovery."],["História visual","O monograma entrelaça formas didone. Não há narrativa histórica comprovada."],["Anatomia do logotipo","Monograma em paths; wordmark editável em GFS Didot; estrela como detalhe secundário."],["Assinaturas","Principal, monograma e versões monocromáticas. Novos arranjos exigem aprovação."],["Grade e proporções","Proporção original preservada. Nunca redesenhar, condensar ou estender."],["Área de proteção","Use x = altura da letra M do wordmark. Mantenha no mínimo 0,5x ao redor."],["Tamanho mínimo","Digital: 120 px para assinatura; 24 px para monograma. Impressão: testar a partir de 28 mm."],["Positivo e negativo","Preferir versão original em fundos claros; monocromática clara em carvão profundo."],["Fundos","Use superfícies simples e contrastantes. Evite fotografia ruidosa e baixo contraste."],["Paleta original","Azuis #30404E e #688494, pratas #B0B0B0–#E9E9E8 e grafite #262524."],["Paleta complementar","Carvão #1D2027, Pervinca #7086A2, Prata #A5A8B2, Gelo #C3D4D8, Pérola #D8D4C9 e Papel #EEEAE2."],["Tipografia","GFS Didot no wordmark; Bodoni Moda em títulos; sistema sans-serif em texto longo."],["Sistema gráfico","Curvas finas, retículas amplas e padrão derivado do ritmo do monograma."],["Direção fotográfica","Luz natural suave, textura real, diversidade e enquadramento íntimo sem clichês."],["Campanhas","Headline curta, respiro amplo e uma imagem protagonista. Alegações somente com comprovação."],["Papelaria","Campos reais antes de produção. Nenhum contato fictício deve circular."],["Arquitetura","Letreiros e placas são pré-produção conceitual; engenharia, escala e fixação a validar."],["Uniformes","Aplicação monocromática discreta; bordado deve preservar vazados e espessuras."],["Embalagens","Estudos sem fórmula, volume ou alegação. Dielines e rotulagem dependem do produto."],["Digital","Hierarquia clara, interação real, foco visível e assets responsivos."],["Usos incorretos","Não distorcer, inclinar, recolorir livremente, adicionar sombra casual ou usar em baixo contraste."],["Produção","Solicitar prova de cor, amostra física e especificação de substrato antes de aprovar lote."],["Acessibilidade","Contraste mínimo AA em texto, tamanho legível e alternativa textual para a marca."],["Kit de arquivos","Master preservado; derivados em SVG, PNG e WebP; favicon e exports de apresentação."],["Pendências","Operação, contatos, serviços, endereço, aprovações, revisão jurídica e medidas físicas."]
-];
+/* Galeria + lightbox com navegação */
+const dialog = /** @type {HTMLDialogElement|null} */ ($("dialog.lightbox"));
+if (dialog) {
+  const img = /** @type {HTMLImageElement} */ ($("figure img", dialog));
+  const title = /** @type {HTMLElement} */ ($("figcaption strong", dialog));
+  const caption = /** @type {HTMLElement} */ ($("figcaption span", dialog));
+  const counter = /** @type {HTMLElement} */ ($(".counter", dialog));
+  /** @type {HTMLElement[]} */ let set = [];
+  let index = 0;
+  /** @type {HTMLElement|null} */ let opener = null;
+  const show = (/** @type {number} */ i) => {
+    index = (i + set.length) % set.length;
+    const card = set[index];
+    img.src = card.dataset.src ?? "";
+    img.alt = card.querySelector("img")?.alt ?? "";
+    title.textContent = card.dataset.title ?? "";
+    caption.textContent = card.dataset.caption ?? "";
+    counter.textContent = `${index + 1} / ${set.length}`;
+    // Pré-carrega a vizinha para navegação instantânea.
+    const next = set[(index + 1) % set.length];
+    if (next?.dataset.src) new Image().src = next.dataset.src;
+  };
+  $$("[data-gallery]").forEach((card) => card.addEventListener("click", () => {
+    const gallery = card.closest(".gallery") ?? document;
+    set = $$("[data-gallery]", gallery).filter((c) => !c.hidden);
+    opener = card;
+    show(set.indexOf(card));
+    dialog.showModal();
+  }));
+  $("[data-close]", dialog)?.addEventListener("click", () => dialog.close());
+  $("[data-prev]", dialog)?.addEventListener("click", () => show(index - 1));
+  $("[data-next]", dialog)?.addEventListener("click", () => show(index + 1));
+  dialog.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); show(index + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); show(index - 1); }
+  });
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener("close", () => { opener?.focus(); img.removeAttribute("src"); });
+  let touchX = 0;
+  dialog.addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  dialog.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 50) show(index + (dx < 0 ? 1 : -1));
+  });
+}
 
-const manual = `<section class="page-intro"><p class="breadcrumbs">Sistema de marca · v1.0 · outubro 2026</p><h1>Manual de aplicação da marca.</h1><p>Uma referência viva para usar a identidade com consistência. Regras técnicas e propostas conceituais aparecem separadas para facilitar aprovação e produção.</p><div class="actions"><a class="button fill" href="/downloads/manual-meu-cabelo-mais.pdf">Baixar PDF completo</a><a class="button" href="/downloads/guia-leve-meu-cabelo-mais.pdf">Versão leve</a></div></section><nav class="chapter-nav" aria-label="Capítulos"><a href="#logo">Logotipo</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#regras">Regras</a><a href="#producao">Produção</a><a href="#pendencias">Pendências</a></nav><section class="section" id="logo"><div class="inner"><div class="section-head"><div><p class="eyebrow">Identidade original</p><h2>Fidelidade antes de variação.</h2></div><p>O master fornecido foi preservado por hash. Todos os derivados partem da mesma geometria.</p></div><div class="logo-stage"><img src="/brand/logo.svg" alt="Logotipo Meu Cabelo Mais"></div><div class="logo-stage dark-stage"><img src="/brand/logo-claro.svg" alt="Versão clara do logotipo Meu Cabelo Mais"></div></div></section><section class="section mist" id="cores"><div class="inner"><div class="section-head"><div><p class="eyebrow">Cores e tipografia</p><h2>Frieza mineral, calor humano.</h2></div><p>As cores originais do SVG permanecem intactas; a paleta de apoio segue a referência de produto fornecida. Conversões CMYK são indicativas e requerem prova gráfica.</p></div><div class="swatches"><div class="swatch" style="background:#30404e;color:#fff">#30404E · Original</div><div class="swatch" style="background:#688494;color:#fff">#688494 · Original</div><div class="swatch" style="background:#1d2027;color:#fff">#1D2027 · Carvão</div><div class="swatch" style="background:#7086a2;color:#fff">#7086A2 · Pervinca</div><div class="swatch" style="background:#a5a8b2">#A5A8B2 · Prata</div><div class="swatch" style="background:#c3d4d8">#C3D4D8 · Gelo</div><div class="swatch" style="background:#d8d4c9">#D8D4C9 · Pérola</div><div class="swatch" style="background:#eeeae2">#EEEAE2 · Papel</div></div></div></section><section class="section" id="tipografia"><div class="inner"><p class="eyebrow">Especificações</p><div class="manual-grid">${manualChapters.map((c,i)=>`<article class="manual-card ${i===3||i===11?"large":""} ${i===9||i===22?"dark-card":""}" id="${i===22?"regras":i===23?"producao":i===26?"pendencias":"capitulo-"+(i+1)}"><span class="number">${String(i+1).padStart(2,"0")}</span><h2>${c[0]}</h2><p>${c[1]}</p></article>`).join("")}</div><div class="download-panel"><div><h2>Manual editorial completo</h2><p>PDF paginado com 29 páginas, incluindo capa, sumário e ficha de validação.</p></div><a class="button fill" href="/downloads/manual-meu-cabelo-mais.pdf">Baixar PDF</a></div></div></section>`;
+/* Filtros do catálogo */
+const filterStatus = $("[data-filter-status]");
+$$("[data-filter]").forEach((button) => button.addEventListener("click", () => {
+  const selected = button.dataset.filter;
+  $$("[data-filter]").forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+  let visible = 0;
+  $$("[data-category]").forEach((card) => {
+    card.hidden = selected !== "todos" && card.dataset.category !== selected;
+    if (!card.hidden) visible++;
+  });
+  if (filterStatus) filterStatus.textContent = `${visible} aplicações exibidas.`;
+}));
 
-const applications = `<section class="page-intro"><p class="breadcrumbs">Catálogo de aplicações · 24 peças</p><h1>Uma identidade em escala real.</h1><p>As cenas combinam imagens autorais geradas por IA e composições vetoriais próprias. Todas usam a marca verdadeira por sobreposição; nenhuma imagem gerativa tentou escrever o logotipo.</p></section><section class="section"><div class="inner"><div class="filters" role="group" aria-label="Filtrar aplicações"><button class="filter" type="button" data-filter="todos" aria-pressed="true">Todos</button><button class="filter" type="button" data-filter="arquitetura" aria-pressed="false">Arquitetura</button><button class="filter" type="button" data-filter="papelaria" aria-pressed="false">Papelaria</button><button class="filter" type="button" data-filter="embalagens" aria-pressed="false">Embalagens</button><button class="filter" type="button" data-filter="vestuario" aria-pressed="false">Vestuário</button><button class="filter" type="button" data-filter="digital" aria-pressed="false">Digital</button></div>${gallery()}</div></section>`;
-
-const presentationChapters = ["Visão da identidade","Conceito e personalidade","Monograma original","Anatomia e versatilidade","Paleta e tipografia","Moodboard editorial","Papelaria premium","Fachada de dia","Fachada à noite","Recepção e interiores","Embalagens e brindes","Uniformes e sinalização","Comunicação digital","Landing page responsiva","Manual e regras","Pacote de entregáveis","Pendências de aprovação"];
-const presentation = `<section class="page-intro"><p class="breadcrumbs">Showroom de marca · apresentação à cliente</p><h1>Meu Cabelo Mais, como um sistema vivo.</h1><p>Uma narrativa visual para avaliar conceito, aplicações e próximos passos — sem depender de código ou ferramentas de design.</p><div class="actions"><a class="button fill" href="/downloads/apresentacao-meu-cabelo-mais.pdf">Baixar apresentação em PDF</a><a class="button" href="/aplicacoes/">Abrir galeria</a></div></section><section class="section dark"><div class="inner"><div class="section-head"><div><p class="eyebrow">17 capítulos</p><h2>Da essência<br>à presença.</h2></div><p>A direção Editorial Silver conduz a apresentação; Deep Signature e Soft Ritual aparecem como alternativas de atmosfera.</p></div><div class="deck">${presentationChapters.map((chapter,index)=>{const item=mockups[(index+7)%mockups.length];return `<article class="deck-card"><img src="/mockups/${item[0]}.webp" alt="${item[1]}" loading="lazy"><div class="overlay"><p class="eyebrow">${String(index+1).padStart(2,"0")}</p><h2>${chapter}</h2><p>${index<5?"Fundamentos do sistema visual.":index<13?"Aplicação conceitual sujeita a validação.":"Entrega, experiência e próximos passos."}</p></div></article>`}).join("")}</div></div></section>`;
-
-const page = document.documentElement.dataset.page;
-const main = document.querySelector("main");
-if (main) main.innerHTML = page === "manual" ? manual : page === "aplicacoes" ? applications : page === "apresentacao" ? presentation : landing;
-
-const menuButton = /** @type {HTMLButtonElement|null} */ (document.querySelector(".menu-toggle"));
-const menu = document.querySelector(".site-nav");
-menuButton?.addEventListener("click", () => {
-  const open = menu?.classList.toggle("open") ?? false;
-  menuButton.setAttribute("aria-expanded", String(open));
+/* Abas das atmosferas (padrão WAI-ARIA, setas movem o foco) */
+const tabs = $$('[role="tab"]');
+const selectTab = (/** @type {HTMLElement} */ tab) => {
+  tabs.forEach((t) => {
+    const on = t === tab;
+    t.setAttribute("aria-selected", String(on));
+    t.tabIndex = on ? 0 : -1;
+    const panel = document.getElementById(t.getAttribute("aria-controls") ?? "");
+    if (panel) panel.hidden = !on;
+  });
+};
+tabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => selectTab(tab));
+  tab.addEventListener("keydown", (e) => {
+    const delta = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!delta) return;
+    const next = tabs[(i + delta + tabs.length) % tabs.length];
+    next.focus();
+    selectTab(next);
+  });
 });
 
-const dialog = /** @type {HTMLDialogElement|null} */ (document.querySelector("[data-lightbox]"));
-const dialogImage = /** @type {HTMLImageElement|null} */ (dialog?.querySelector("img") ?? null);
-const dialogCaption = dialog?.querySelector("figcaption");
-document.querySelectorAll("[data-gallery]").forEach((button) => button.addEventListener("click", () => {
-  if (!(button instanceof HTMLElement) || !dialog || !dialogImage || !dialogCaption) return;
-  dialogImage.src = button.dataset.src ?? "";
-  dialogImage.alt = button.dataset.caption ?? "Aplicação ampliada";
-  dialogCaption.textContent = button.dataset.caption ?? "";
-  dialog.showModal();
+/* Copiar código de cor */
+const toast = $(".copy-toast");
+$$("[data-copy]").forEach((el) => el.addEventListener("click", async () => {
+  const value = el.dataset.copy ?? "";
+  try {
+    await navigator.clipboard.writeText(value);
+    if (toast) toast.textContent = `${value} copiado`;
+  } catch {
+    if (toast) toast.textContent = value;
+  }
+  toast?.classList.add("show");
+  setTimeout(() => toast?.classList.remove("show"), 1600);
 }));
-dialog?.querySelector("[data-close]")?.addEventListener("click", () => dialog.close());
-dialog?.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
 
-document.querySelectorAll("[data-filter]").forEach((filter) => filter.addEventListener("click", () => {
-  if (!(filter instanceof HTMLButtonElement)) return;
-  const selected = filter.dataset.filter;
-  document.querySelectorAll("[data-filter]").forEach((other) => other.setAttribute("aria-pressed", String(other === filter)));
-  document.querySelectorAll("[data-category]").forEach((card) => {
-    if (!(card instanceof HTMLElement)) return;
-    card.hidden = selected !== "todos" && card.dataset.category !== selected;
+/* Sumário do manual acompanha a leitura */
+const tocLinks = $$(".toc a");
+if (tocLinks.length && "IntersectionObserver" in window) {
+  const byId = new Map(tocLinks.map((a) => [a.getAttribute("href")?.slice(1), a]));
+  const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    tocLinks.forEach((a) => a.removeAttribute("aria-current"));
+    byId.get(entry.target.id)?.setAttribute("aria-current", "true");
+  }), { rootMargin: "-30% 0px -60% 0px" });
+  $$(".mpage").forEach((page) => io.observe(page));
+}
+
+/* Visualizador de slides */
+const stage = /** @type {HTMLElement|null} */ ($("[data-deck]"));
+if (stage) {
+  const slides = $$(".slide", stage);
+  const counterEl = $("[data-deck-counter]");
+  const progress = /** @type {HTMLElement|null} */ ($(".deck-progress i"));
+  const thumbs = $$("[data-goto]");
+  let current = 0;
+  const fit = () => stage.style.setProperty("--scale", String(stage.clientWidth / 1920));
+  const go = (/** @type {number} */ i, focusThumb = false) => {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, n) => {
+      s.classList.toggle("is-current", n === current);
+      s.setAttribute("aria-hidden", String(n !== current));
+    });
+    if (counterEl) counterEl.textContent = `${current + 1} / ${slides.length}`;
+    progress?.style.setProperty("--p", `${((current + 1) / slides.length) * 100}%`);
+    thumbs.forEach((t, n) => t.toggleAttribute("aria-current", n === current));
+    if (focusThumb) thumbs[current]?.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+    history.replaceState(null, "", `#${current + 1}`);
+  };
+  new ResizeObserver(fit).observe(stage);
+  fit();
+  go(Math.max(0, Number(location.hash.slice(1)) - 1 || 0));
+  $("[data-deck-prev]")?.addEventListener("click", () => go(current - 1));
+  $("[data-deck-next]")?.addEventListener("click", () => go(current + 1));
+  thumbs.forEach((t) => t.addEventListener("click", () => { go(Number(t.dataset.goto)); stage.focus({ preventScroll: true }); }));
+  const fullscreen = () => (document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen?.());
+  $("[data-fullscreen]")?.addEventListener("click", fullscreen);
+  document.addEventListener("fullscreenchange", fit);
+  document.addEventListener("keydown", (e) => {
+    // Atalhos só quando o foco está no visualizador (ou em lugar nenhum): não sequestra a página.
+    const t = e.target;
+    const inDeck = t === document.body || (t instanceof Node && (stage.contains(t) || !!(/** @type {Element} */ (t)).closest?.(".deck-viewer")));
+    if (!inDeck || dialog?.open) return;
+    const keys = /** @type {Record<string, () => void>} */ ({
+      ArrowRight: () => go(current + 1, true), PageDown: () => go(current + 1, true), " ": () => go(current + 1, true),
+      ArrowLeft: () => go(current - 1, true), PageUp: () => go(current - 1, true),
+      Home: () => go(0, true), End: () => go(slides.length - 1, true), f: fullscreen
+    });
+    if (keys[e.key]) { e.preventDefault(); keys[e.key](); }
   });
-}));
+  let startX = 0;
+  stage.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchend", (e) => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) go(current + (dx < 0 ? 1 : -1));
+  });
+}

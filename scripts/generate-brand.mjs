@@ -16,7 +16,7 @@ const deliver = join(root, "deliverables/identidade-vetorial");
 for (const generated of [deliver, raster, icons]) await rm(generated, { recursive: true, force: true });
 await Promise.all([vector, raster, icons, publicBrand, join(deliver, "svg"), join(deliver, "pdf"), join(deliver, "eps"), join(deliver, "png")].map((path) => mkdir(path, { recursive: true })));
 
-const pathData = (id) => {
+const pathData = (/** @type {string} */ id) => {
   const match = curves.match(new RegExp(`<path[^>]*?id="${id}"[^>]*?\\sd="([^"]+)"`));
   if (!match) throw new Error(`path ${id} não encontrado`);
   return match[1];
@@ -59,7 +59,7 @@ const page = await browser.newPage();
 const measure = async (/** @type {string} */ body) => {
   await page.setContent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="2100" height="2970"><defs>${gradients}</defs><g id="m">${body}</g></svg>`);
   return page.evaluate(() => {
-    const box = /** @type {SVGGraphicsElement} */ (document.getElementById("m")).getBBox();
+    const box = /** @type {SVGGraphicsElement} */ (/** @type {unknown} */ (document.getElementById("m"))).getBBox();
     return { x: box.x, y: box.y, width: box.width, height: box.height };
   });
 };
@@ -72,7 +72,7 @@ const round = (/** @type {number} */ v) => Math.round(v * 1000) / 1000;
 /** @param {{x:number,y:number,width:number,height:number}} box @param {number} pad */
 const viewBox = (box, pad) => [box.x - pad, box.y - pad, box.width + pad * 2, box.height + pad * 2].map(round);
 /** @param {string} title @param {number[]} vb @param {string} body @param {string} [background] */
-const document = (title, vb, body, background) => `<?xml version="1.0" encoding="UTF-8"?>
+const svgDocument = (title, vb, body, background) => `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="${vb.join(" ")}" width="${Math.round(vb[2] * 4)}" height="${Math.round(vb[3] * 4)}" role="img" aria-labelledby="titulo">
 <title id="titulo">${title}</title>
 <!-- Meu Cabelo Mais · derivado do master (SHA-256 329ddae7…11fb) · wordmark em curvas GFS Didot (OFL). -->
@@ -127,7 +127,7 @@ const variants = [
 const iconSide = Math.max(faceBox.width, faceBox.height) * 1.34;
 const iconBox = { x: faceBox.x + faceBox.width / 2 - iconSide / 2, y: faceBox.y + faceBox.height / 2 - iconSide / 2, width: iconSide, height: iconSide };
 const iconVb = viewBox(iconBox, 0);
-const iconSvg = document("Meu Cabelo Mais — ícone", iconVb, `<rect x="${iconVb[0]}" y="${iconVb[1]}" width="${iconVb[2]}" height="${iconVb[3]}" fill="${CHARCOAL}"/>${artwork({ monogram: "face", wordmark: false, mono: PEARL })}`);
+const iconSvg = svgDocument("Meu Cabelo Mais — ícone", iconVb, `<rect x="${iconVb[0]}" y="${iconVb[1]}" width="${iconVb[2]}" height="${iconVb[3]}" fill="${CHARCOAL}"/>${artwork({ monogram: "face", wordmark: false, mono: PEARL })}`);
 
 // Mantém a versão editável (texto vivo) ao lado das curvas, com viewBox normalizado.
 const editable = master
@@ -139,7 +139,7 @@ for (const legacy of ["logo-fundo-claro", "logo-monocromatico-claro", "logo-mono
   await rm(join(vector, `${legacy}.svg`), { force: true });
 }
 for (const [name, title, vb, body] of variants) {
-  const svg = document(String(title), /** @type {number[]} */ (vb), String(body));
+  const svg = svgDocument(String(title), /** @type {number[]} */ (vb), String(body));
   await writeFile(join(vector, `${name}.svg`), svg);
   await cp(join(vector, `${name}.svg`), join(deliver, "svg", `${name}.svg`));
 }
@@ -173,13 +173,27 @@ execFileSync("magick", [join(icons, "icone-48.png"), join(icons, "icone-32.png")
 await cp(join(icons, "icone-512.png"), join(deliver, "png", "icone-512.png"));
 
 for (const stale of ["logo.svg", "logo-claro.svg", "monograma.svg", "favicon-16.png", "favicon-32.png", "favicon-48.png"]) await rm(join(publicBrand, stale), { force: true });
-for (const name of ["logo-principal", "logo-fundo-escuro", "assinatura-horizontal", "assinatura-horizontal-fundo-escuro", "monograma-principal", "monograma-perola", "monograma-carvao", "wordmark", "wordmark-fundo-escuro", "icone"]) {
+for (const name of ["logo-principal", "logo-fundo-escuro", "logo-monocromatico-carvao", "logo-monocromatico-perola", "logo-uma-cor-preto", "assinatura-horizontal", "assinatura-horizontal-fundo-escuro", "monograma-principal", "monograma-face", "monograma-perola", "monograma-carvao", "wordmark", "wordmark-fundo-escuro", "icone"]) {
   await cp(join(vector, `${name}.svg`), join(publicBrand, `${name}.svg`));
 }
 await cp(join(icons, "icone-180.png"), join(publicBrand, "apple-touch-icon.png"));
 await cp(join(icons, "icone-192.png"), join(publicBrand, "icone-192.png"));
 await cp(join(icons, "icone-512.png"), join(publicBrand, "icone-512.png"));
 await cp(join(icons, "favicon.ico"), join(publicBrand, "favicon.ico"));
+// Estrela poligonal (amostrada no Chromium) apenas para importação 3D: o importador SVG do Blender
+// interpreta mal os segmentos de comprimento zero do path original e a preenche vazada.
+await page.setContent(`<svg xmlns="http://www.w3.org/2000/svg"><path id="e" d="${pathData("path107")}"/></svg>`);
+const starPolygon = await page.evaluate(() => {
+  const path = /** @type {SVGPathElement} */ (/** @type {unknown} */ (document.getElementById("e")));
+  const total = path.getTotalLength();
+  const points = [];
+  for (let i = 0; i < 160; i++) {
+    const p = path.getPointAtLength((total * i) / 160);
+    points.push(`${p.x.toFixed(3)},${p.y.toFixed(3)}`);
+  }
+  return `M${points.join("L")}Z`;
+});
+await writeFile(join(vector, "estrela-poligono-3d.json"), JSON.stringify({ path107: starPolygon }));
 await browser.close();
 
 const index = `# Kit de identidade — Meu Cabelo Mais

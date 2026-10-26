@@ -1,65 +1,85 @@
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+// Gera o site estático em dist/: páginas pré-renderizadas, versões de impressão (fonte dos PDFs) e downloads.
+import { execFileSync } from "node:child_process";
+import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
+import { aplicacoes, apresentacao, decisoes, landing, landingConceito, manual } from "../src/pages.mjs";
+import { manualPages } from "../src/content/manual.mjs";
+import { slides } from "../src/content/deck.mjs";
+import { PROJETO } from "../src/content/marca.mjs";
 
 const root = process.cwd();
 const dist = join(root, "dist");
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 
-const copyIfPresent = async (from, to) => {
-  try {
-    await mkdir(dirname(to), { recursive: true });
-    await cp(from, to, { recursive: true });
-  } catch (error) {
-    if (/** @type {NodeJS.ErrnoException} */ (error).code !== "ENOENT") throw error;
-  }
+const write = async (/** @type {string} */ path, /** @type {string} */ content) => {
+  await mkdir(dirname(join(dist, path)), { recursive: true });
+  await writeFile(join(dist, path), content);
+};
+const copyIfPresent = async (/** @type {string} */ from, /** @type {string} */ to) => {
+  try { await mkdir(dirname(to), { recursive: true }); await cp(from, to, { recursive: true }); }
+  catch (error) { if (/** @type {NodeJS.ErrnoException} */ (error).code !== "ENOENT") throw error; }
 };
 
-await copyIfPresent(join(root, "public"), dist);
-await copyIfPresent(join(root, "deliverables", "brand-book"), join(dist, "downloads"));
-await copyIfPresent(join(root, "deliverables", "apresentacao-cliente"), join(dist, "downloads"));
-await copyIfPresent(join(root, "src", "styles.css"), join(dist, "styles.css"));
-await copyIfPresent(join(root, "src", "site.js"), join(dist, "site.js"));
+// Estáticos.
+await cp(join(root, "public"), dist, { recursive: true });
+for (const file of ["styles.css", "deck.css", "print.css", "site.js"]) await cp(join(root, "src", file), join(dist, file));
 
-const template = await readFile(join(root, "src", "shell.html"), "utf8");
-const pages = [
-  ["landing", "", "Meu Cabelo Mais — identidade para reconhecer-se"],
-  ["apresentacao", "apresentacao", "Apresentação — Meu Cabelo Mais"],
-  ["manual", "manual", "Manual de marca — Meu Cabelo Mais"],
-  ["aplicacoes", "aplicacoes", "Aplicações — Meu Cabelo Mais"]
-];
-
-for (const [page, route, title] of pages) {
-  const html = template.replaceAll("{{PAGE}}", page).replaceAll("{{TITLE}}", title);
-  const target = route ? join(dist, route, "index.html") : join(dist, "index.html");
-  await mkdir(dirname(target), { recursive: true });
-  await writeFile(target, html);
-}
-
-const sourceManual = join(root, "src", "print", "manual.html");
-const sourceDeck = join(root, "src", "print", "apresentacao.html");
-await copyIfPresent(sourceManual, join(dist, "manual", "print.html"));
-await copyIfPresent(sourceDeck, join(dist, "apresentacao", "print.html"));
-
-await mkdir(join(dist, "fonts"), { recursive: true });
-await cp(join(root, "material", "GFS_Didot", "GFSDidot-Regular.ttf"), join(dist, "fonts", "GFSDidot-Regular.ttf"));
-await cp(join(root, "material", "Bodoni_Moda,GFS_Didot", "Bodoni_Moda", "BodoniModa-VariableFont_opsz,wght.ttf"), join(dist, "fonts", "BodoniModa-Variable.ttf"));
+// Retrato editorial (base gerada por IA) em WebP responsivo.
 await mkdir(join(dist, "images"), { recursive: true });
-for (const [sourceName, targetName] of [
-  ["editorial-cachos.png", "editorial-cachos.webp"],
-  ["recepcao-base.png", "recepcao-base.webp"],
-  ["fachada-base-dia.png", "fachada-base-dia.webp"],
-  ["embalagens-base.png", "embalagens-base.webp"]
-]) {
-  const source = join(root, "assets", "photography", "generated", sourceName);
-  const target = join(dist, "images", targetName);
-  const { execFileSync } = await import("node:child_process");
-  execFileSync("magick", [source, "-resize", "1800x1800>", "-quality", "85", target]);
+for (const width of [800, 1200]) {
+  execFileSync("magick", [join(root, "assets/photography/generated/editorial-cachos.png"), "-resize", `${width}x`, "-quality", "82", "-strip", join(dist, "images", `editorial-cachos-${width}.webp`)]);
 }
+await write("images/slide-placeholder.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90"><rect width="160" height="90" fill="#d8d4c9"/></svg>');
 
-try {
-  await cp(join(root, "deliverables", "kit-digital", "open-graph.jpg"), join(dist, "brand", "open-graph.jpg"));
-} catch {}
+// Dimensões reais dos mockups (evitam salto de layout e alimentam srcset).
+const manifest = JSON.parse(await readFile(join(root, "src/data/mockups.json"), "utf8"));
+const webps = (await readdir(join(root, "public/mockups"))).filter((f) => f.endsWith("-1600.webp"));
+/** @type {Record<string, [number, number]>} */
+const sizes = {};
+if (webps.length) {
+  const out = execFileSync("magick", ["identify", "-format", "%f %w %h\n", ...webps.map((f) => join(root, "public/mockups", f))]).toString();
+  for (const line of out.trim().split("\n")) {
+    const [file, w, h] = line.split(" ");
+    sizes[file.replace("-1600.webp", "")] = [Number(w), Number(h)];
+  }
+}
+const ctx = { manifest, sizes };
+const missing = manifest.itens.filter((/** @type {{slug:string}} */ i) => !sizes[i.slug]).map((/** @type {{slug:string}} */ i) => i.slug);
+if (missing.length) console.warn(`Aviso: ${missing.length} mockups ainda sem imagem web: ${missing.join(", ")}`);
 
-await writeFile(join(dist, "robots.txt"), "User-agent: *\nAllow: /\n");
-console.log(`Site gerado em ${dist}`);
+// Páginas.
+await write("index.html", landing(ctx));
+await write("aplicacoes/index.html", aplicacoes(ctx));
+await write("manual/index.html", manual(ctx));
+await write("apresentacao/index.html", apresentacao(ctx));
+await write("decisoes/index.html", decisoes(ctx));
+await write("landing-conceito/index.html", landingConceito(ctx));
+await write("404.html", (await readFile(join(dist, "index.html"), "utf8")).replace(/<main id="conteudo">[\s\S]*<\/main>/, '<main id="conteudo"><section class="page-intro inner"><p class="breadcrumbs">Erro 404</p><h1>Página não encontrada.</h1><div class="actions"><a class="button fill" href="/">Voltar ao início</a></div></section></main>').replace(/<title>[^<]*<\/title>/, "<title>Página não encontrada — Meu Cabelo Mais</title>"));
+
+// Versões de impressão (Playwright → PDF). Mesmo conteúdo da web.
+const printCtx = { ...ctx, print: true };
+const printHead = (/** @type {string} */ title, /** @type {string} */ css) => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${title}</title><link rel="stylesheet" href="/styles.css">${css}<link rel="stylesheet" href="/print.css"></head>`;
+const pages = manualPages(printCtx);
+await write("manual/impressao/index.html", `${printHead("Manual de marca — Meu Cabelo Mais", "")}<body class="print-manual">${pages.map((p, i) => `
+<section class="sheet ${p.tema ?? ""}" id="${p.id}">
+  ${p.tema === "capa" ? "" : `<header class="sheet-head"><span>Meu Cabelo Mais · Manual de marca ${PROJETO.versao}</span><span>${p.titulo}</span></header>
+  <div class="sheet-title"><span class="no">${p.no}</span><h2>${p.titulo}</h2>${p.status ? `<span class="status ${p.status}">${{ conceito: "Conceito", pendente: "Pendente de aprovação", validado: "Validado" }[p.status]}</span>` : ""}</div>`}
+  <div class="sheet-body">${p.id === "ficha" ? `${p.html}<div class="sheet-toc"><p class="eyebrow">Sumário</p><ol>${pages.filter((x) => !x.soImpressao).map((x) => `<li><span>${x.no}</span>${x.titulo}</li>`).join("")}</ol></div>` : p.html}</div>
+  ${p.tema === "capa" ? "" : `<footer class="sheet-foot"><span>${PROJETO.data}</span><span>${String(i + 1).padStart(2, "0")} / ${pages.length}</span></footer>`}
+</section>`).join("")}</body></html>`);
+const deck = slides(printCtx);
+await write("apresentacao/impressao/index.html", `${printHead("Apresentação — Meu Cabelo Mais", '<link rel="stylesheet" href="/deck.css">')}<body class="print-deck">${deck.map((s) => `<section class="slide ${s.cls ?? ""}">${s.html}</section>`).join("")}</body></html>`);
+
+// Downloads: PDFs e kit de identidade compactado (sem ferramentas de desenvolvimento).
+await mkdir(join(dist, "downloads"), { recursive: true });
+for (const [from, to] of [["brand-book/manual-meu-cabelo-mais.pdf", "manual-meu-cabelo-mais.pdf"], ["brand-book/manual-meu-cabelo-mais-leve.pdf", "manual-meu-cabelo-mais-leve.pdf"], ["apresentacao-cliente/apresentacao-meu-cabelo-mais.pdf", "apresentacao-meu-cabelo-mais.pdf"]]) {
+  await copyIfPresent(join(root, "deliverables", from), join(dist, "downloads", to));
+}
+execFileSync("zip", ["-qr", "-X", join(dist, "downloads/kit-identidade-meu-cabelo-mais.zip"), "identidade-vetorial", "kit-digital"], { cwd: join(root, "deliverables") });
+
+await copyIfPresent(join(root, "deliverables/kit-digital/open-graph.jpg"), join(dist, "brand/open-graph.jpg"));
+await write("site.webmanifest", JSON.stringify({ name: "Meu Cabelo Mais", short_name: "Meu Cabelo Mais", lang: "pt-BR", start_url: "/", display: "standalone", background_color: "#eeeae2", theme_color: "#1d2027", icons: [{ src: "/brand/icone-192.png", sizes: "192x192", type: "image/png" }, { src: "/brand/icone-512.png", sizes: "512x512", type: "image/png" }] }, null, 2));
+// Showroom privado: não indexar até decisão da cliente.
+await write("robots.txt", "User-agent: *\nDisallow: /\n");
+console.log(`Site gerado em ${dist} (${Object.keys(sizes).length} mockups com imagem).`);
