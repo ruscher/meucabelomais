@@ -66,7 +66,7 @@ export function slides(ctx) {
     { titulo: "Decisões", cls: "s-paper", html: `<div class="s-grid two"><div><p class="s-eyebrow">Para decidir</p><h2 class="s-h1">Quatro decisões simples.</h2></div>
       <ol class="s-list">${[["Aprovar a direção visual", "Editorial Silver ou outra atmosfera."], ["Escolher variantes", "Assinatura horizontal, padrão e tagline."], ["Validar o briefing", "Operação, público e diferenciais."], ["Informar dados reais", "Contatos, equipe, endereço e medidas."]].map(([a, b]) => `<li><strong>${a}</strong><span>${b}</span></li>`).join("")}</ol></div>${foot("25")}` },
     { titulo: "Próximos passos", cls: "s-mist", html: `<div class="s-head"><p class="s-eyebrow">Implantação</p><h2 class="s-h2">Da aprovação à produção.</h2></div><ol class="s-timeline">${PROXIMOS_PASSOS.map(([a, b]) => `<li><strong>${a}</strong><span>${b}</span></li>`).join("")}</ol>${foot("26")}` },
-    { titulo: "Encerramento", cls: "s-dark s-pattern", html: `<div class="s-copy center"><img class="s-logo-close" src="/brand/monograma-perola.svg" alt="Monograma Meu Cabelo Mais"><p class="s-lead">Obrigado.</p><p class="s-note light">Todas as aplicações são simulações conceituais, sujeitas à aprovação e à validação técnica.</p></div>` }
+    { titulo: "Encerramento", cls: "s-dark s-pattern", html: `<div class="s-copy center"><img class="s-logo-close" src="/brand/monograma-perola.svg" alt="Monograma Meu Cabelo Mais"><p class="s-lead">Agradecemos a atenção.</p><p class="s-note light">Todas as aplicações são simulações conceituais, sujeitas à aprovação e à validação técnica.</p></div>` }
   ];
   return list;
 }

@@ -536,9 +536,7 @@ def embroidery_maps(name, variant="monograma-uma-cor-preto", height_mm=60.0, px_
     # Direção em UV (v para cima: inverte y da imagem).
     d = np.stack([tx * 0.5 + 0.5, -ty * 0.5 + 0.5, np.full_like(tx, 0.5)], axis=-1)
     _write_png(out_d, d, rgb=True)
-    # Máscara com borda levemente irregular (pontos de agulha).
-    m = np.clip((dist + 0.5 - 0.6 * (pierce - 0.5)) , 0, 1) * inside
-    m = ndimage.gaussian_filter(np.maximum(m, ndimage.gaussian_filter(inside.astype(np.float32), 0.7) * 0.0), 0.6)
+    # Máscara (alpha) com antisserrilhado leve.
     rgba = np.zeros((rows, cols, 4), np.float32)
     rgba[..., 3] = np.clip(ndimage.gaussian_filter(inside.astype(np.float32), 0.8), 0, 1)
     rgba[..., 0:3] = 0

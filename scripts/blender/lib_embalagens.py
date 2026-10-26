@@ -287,10 +287,11 @@ def turned_metal(name="aco_torneado", color="#cfd2d6", roughness=0.22, anisotrop
     return mat
 
 
-def frosted_glass(name="vidro_jateado", color="#dfe9ec", roughness=0.32, ior=1.5):
+def frosted_glass(name="vidro_jateado", color="#dfe9ec", roughness=0.32, ior=1.5, milky=0.0):
+    """Vidro jateado; milky > 0 mistura difusão (vidro opalino/leitoso)."""
     mat, nodes, links, bsdf = _new(name)
     bsdf.inputs["Base Color"].default_value = lib.srgb(color)
-    bsdf.inputs["Transmission Weight"].default_value = 1.0
+    bsdf.inputs["Transmission Weight"].default_value = 1.0 - milky
     bsdf.inputs["Roughness"].default_value = roughness
     bsdf.inputs["IOR"].default_value = ior
     coord = nodes.new("ShaderNodeTexCoord")
@@ -443,6 +444,23 @@ def resample(points, step):
     for i in range(1, len(pts)):
         total.append(total[-1] + (pts[i] - pts[i - 1]).length)
     n = max(2, int(total[-1] / step) + 1)
+    out, k = [], 0
+    for i in range(n):
+        s = total[-1] * i / (n - 1)
+        while k < len(pts) - 2 and total[k + 1] < s:
+            k += 1
+        seg = total[k + 1] - total[k]
+        t = 0 if seg == 0 else (s - total[k]) / seg
+        out.append(pts[k].lerp(pts[k + 1], t))
+    return out
+
+
+def resample_n(points, n):
+    """Reamostra uma polilinha em exatamente n pontos igualmente espaçados."""
+    pts = [Vector(p) for p in points]
+    total = [0.0]
+    for i in range(1, len(pts)):
+        total.append(total[-1] + (pts[i] - pts[i - 1]).length)
     out, k = [], 0
     for i in range(n):
         s = total[-1] * i / (n - 1)

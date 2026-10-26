@@ -388,6 +388,9 @@ def apron_mesh(name, top_w=0.26, skirt_w=0.60, bib_h=0.27, length=0.84, step=0.0
             d = length / 2 - v.co.y
             if abs(v.co.x) > top_w / 2 - 0.004 and d > 0.002:
                 v.co.x = math.copysign(half(d), v.co.x)
+    # Vértices que caíram no mesmo ponto viram um só (molas de comprimento zero travam o solver).
+    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=0.0025)
+    bmesh.ops.dissolve_degenerate(bm, edges=bm.edges[:], dist=0.0005)
     bm.to_mesh(me)
     bm.free()
     # UV métrica refeita após o ajuste da borda.
@@ -480,16 +483,16 @@ def uniforme():
     sol.thickness = 0.0009
     sol.offset = 1.0
 
-    maps = la.embroidery_maps("bordado-avental", height_mm=80, px_per_mm=30, thread_mm=0.36)
+    maps = la.embroidery_maps("bordado-avental", height_mm=90, px_per_mm=30, thread_mm=0.36)
     Wm, Hm = maps["size_mm"]
     W_uv = 0.62
-    lc = (W_uv / 2, L - 0.115)
+    lc = (W_uv / 2, L - 0.12)
     rect = (lc[0] - Wm / 2000, lc[1] - Hm / 2000, Wm / 1000, Hm / 1000)
-    mat = la.embroidered_textile("sarja_avental", CHARCOAL, THREAD, maps, rect, pitch=0.0004, kind="twill",
-                                 thread_bump=0.6, thread_depth=0.0003, fabric_bump=0.5, thread_roughness=0.26, sheen=0.5,
-                                 heather=0.06, slub=0.2)
+    mat = la.embroidered_textile("sarja_avental", CHARCOAL, "#c9c5bc", maps, rect, pitch=0.0004, kind="twill",
+                                 thread_bump=0.8, thread_depth=0.0003, fabric_bump=0.7, thread_roughness=0.17, sheen=0.25,
+                                 fabric_roughness=0.95, heather=0.08, slub=0.3)
     apron.data.materials.append(mat)
-    la.displace_from_maps(apron, maps, rect, strength=0.0006)
+    la.displace_from_maps(apron, maps, rect, strength=0.0008)
     apron.modifiers.move(len(apron.modifiers) - 1, 0)
 
     # Alça de pescoço (25 mm): dos cantos do peito até o pino, passando por cima dele (torce 90°).
@@ -521,11 +524,23 @@ def uniforme():
         nrm += [Vector((0, 1, 0))] * len(arc)
         ribbon(f"alca_{side}", pts, 0.025, nrm, strap_mat)
 
+    # Amarras da cintura (25 × 450 mm) pendendo junto às laterais da saia.
+    for side in (-1, 1):
+        sx = side * co[:, 0]
+        edge = co[sx > sx.max() - 0.01]
+        start = Vector(edge[np.argmax(edge[:, 2])]) + Vector((-side * 0.012, 0.007, -0.01))
+        pts, nrm = [], []
+        for i in range(40):
+            t = i / 39
+            pts.append(start + Vector((side * (0.03 * math.sin(min(t * 6, 1.57)) + 0.006 * math.sin(t * 5)), 0.004 * math.sin(t * 4.0), -0.45 * t)))
+            nrm.append(Vector((1, 0, 0)).lerp(Vector((0.9, 0.4 * side, 0)), math.sin(t * 3.1) ** 2))
+        ribbon(f"amarra_{side}", pts, 0.025, nrm, strap_mat)
+
     lib.world_hdri("interior", strength=0.25, tint="#e4e5e3")
     lib.area_light((-2.0, -0.9, 2.0), (0, 0, 1.4), 300, size=(0.9, 1.6), temperature=5800, name="janela")
     la.spot((0.15, -0.45, 2.75), (0.0, 0.0, 1.5), 70, size_deg=60, blend=0.7, radius=0.05, temperature=4000, name="spot")
     lib.area_light((1.2, -1.6, 1.4), (0, 0, 1.4), 40, size=(1.2, 1.2), temperature=5000, name="preenchimento", visible_glossy=False)
-    cam = la.horizontal_camera((0.22, -1.65, 1.5), look_dir_deg=-7, lens=50, target_z=1.45, frame_h=1.6, fstop=4.5, focus=(0.0, -0.05, 1.42))
+    cam = la.horizontal_camera((0.16, -1.25, 1.52), look_dir_deg=-7, lens=50, target_z=1.5, frame_h=1.2, fstop=4.0, focus=(0.0, -0.05, 1.4))
     return cam
 
 

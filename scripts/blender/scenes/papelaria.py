@@ -90,6 +90,14 @@ def janela(alvo, azimute=135, elevacao=38, distancia=1.0, potencia=10, tamanho=(
     return lib.area_light(tuple(loc), alvo, potencia, size=tamanho, temperature=temp, name=nome, visible_glossy=False)
 
 
+def espelho_normal(cam_loc, alvo, normal, distancia=0.6):
+    """Ponto na direção especular da câmera sobre uma superfície de normal qualquer."""
+    d = (Vector(alvo) - Vector(cam_loc)).normalized()
+    n = Vector(normal).normalized()
+    r = d - 2 * d.dot(n) * n
+    return tuple(Vector(alvo) + r * distancia)
+
+
 def espelho_camera(cam_loc, alvo, distancia=0.9):
     """Ponto na direção especular da câmera sobre superfície horizontal (para posicionar softboxes de reflexo)."""
     d = Vector(alvo) - Vector(cam_loc)
@@ -323,9 +331,9 @@ def m_superficie_clara_fria():
     return once("sup_clara_fria", lambda: lib.plaster("superficie_clara_fria", color="#c9cac6", scale=6, variation=0.05, bump=0.04, roughness=0.8, fine=1200))
 
 
-def m_tenda(nome, frase, w_mm, h_mm, base="papel", foil=False, sub=None, mono_h=13, frase_size=6.2):
+def m_tenda(nome, frase, w_mm, h_mm, base="papel", foil=False, sub=None, mono_h=13, frase_size=6.2, peso=400, familia=None):
     def f():
-        a = P.tenda_frente(nome, frase, w_mm, h_mm, mono_h=mono_h, frase_size=frase_size, sub=sub)
+        a = P.tenda_frente(nome, frase, w_mm, h_mm, mono_h=mono_h, frase_size=frase_size, sub=sub, peso=peso, familia=familia)
         if foil:
             return P.impresso(nome, base=base, art=a["art"], foil=a["mono"], sink=a["mono_blur"], rugosidade=0.82,
                               foil_cor="#c8c9cc", foil_rug=0.14)
@@ -348,7 +356,7 @@ def v12():
     lib.setup_render(2000, 2500, samples=384)
     lib.world_hdri("interior", strength=0.12, rotation=180, tint="#e8ecf0")
     fundo(m_parede("#a7b2b6"), parede_y=0.45)
-    mat = m_tenda("obrigada", "Obrigada pela confiança.", 140, 90, base="papel", mono_h=17, frase_size=6.4)
+    mat = m_tenda("obrigada", "Agradecemos a sua confiança.", 140, 90, base="papel", mono_h=17, frase_size=6.0, peso=500)
     t = P.tenda("tenda", 0.140, 0.090, 0.0005, [mat, m_borda_perola(), m_papel_liso()], abertura=21)
     t.location = (0.0, 0.0, 0.00012)
     t.rotation_euler.z = math.radians(-27)
@@ -420,7 +428,7 @@ def v27():
     pilha_cartoes(0.215, 0.05, n=7, rz=-9, seed=8)
     cartao_visita("virado", 0.255, 0.135, 0.0, rz=13, virado=True)
     # Cartão de agradecimento em pé, ao fundo.
-    mat = m_tenda("obrigada", "Obrigada pela confiança.", 140, 90, base="papel", mono_h=17, frase_size=6.4)
+    mat = m_tenda("obrigada", "Agradecemos a sua confiança.", 140, 90, base="papel", mono_h=17, frase_size=6.0, peso=500)
     t = P.tenda("tenda", 0.140, 0.090, 0.0005, [mat, m_borda_perola(), m_papel_liso()], abertura=21)
     t.location = (0.085, 0.215, 0.00012)
     t.rotation_euler.z = math.radians(-10)
@@ -453,7 +461,7 @@ def v05():
     aco = lib.brushed_metal("aco_bandeja", color="#cdd0d4", roughness=0.2, anisotropy=0.7)
     bx, by, brz = -0.03, -0.035, -8
     P.bandeja("bandeja", w=0.30, h=0.20, r=0.028, mat=aco, x=bx, y=by, z=H, rz=brz)
-    mat = m_tenda("boasvindas", "Seja bem-vinda", 120, 78, base="papel", foil=True, mono_h=17, frase_size=7.0)
+    mat = m_tenda("boasvindas", "Boas-vindas", 120, 78, base="papel", foil=True, mono_h=17, frase_size=7.0, peso=400, familia=lib.SERIF_TEXT)
     t = P.tenda("tenda_bv", 0.120, 0.078, 0.0005, [mat, m_borda_perola(), m_papel_liso()], abertura=20)
     t.location = (bx - 0.02, by - 0.005, H + 0.0012 + 0.00012)
     t.rotation_euler.z = math.radians(brz - 6)
@@ -474,6 +482,12 @@ def v05():
     lib.sun(direction_deg=sun_deg, strength=3.0, angle=1.0, temperature=5300)
     lib.foliage((0.22, 0.40, 0.80), sun_deg, distance=1.0, count=90, spread=(0.08, 0.08), leaf=(0.025, 0.07), seed=17)
     lib.reflection_card((-0.2, -1.0, 1.6), (bx, by, H), size=(1.6, 0.8), color="#f2f4f6", strength=1.4)
+    # Reflexo em degradê para o foil da face frontal do cartão (face inclinada 20° para trás).
+    rz = math.radians(brz - 6)
+    normal = Vector((0, -math.cos(math.radians(20)), math.sin(math.radians(20))))
+    normal.rotate(__import__("mathutils").Euler((0, 0, rz)))
+    esp = Vector(espelho_normal(cam_loc, alvo, normal, 0.6)) + Vector((-0.11, 0.045, 0))
+    P.softbox_gradiente(tuple(esp), alvo, size=(0.35, 0.3), cor="#ffffff", forca=(0.0, 3.0), eixo="X", nome="softbox_foil")
     lib.render(OUTPUT)
 
 

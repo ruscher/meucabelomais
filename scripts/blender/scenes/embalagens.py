@@ -203,8 +203,8 @@ def label_art(w, h, name):
     return E.raster(f"{name}-arte", w, h, art, px_per_mm=40), E.raster(f"{name}-foil", w, h, foil, px_per_mm=40)
 
 
-def frasco_obj(name="frasco", location=(0, 0, 0), rotation=(0, 0, 0), label=True):
-    glass = E.frosted_glass("vidro_gelo", color="#dde9ec", roughness=0.30)
+def frasco_obj(name="frasco", location=(0, 0, 0), rotation=(0, 0, 0), label=True, milky=0.0):
+    glass = E.frosted_glass("vidro_gelo", color="#dde9ec" if not milky else "#e9f0f2", roughness=0.30, milky=milky)
     metal = E.turned_metal("aco_torneado", color="#d2d5d9", roughness=0.2)
     tube = lib.principled("tubo", "#f4f6f6", roughness=0.15, transmission=1.0, ior=1.45)
     R, H = 0.024, 0.118
@@ -433,19 +433,24 @@ def kit():
     Ll, Wl = L + 0.0050, W + 0.0050
     mask = foil_mask("kit-tampa", Ll * 1000, Wl * 1000, E.logo_at("monograma-uma-cor-preto", Ll * 500, Wl * 500, height=74), ppm=14)
     base, lid, (Ll, Wl) = rigid_box(L, W, Hb, Hl, "azul_original", mask)
-    lid.location = (0.385, 0.13, 0.0)
-    lid.rotation_euler.z = math.radians(11)
+    lid_pos = (0.265, 0.28, 0.0)
+    lid.location = lid_pos
+    lid.rotation_euler.z = math.radians(16)
 
     ix, iy = L / 2 - wall, W / 2 - wall
     bed = Hb - 0.040
-    cr = E.crinkle_field(seed=17, scale=26, amp=0.0035, ridge=1.0)
+    cr_big = E.crinkle_field(seed=17, scale=11, amp=0.0045, ridge=0.5)
+    cr_fine = E.crinkle_field(seed=23, scale=34, amp=0.0012, ridge=1.0)
+
+    def cr(x, y):
+        return cr_big(x, y) + cr_fine(x, y)
 
     # Frasco deitado (eixo em +x), rótulo virado para cima/frente.
     Rb = 0.024
     yb, xb = 0.048, -0.118
     za = bed + Rb - 0.007
     rot = (Matrix.Rotation(math.pi / 2, 4, "Y") @ Matrix.Rotation(math.radians(-50), 4, "Z")).to_euler()
-    frasco_obj("frasco", location=(xb, yb, za), rotation=tuple(rot))
+    frasco_obj("frasco", location=(xb, yb, za), rotation=tuple(rot), milky=0.35)
 
     # Cartão sobre a seda, levemente girado.
     cw, ch, ct = 0.120, 0.080, 0.0008
@@ -470,7 +475,8 @@ def kit():
 
     def z_bed(x, y):
         edge = min(ix - abs(x), iy - abs(y))
-        z = bed + cr(x, y) + 0.012 * math.exp(-max(edge, 0) / 0.012)
+        near = math.exp(-max(edge, 0) / 0.02)
+        z = bed + cr(x, y) * (1 + 1.2 * near) + 0.012 * math.exp(-max(edge, 0) / 0.012)
         # ninho do frasco
         a = x - xb
         r = bottle_radius(a)
@@ -517,11 +523,9 @@ def kit():
         fil2 = E.fillet(pts3[-k - 1:], radius=[0.006, 0.0012, 0.0012], steps=6)
         row = fil[:-1] + pts3[k:-k] + fil2[1:]
         rows.append(row)
-    m = min(len(r) for r in rows)
-    rows = [E.resample(r, 1e-9)[:0] or E.resample(r, (sum((r[j + 1] - r[j]).length for j in range(len(r) - 1))) / (m * 1.6)) for r in rows]
-    m = min(len(r) for r in rows)
-    rows = [E.resample(r, sum((r[j + 1] - r[j]).length for j in range(len(r) - 1)) / (m - 1))[:m] for r in rows]
-    m = min(len(r) for r in rows)
+    # Reamostra todas as seções com o mesmo número de pontos (malha regular).
+    m = 260
+    rows = [E.resample_n(r, m) for r in rows]
     verts, faces = [], []
     for i, r in enumerate(rows):
         for j in range(m):
@@ -542,23 +546,35 @@ def kit():
     rib = E.ribbon_mat("gorgorao", "pervinca", kind="grosgrain")
     pts = [(x0r, y_r, zr_in), (ix - 0.012, y_r, zr_in + 0.001), (L / 2 - 0.0011, y_r, Hb + 0.0007 + rt / 2 + 0.0002),
            (L / 2 + 0.0007 + rt / 2 + 0.0003, y_r, Hb - 0.0015), (L / 2 + 0.0007 + rt / 2 + 0.0003, y_r, rt / 2 + 0.0004),
-           (L / 2 + 0.025, y_r, rt / 2 + 0.0001), (L / 2 + 0.17, y_r - 0.0, rt / 2 + 0.0001)]
-    E.strip("fita", E.fillet(pts, radius=[0.01, 0.0018, 0.0018, 0.004, 0.02], steps=10), rw, Vector((0, 1, 0)), rib, thickness=rt, segs=6, vcut=(0, 0.009))
+           (L / 2 + 0.025, y_r, rt / 2 + 0.0001), (L / 2 + 0.07, y_r, rt / 2 + 0.0001)]
+    path = E.fillet(pts, radius=[0.01, 0.0018, 0.0018, 0.004, 0.02], steps=10)
+    # Cacho: o gorgorão guarda a curvatura do rolo e faz uma volta solta antes de assentar de novo.
+    xc, rc = L / 2 + 0.07, 0.019
+    loop = []
+    dy = -(rw + 0.004)  # a volta desloca a fita de lado (hélice), sem se atravessar
+    for k in range(1, 61):
+        t = k / 60
+        a = -math.pi / 2 + math.tau * t
+        loop.append(Vector((xc + rc * math.cos(a) + 0.012 * t, y_r + dy * E.smoothstep(0.1, 0.9, t), rt / 2 + 0.0001 + rc + rc * math.sin(a))))
+    loop[-1].z = rt / 2 + 0.0001
+    tail = [Vector((xc + 0.012 + 0.004 * k, y_r + dy - 0.0006 * k, rt / 2 + 0.0001)) for k in range(1, 22)]
+    path = E.resample(path + loop + tail, 0.001)
+    E.strip("fita", path, rw, Vector((0, 1, 0)), rib, thickness=rt, segs=6, vcut=(0, 0.009))
 
-    lib.box("mesa", (2.4, 1.4, 0.04), location=(0, 0.2, -0.02), bevel=0.003, material=travertine())
+    lib.box("mesa", (2.4, 2.4, 0.04), location=(0, -0.2, -0.02), bevel=0.003, material=travertine())
     studio_backdrop("perola", y=0.75, floor_z=-0.04)
     lib.world_hdri("interior", strength=0.06, rotation=120, tint="#f1f1ef")
-    sun_deg = (56, 0, -46)
+    sun_deg = (44, 0, -46)
     lib.sun(direction_deg=sun_deg, strength=3.0, angle=0.8, temperature=5400)
-    E.branch_shadow((-0.25, 0.25, 0.0), sun_deg, distance=0.8, branches=4, leaves=15, leaf=(0.05, 0.012), spread=(0.14, 0.12), seed=44)
+    E.branch_shadow((-0.22, 0.30, 0.0), sun_deg, distance=0.8, branches=4, leaves=15, leaf=(0.05, 0.012), spread=(0.14, 0.12), seed=44)
     lib.area_light((0.8, -0.7, 0.9), (0.05, 0, 0.05), 14, size=(1.0, 1.0), temperature=5800, name="rebatedor", visible_glossy=False)
-    cam = Vector((0.30, -0.80, 0.86))
-    tgt = Vector((0.085, 0.03, 0.035))
+    cam = Vector((0.30, -0.70, 0.66))
+    tgt = Vector((0.085, 0.07, 0.03))
     # Reflexos dos foils horizontais (tampa e cartão) e do rótulo.
-    for nm, pt in (("tampa", Vector((0.385, 0.13, Hl))), ("cartao", Vector((cc.x, cc.y, zc)))):
+    for nm, pt in (("tampa", Vector((lid_pos[0], lid_pos[1], Hl))), ("cartao", Vector((cc.x, cc.y, zc)))):
         E.reflection_edge(pt, cam, (0, 0, 1), distance=0.5, size=(0.7, 0.5), edge_offset=-0.03, side=1, color="#eef1f5", strength=1.5, name=f"softbox_{nm}")
     lib.reflection_card((-0.2, -0.5, 0.7), (xb + 0.05, yb, za), size=(0.5, 0.3), color="#f1f3f5", strength=1.6, name="softbox_rotulo")
-    lib.camera(tuple(cam), tuple(tgt), lens=50, fstop=5.6, focus=(cc.x, cc.y, zc))
+    lib.camera(tuple(cam), tuple(tgt), lens=52, fstop=4.5, focus=(cc.x - 0.02, cc.y + 0.04, zc))
 
 
 

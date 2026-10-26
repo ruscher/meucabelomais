@@ -81,7 +81,11 @@ test("licenças das fontes acompanham o projeto", async () => {
 
 test("nenhum contato, depoimento ou promessa inventados no conteúdo", async () => {
   const sources = ["src/pages.mjs", "src/content/marca.mjs", "src/content/manual.mjs", "src/content/deck.mjs", "scripts/render-pieces.mjs"];
-  const text = (await Promise.all(sources.map((f) => readFile(f, "utf8")))).join("\n");
+  const { VOZ } = await import("../src/content/marca.mjs");
+  // Contraexemplos do guia de voz ("nunca assim", "evitar") existem para serem mostrados como proibidos.
+  const forbiddenExamples = [...VOZ.evitar, ...VOZ.exemplos.map(([, no]) => no)];
+  let text = (await Promise.all(sources.map((f) => readFile(f, "utf8")))).join("\n");
+  for (const example of forbiddenExamples) text = text.replaceAll(JSON.stringify(example).slice(1, -1), "");
   assert.doesNotMatch(text, /\(\d{2}\)\s?\d{4,5}-\d{4}/, "telefone");
   assert.doesNotMatch(text, /[\w.]+@[\w-]+\.(com|br)/, "e-mail");
   assert.doesNotMatch(text, /(resultado garantido|garantimos|cura\b|100% de crescimento|depoimento de)/i);

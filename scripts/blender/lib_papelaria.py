@@ -169,7 +169,7 @@ def pasta_bolso(w=230, h=105, h_esq=85):
     return dict(foil=foil, sink=borrar(foil, 3))
 
 
-def tenda_frente(nome, frase, w, h, mono_h=13, frase_size=6.2, foil=False, sub=None):
+def tenda_frente(nome, frase, w, h, mono_h=13, frase_size=6.2, foil=False, sub=None, peso=400, familia=None):
     """Cartão em tenda (arte da face externa desdobrada, w × 2h): a face frontal ocupa a metade inferior.
 
     Monograma em relevo seco (deboss) ou foil + frase em Bodoni Moda 28pt.
@@ -177,7 +177,7 @@ def tenda_frente(nome, frase, w, h, mono_h=13, frase_size=6.2, foil=False, sub=N
     cy = h + h * 0.40
     mono = logo("monograma-uma-cor-preto", w / 2, cy - mono_h * 0.15, height=mono_h)
     ty = cy + mono_h / 2 + frase_size * 1.9
-    art_c = txt(w / 2, ty, frase, frase_size, fill="carvao", anchor="middle")
+    art_c = txt(w / 2, ty, frase, frase_size, family=familia or lib.SERIF, fill="carvao", anchor="middle", weight=peso)
     art_c += linha(w / 2 - 5, ty + frase_size * 1.25, w / 2 + 5, ty + frase_size * 1.25, cor="prata", w=0.22)
     if sub:
         art_c += txt(w / 2, ty + frase_size * 2.6, sub, 1.9, family=lib.SANS, fill="#6b707a", anchor="middle", spacing=0.5)

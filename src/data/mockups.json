@@ -124,8 +124,8 @@
           "05-mesa-de-boas-vindas"
         ]
       },
-      "legenda": "Simulação conceitual de mesa de boas-vindas com cartão e bandeja de metal escovado.",
-      "producao": "Cartão em papel algodão com monograma; bandeja e mobiliário ilustrativos.",
+      "legenda": "Simulação conceitual de mesa de boas-vindas em travertino com bandeja de aço escovado e cartão com o monograma.",
+      "producao": "Cartão em tenda de papel algodão 450 g/m² com hot stamping prata; mobiliário e bandeja ilustrativos.",
       "alt": "Mesa lateral com bandeja de metal escovado, cartão de boas-vindas com o monograma e um pequeno vaso."
     },
     {
@@ -192,8 +192,8 @@
           "27-conjunto-papelaria"
         ]
       },
-      "legenda": "Simulação conceitual do sistema de papelaria completo.",
-      "producao": "Papéis algodão e texturizados, hot stamping prata e relevo seco; formatos e gramaturas a fechar com a gráfica.",
+      "legenda": "Simulação conceitual do sistema de papelaria: pasta, timbrado, envelope com lacre, cartões e cartão de agradecimento.",
+      "producao": "Os mesmos acabamentos das peças individuais; formatos e gramaturas a fechar com a gráfica.",
       "alt": "Conjunto de papelaria Meu Cabelo Mais com papel timbrado, envelope, cartões e pasta sobre superfície clara."
     },
     {
@@ -209,8 +209,8 @@
           "08-cartao-de-visita"
         ]
       },
-      "legenda": "Simulação conceitual de cartão de visita com hot stamping prata e verso carvão.",
-      "producao": "Papel algodão 600 g/m², hot stamping prata na frente, verso carvão; 90 × 50 mm.",
+      "legenda": "Simulação conceitual de cartões pérola com logotipo em hot stamping prata e verso carvão com o padrão tom sobre tom.",
+      "producao": "Duplex de papel algodão 600 g/m² (frente pérola, verso carvão), hot stamping prata, verniz localizado no padrão, borda pintada carvão; 90 × 50 mm.",
       "alt": "Cartões de visita Meu Cabelo Mais com logotipo em hot stamping prata e verso carvão."
     },
     {
@@ -226,8 +226,8 @@
           "09-papel-timbrado"
         ]
       },
-      "legenda": "Simulação conceitual de papel timbrado A4 com a assinatura horizontal.",
-      "producao": "Papel offset ou algodão 120 g/m²; impressão digital ou offset; A4.",
+      "legenda": "Simulação conceitual de papel timbrado A4 com a assinatura horizontal e filete prata no rodapé.",
+      "producao": "Papel algodão 120 g/m², offset 2 cores; texto de corpo ilustrativo (lorem ipsum).",
       "alt": "Folha A4 timbrada com a assinatura Meu Cabelo Mais no topo."
     },
     {
@@ -243,8 +243,8 @@
           "10-envelope"
         ]
       },
-      "legenda": "Simulação conceitual de envelope com lacre do monograma.",
-      "producao": "Envelope em papel texturizado; lacre ou adesivo com relevo do monograma.",
+      "legenda": "Simulação conceitual de envelope DL azul-gelo selado com lacre de cera do monograma.",
+      "producao": "Envelope DL 220 × 110 mm em papel 120 g/m² azul-gelo; lacre de cera com sinete do monograma.",
       "alt": "Envelope claro fechado com lacre do monograma Meu Cabelo Mais."
     },
     {
@@ -260,8 +260,8 @@
           "11-pasta-institucional"
         ]
       },
-      "legenda": "Simulação conceitual de pasta institucional carvão com hot stamping prata.",
-      "producao": "Cartão 350 g/m² carvão, hot stamping prata, bolsa interna com encaixe para cartão.",
+      "legenda": "Simulação conceitual de pasta carvão com monograma em hot stamping prata, padrão interno e bolso com encaixe para cartão.",
+      "producao": "Cartão triplex 350 g/m² carvão, hot stamping prata, verniz localizado no padrão interno, bolso com encaixe de 4 cantos.",
       "alt": "Pasta carvão com o monograma em hot stamping prata e folha timbrada."
     },
     {
@@ -277,9 +277,9 @@
           "12-cartao-agradecimento"
         ]
       },
-      "legenda": "Simulação conceitual de cartão de agradecimento com relevo seco.",
-      "producao": "Papel algodão 600 g/m² com relevo seco do monograma.",
-      "alt": "Cartão com a frase Obrigada pela confiança e o monograma em relevo seco."
+      "legenda": "Simulação conceitual de cartão dobrado com o monograma em relevo seco.",
+      "producao": "Papel algodão 450 g/m², vinco central, relevo seco sem tinta, impressão 1 cor carvão.",
+      "alt": "Cartão com a frase Agradecemos a sua confiança e o monograma em relevo seco."
     },
     {
       "slug": "13-cartao-agendamento",
@@ -294,8 +294,8 @@
           "13-cartao-agendamento"
         ]
       },
-      "legenda": "Simulação conceitual de cartão de agendamento com campos em branco.",
-      "producao": "Papel com superfície que aceite escrita a caneta; campos definidos após validação da operação.",
+      "legenda": "Simulação conceitual de cartão de agendamento com campos em branco e monograma prata.",
+      "producao": "Duplex algodão 600 g/m² com superfície que aceite caneta; campos definidos após validação da operação.",
       "alt": "Cartão de agendamento com campos Próximo encontro, Data e Horário em branco."
     },
     {

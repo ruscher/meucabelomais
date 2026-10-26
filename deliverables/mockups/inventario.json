@@ -54,8 +54,8 @@
       "altura": 2500,
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
-      "producao": "Cartão em papel algodão com monograma; bandeja e mobiliário ilustrativos.",
-      "sha256": "0266154d19d5e2c71fa521e2f000459a0e6661e3a2273e2a3f4d9a1c83d716f3"
+      "producao": "Cartão em tenda de papel algodão 450 g/m² com hot stamping prata; mobiliário e bandeja ilustrativos.",
+      "sha256": "21d09aea24bf37db882cd86475184d34cbe7c8858c6389e7c7b4d57113e58694"
     },
     {
       "arquivo": "27-conjunto-papelaria.jpg",
@@ -65,8 +65,8 @@
       "altura": 1600,
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
-      "producao": "Papéis algodão e texturizados, hot stamping prata e relevo seco; formatos e gramaturas a fechar com a gráfica.",
-      "sha256": "ad2317253a6c7e9c59cc7a8031b7823dbb10d4ac5255c60c2a2e9360331f1885"
+      "producao": "Os mesmos acabamentos das peças individuais; formatos e gramaturas a fechar com a gráfica.",
+      "sha256": "4fa42fe5e6e3105d53febfc98949ddc6ac82db4b8c36084f28011030763e29f9"
     },
     {
       "arquivo": "08-cartao-de-visita.jpg",
@@ -76,7 +76,7 @@
       "altura": 1600,
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
-      "producao": "Papel algodão 600 g/m², hot stamping prata na frente, verso carvão; 90 × 50 mm.",
+      "producao": "Duplex de papel algodão 600 g/m² (frente pérola, verso carvão), hot stamping prata, verniz localizado no padrão, borda pintada carvão; 90 × 50 mm.",
       "sha256": "eae7c3951f59d74641781823f5d372d13edaa98dd82e7246b40f92afb2ed3454"
     },
     {
@@ -87,7 +87,7 @@
       "altura": 2500,
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
-      "producao": "Papel offset ou algodão 120 g/m²; impressão digital ou offset; A4.",
+      "producao": "Papel algodão 120 g/m², offset 2 cores; texto de corpo ilustrativo (lorem ipsum).",
       "sha256": "49af1f2f36d78738f5b6acc814f99aeca8a15a77e9ea18302686690492468c28"
     },
     {
@@ -98,7 +98,7 @@
       "altura": 2500,
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
-      "producao": "Envelope em papel texturizado; lacre ou adesivo com relevo do monograma.",
+      "producao": "Envelope DL 220 × 110 mm em papel 120 g/m² azul-gelo; lacre de cera com sinete do monograma.",
       "sha256": "d863df672a35fd00f733b2e9acf5b156136881d44541e597c7175244d291c1ce"
     },
     {
@@ -109,7 +109,7 @@
       "altura": 2500,
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
-      "producao": "Cartão 350 g/m² carvão, hot stamping prata, bolsa interna com encaixe para cartão.",
+      "producao": "Cartão triplex 350 g/m² carvão, hot stamping prata, verniz localizado no padrão interno, bolso com encaixe de 4 cantos.",
       "sha256": "eaaba0d36a97658a9858243e4fb95e55c9aee5fed74ca99676323d49f6d72760"
     },
     {
@@ -120,8 +120,8 @@
       "altura": 2500,
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
-      "producao": "Papel algodão 600 g/m² com relevo seco do monograma.",
-      "sha256": "c22dab81979271b2616147bf1b2eb9ee7301ebb2409cbbc267e4a145921fcc14"
+      "producao": "Papel algodão 450 g/m², vinco central, relevo seco sem tinta, impressão 1 cor carvão.",
+      "sha256": "dd59c773070b97e6d8d346a6c6a44e6447c9910095af61e6bab5bf7336ec5b61"
     },
     {
       "arquivo": "13-cartao-agendamento.jpg",
@@ -131,7 +131,7 @@
       "altura": 1600,
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
-      "producao": "Papel com superfície que aceite escrita a caneta; campos definidos após validação da operação.",
+      "producao": "Duplex algodão 600 g/m² com superfície que aceite caneta; campos definidos após validação da operação.",
       "sha256": "d86d2bb0d136f26dceef343dc564ce81ea8e2f353189a1083c31d835a0cf25e4"
     },
     {
