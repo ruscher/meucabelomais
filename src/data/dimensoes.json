@@ -1,0 +1,130 @@
+{
+  "01-fachada-diurna": [
+    1600,
+    900
+  ],
+  "25-letreiro-aco-escovado": [
+    1600,
+    1067
+  ],
+  "02-letreiro-noturno": [
+    1600,
+    1067
+  ],
+  "03-recepcao-principal": [
+    1600,
+    900
+  ],
+  "04-balcao-recepcao": [
+    1280,
+    1600
+  ],
+  "05-mesa-de-boas-vindas": [
+    1280,
+    1600
+  ],
+  "06-vidro-jateado": [
+    1280,
+    1600
+  ],
+  "07-sinalizacao-interna": [
+    1280,
+    1600
+  ],
+  "26-placa-de-porta": [
+    1280,
+    1600
+  ],
+  "27-conjunto-papelaria": [
+    1600,
+    1067
+  ],
+  "08-cartao-de-visita": [
+    1600,
+    1067
+  ],
+  "09-papel-timbrado": [
+    1280,
+    1600
+  ],
+  "10-envelope": [
+    1280,
+    1600
+  ],
+  "11-pasta-institucional": [
+    1280,
+    1600
+  ],
+  "12-cartao-agradecimento": [
+    1280,
+    1600
+  ],
+  "13-cartao-agendamento": [
+    1600,
+    1067
+  ],
+  "28-kit-presente-aberto": [
+    1600,
+    1067
+  ],
+  "14-sacola-premium": [
+    1280,
+    1600
+  ],
+  "15-caixa-rigida": [
+    1600,
+    1067
+  ],
+  "16-frasco-cosmetico": [
+    1280,
+    1600
+  ],
+  "17-etiqueta-adesivo": [
+    1600,
+    1067
+  ],
+  "29-fita-personalizada": [
+    1280,
+    1600
+  ],
+  "18-necessaire": [
+    1280,
+    1600
+  ],
+  "19-uniforme": [
+    1280,
+    1600
+  ],
+  "20-cracha": [
+    1600,
+    1067
+  ],
+  "30-bordado-macro": [
+    1600,
+    1067
+  ],
+  "21-smartphone-landing": [
+    1280,
+    1600
+  ],
+  "22-notebook-landing": [
+    1600,
+    1067
+  ],
+  "23-post-instagram": [
+    1280,
+    1600
+  ],
+  "24-story-vertical": [
+    900,
+    1600
+  ],
+  "31-carrossel": [
+    1600,
+    667
+  ],
+  "32-assinatura-email": [
+    1600,
+    1000
+  ]
+}

@@ -61,6 +61,10 @@ MCM_PERCENT=40 MCM_SAMPLES=64 scripts/render-scene.sh papelaria /tmp/previa.png 
 
 Regenerar as curvas do wordmark (Python 3 + fontTools): `npm run generate:curves`.
 
+## Publicação (Netlify)
+
+`netlify.toml` publica `dist/` com `npm run build:site`, que só precisa de Node: renders, PDFs, diagramas e o ZIP do kit são gerados localmente com `npm run generate` e versionados. Todas as páginas saem com `X-Robots-Tag: noindex`. Quem tiver o link consegue abrir o site; proteção por senha depende do plano do Netlify.
+
 ## Verificação
 
 ```bash

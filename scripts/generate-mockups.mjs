@@ -91,6 +91,12 @@ for (const extra of manifest.extras ?? []) {
   console.log(`${extra.slug}: extra`);
 }
 
+// Retrato editorial (base gerada por IA) em WebP responsivo para o site.
+await mkdir(join(root, "public/images"), { recursive: true });
+for (const width of [800, 1200]) {
+  magick(join(root, "assets/photography/generated/editorial-cachos.png"), "-resize", `${width}x`, "-quality", "82", "-strip", join(root, "public/images", `editorial-cachos-${width}.webp`));
+}
+
 // Remove derivados que não pertencem mais ao manifesto (inclui PNGs e WebPs do formato antigo).
 const slugs = new Set(manifest.itens.map((/** @type {Item} */ i) => i.slug));
 for (const file of await readdir(finalDir)) {
@@ -116,3 +122,17 @@ for (const item of manifest.itens) {
 }
 await writeFile(join(finalDir, "inventario.json"), `${JSON.stringify({ gerado: "scripts/generate-mockups.mjs", total: inventory.length, itens: inventory }, null, 2)}\n`);
 console.log(`${inventory.length} mockups no inventário.`);
+
+// Dimensões reais das versões web: o build do site lê este arquivo e não depende de ImageMagick.
+/** @type {Record<string, [number, number]>} */
+const dimensions = {};
+for (const item of manifest.itens) {
+  const file = join(webDir, `${item.slug}-1600.webp`);
+  if (await exists(file)) dimensions[item.slug] = /** @type {[number, number]} */ (magick(file, "-format", "%w %h", "info:").split(" ").map(Number));
+}
+await writeFile(join(root, "src/data/dimensoes.json"), `${JSON.stringify(dimensions, null, 2)}\n`);
+
+// Pacote do kit de identidade para download (sem ferramentas de desenvolvimento).
+const kitZip = join(root, "deliverables/kit-identidade-meu-cabelo-mais.zip");
+await rm(kitZip, { force: true });
+execFileSync("zip", ["-qr", "-X", kitZip, "identidade-vetorial", "kit-digital"], { cwd: join(root, "deliverables") });

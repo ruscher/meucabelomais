@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build-diagrams.mjs && node scripts/build-site.mjs",
+    "build:site": "node scripts/build-site.mjs",
     "generate:curves": "node scripts/outline-wordmark.mjs",
     "generate:brand": "node scripts/generate-brand.mjs",
     "generate:fonts": "scripts/build-fonts.sh",

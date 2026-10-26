@@ -1,6 +1,6 @@
 // Gera o site estático em dist/: páginas pré-renderizadas, versões de impressão (fonte dos PDFs) e downloads.
-import { execFileSync } from "node:child_process";
-import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+// Só usa Node: imagens, dimensões e ZIP vêm prontos da etapa de geração (roda também no Netlify).
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { aplicacoes, apresentacao, decisoes, landing, landingConceito, manual } from "../src/pages.mjs";
 import { manualPages } from "../src/content/manual.mjs";
@@ -25,25 +25,13 @@ const copyIfPresent = async (/** @type {string} */ from, /** @type {string} */ t
 await cp(join(root, "public"), dist, { recursive: true });
 for (const file of ["styles.css", "deck.css", "print.css", "site.js"]) await cp(join(root, "src", file), join(dist, file));
 
-// Retrato editorial (base gerada por IA) em WebP responsivo.
-await mkdir(join(dist, "images"), { recursive: true });
-for (const width of [800, 1200]) {
-  execFileSync("magick", [join(root, "assets/photography/generated/editorial-cachos.png"), "-resize", `${width}x`, "-quality", "82", "-strip", join(dist, "images", `editorial-cachos-${width}.webp`)]);
-}
 await write("images/slide-placeholder.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90"><rect width="160" height="90" fill="#d8d4c9"/></svg>');
 
 // Dimensões reais dos mockups (evitam salto de layout e alimentam srcset).
 const manifest = JSON.parse(await readFile(join(root, "src/data/mockups.json"), "utf8"));
-const webps = (await readdir(join(root, "public/mockups"))).filter((f) => f.endsWith("-1600.webp"));
+// Dimensões reais dos mockups (geradas por generate-mockups.mjs) evitam salto de layout e alimentam srcset.
 /** @type {Record<string, [number, number]>} */
-const sizes = {};
-if (webps.length) {
-  const out = execFileSync("magick", ["identify", "-format", "%f %w %h\n", ...webps.map((f) => join(root, "public/mockups", f))]).toString();
-  for (const line of out.trim().split("\n")) {
-    const [file, w, h] = line.split(" ");
-    sizes[file.replace("-1600.webp", "")] = [Number(w), Number(h)];
-  }
-}
+const sizes = JSON.parse(await readFile(join(root, "src/data/dimensoes.json"), "utf8"));
 const ctx = { manifest, sizes };
 const missing = manifest.itens.filter((/** @type {{slug:string}} */ i) => !sizes[i.slug]).map((/** @type {{slug:string}} */ i) => i.slug);
 if (missing.length) console.warn(`Aviso: ${missing.length} mockups ainda sem imagem web: ${missing.join(", ")}`);
@@ -76,7 +64,7 @@ await mkdir(join(dist, "downloads"), { recursive: true });
 for (const [from, to] of [["brand-book/manual-meu-cabelo-mais.pdf", "manual-meu-cabelo-mais.pdf"], ["brand-book/manual-meu-cabelo-mais-leve.pdf", "manual-meu-cabelo-mais-leve.pdf"], ["apresentacao-cliente/apresentacao-meu-cabelo-mais.pdf", "apresentacao-meu-cabelo-mais.pdf"]]) {
   await copyIfPresent(join(root, "deliverables", from), join(dist, "downloads", to));
 }
-execFileSync("zip", ["-qr", "-X", join(dist, "downloads/kit-identidade-meu-cabelo-mais.zip"), "identidade-vetorial", "kit-digital"], { cwd: join(root, "deliverables") });
+await copyIfPresent(join(root, "deliverables/kit-identidade-meu-cabelo-mais.zip"), join(dist, "downloads/kit-identidade-meu-cabelo-mais.zip"));
 
 await copyIfPresent(join(root, "deliverables/kit-digital/open-graph.jpg"), join(dist, "brand/open-graph.jpg"));
 await write("site.webmanifest", JSON.stringify({ name: "Meu Cabelo Mais", short_name: "Meu Cabelo Mais", lang: "pt-BR", start_url: "/", display: "standalone", background_color: "#eeeae2", theme_color: "#1d2027", icons: [{ src: "/brand/icone-192.png", sizes: "192x192", type: "image/png" }, { src: "/brand/icone-512.png", sizes: "512x512", type: "image/png" }] }, null, 2));
