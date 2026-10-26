@@ -1,5 +1,5 @@
 import { spawn, execFileSync } from "node:child_process";
-import { mkdir, cp } from "node:fs/promises";
+import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { chromium } from "playwright";
 
@@ -81,8 +81,5 @@ server.kill("SIGTERM");
 
 execFileSync("magick", [join(screenshotDir, "landing-desktop.png"), "-resize", "1200x630^", "-gravity", "center", "-extent", "1200x630", "-quality", "88", join(digitalDir, "open-graph.jpg")]);
 execFileSync("gs", ["-sDEVICE=pdfwrite", "-dCompatibilityLevel=1.4", "-dPDFSETTINGS=/ebook", "-dNOPAUSE", "-dQUIET", "-dBATCH", `-sOutputFile=${join(brandBookDir, "guia-leve-meu-cabelo-mais.pdf")}`, join(brandBookDir, "manual-meu-cabelo-mais.pdf")]);
-await mkdir(join(root, "public", "downloads"), { recursive: true });
-await cp(join(brandBookDir, "manual-meu-cabelo-mais.pdf"), join(root, "public", "downloads", "manual-meu-cabelo-mais.pdf"));
-await cp(join(brandBookDir, "guia-leve-meu-cabelo-mais.pdf"), join(root, "public", "downloads", "guia-leve-meu-cabelo-mais.pdf"));
-await cp(join(deckDir, "apresentacao-meu-cabelo-mais.pdf"), join(root, "public", "downloads", "apresentacao-meu-cabelo-mais.pdf"));
+execFileSync(process.execPath, [join(root, "scripts/build-site.mjs")], { stdio: "inherit" });
 console.log("PDFs e screenshots exportados.");

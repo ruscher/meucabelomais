@@ -6,6 +6,8 @@ Sistema de identidade premium com landing page, showroom, manual interativo, cat
 
 ## Abrir
 
+Showroom privado publicado: https://meu-cabelo-mais-brand.sharpbasil132.chatgpt.site
+
 ```bash
 npm install
 npx playwright install chromium

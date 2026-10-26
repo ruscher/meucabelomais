@@ -16,7 +16,6 @@ const copyIfPresent = async (from, to) => {
 };
 
 await copyIfPresent(join(root, "public"), dist);
-await copyIfPresent(join(root, "assets", "photography", "generated"), join(dist, "images", "source"));
 await copyIfPresent(join(root, "deliverables", "brand-book"), join(dist, "downloads"));
 await copyIfPresent(join(root, "deliverables", "apresentacao-cliente"), join(dist, "downloads"));
 await copyIfPresent(join(root, "src", "styles.css"), join(dist, "styles.css"));
