@@ -8,3 +8,7 @@ test-results/
 .env.*
 !.env.example
 assets/brand/audit/chromium/
+assets/renders/.cache/
+assets/renders/*.png
+assets/brand/audit/curvas/*.png
+assets/brand/audit/curvas/medicao.svg
