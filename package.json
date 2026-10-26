@@ -1,0 +1,22 @@
+{
+  "name": "meu-cabelo-mais-brand-experience",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Identidade, showroom, manual e landing page da Meu Cabelo Mais.",
+  "scripts": {
+    "dev": "python3 -m http.server 4173 --directory dist",
+    "build": "node scripts/build-site.mjs",
+    "generate:brand": "node scripts/generate-brand.mjs",
+    "generate:mockups": "node scripts/generate-mockups.mjs",
+    "generate:pdf": "node scripts/export-pdfs.mjs",
+    "generate": "npm run generate:brand && npm run generate:mockups && npm run build && npm run generate:pdf",
+    "lint": "node --check src/site.js && node --check scripts/build-site.mjs && node --check scripts/generate-brand.mjs && node --check scripts/generate-mockups.mjs && node --check scripts/export-pdfs.mjs",
+    "typecheck": "tsc -p jsconfig.json",
+    "test": "node --test tests/assets.test.mjs",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "typescript": "5.9.3"
+  }
+}

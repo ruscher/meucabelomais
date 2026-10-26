@@ -1,0 +1,170 @@
+[
+  {
+    "id": 1,
+    "arquivo": "01-fachada-diurna.png",
+    "titulo": "Fachada frontal diurna",
+    "natureza": "conceitual",
+    "base": "imagem autoral + composição"
+  },
+  {
+    "id": 2,
+    "arquivo": "02-fachada-noturna.png",
+    "titulo": "Fachada noturna",
+    "natureza": "conceitual",
+    "base": "imagem autoral + composição"
+  },
+  {
+    "id": 3,
+    "arquivo": "03-recepcao-principal.png",
+    "titulo": "Recepção principal",
+    "natureza": "conceitual",
+    "base": "imagem autoral + composição"
+  },
+  {
+    "id": 4,
+    "arquivo": "04-recepcao-detalhe.png",
+    "titulo": "Recepção — detalhe",
+    "natureza": "conceitual",
+    "base": "imagem autoral + composição"
+  },
+  {
+    "id": 5,
+    "arquivo": "05-sala-de-espera.png",
+    "titulo": "Sala de espera",
+    "natureza": "conceitual",
+    "base": "composição vetorial autoral"
+  },
+  {
+    "id": 6,
+    "arquivo": "06-porta-de-vidro.png",
+    "titulo": "Porta de vidro",
+    "natureza": "conceitual",
+    "base": "composição vetorial autoral"
+  },
+  {
+    "id": 7,
+    "arquivo": "07-sinalizacao-interna.png",
+    "titulo": "Sinalização interna",
+    "natureza": "conceitual",
+    "base": "composição vetorial autoral"
+  },
+  {
+    "id": 8,
+    "arquivo": "08-cartao-de-visita.png",
+    "titulo": "Cartão de visita",
+    "natureza": "conceitual",
+    "base": "composição vetorial autoral"
+  },
+  {
+    "id": 9,
+    "arquivo": "09-papel-timbrado.png",
+    "titulo": "Papel timbrado",
+    "natureza": "conceitual",
+    "base": "composição vetorial autoral"
+  },
+  {
+    "id": 10,
+    "arquivo": "10-envelope.png",
+    "titulo": "Envelope institucional",
+    "natureza": "conceitual",
+    "base": "composição vetorial autoral"
+  },
+  {
+    "id": 11,
+    "arquivo": "11-pasta-institucional.png",
+    "titulo": "Pasta institucional",
+    "natureza": "conceitual",
+    "base": "composição vetorial autoral"
+  },
+  {
+    "id": 12,
+    "arquivo": "12-cartao-agradecimento.png",
+    "titulo": "Cartão de agradecimento",
+    "natureza": "conceitual",
+    "base": "composição vetorial autoral"
+  },
+  {
+    "id": 13,
+    "arquivo": "13-cartao-agendamento.png",
+    "titulo": "Cartão de agendamento",
+    "natureza": "conceitual",
+    "base": "composição vetorial autoral"
+  },
+  {
+    "id": 14,
+    "arquivo": "14-sacola-premium.png",
+    "titulo": "Sacola premium",
+    "natureza": "conceitual",
+    "base": "imagem autoral + composição"
+  },
+  {
+    "id": 15,
+    "arquivo": "15-caixa-rigida.png",
+    "titulo": "Caixa rígida",
+    "natureza": "conceitual",
+    "base": "imagem autoral + composição"
+  },
+  {
+    "id": 16,
+    "arquivo": "16-frasco-cosmetico.png",
+    "titulo": "Frasco conceitual",
+    "natureza": "conceitual",
+    "base": "imagem autoral + composição"
+  },
+  {
+    "id": 17,
+    "arquivo": "17-etiqueta-adesivo.png",
+    "titulo": "Etiqueta e adesivo",
+    "natureza": "conceitual",
+    "base": "composição vetorial autoral"
+  },
+  {
+    "id": 18,
+    "arquivo": "18-necessaire.png",
+    "titulo": "Nécessaire bordada",
+    "natureza": "conceitual",
+    "base": "composição vetorial autoral"
+  },
+  {
+    "id": 19,
+    "arquivo": "19-uniforme.png",
+    "titulo": "Uniforme de atendimento",
+    "natureza": "conceitual",
+    "base": "composição vetorial autoral"
+  },
+  {
+    "id": 20,
+    "arquivo": "20-cracha.png",
+    "titulo": "Crachá genérico",
+    "natureza": "conceitual",
+    "base": "composição vetorial autoral"
+  },
+  {
+    "id": 21,
+    "arquivo": "21-smartphone-landing.png",
+    "titulo": "Landing page no smartphone",
+    "natureza": "conceitual",
+    "base": "imagem autoral + composição"
+  },
+  {
+    "id": 22,
+    "arquivo": "22-notebook-landing.png",
+    "titulo": "Landing page no notebook",
+    "natureza": "conceitual",
+    "base": "imagem autoral + composição"
+  },
+  {
+    "id": 23,
+    "arquivo": "23-post-instagram.png",
+    "titulo": "Post Instagram",
+    "natureza": "conceitual",
+    "base": "imagem autoral + composição"
+  },
+  {
+    "id": 24,
+    "arquivo": "24-story-vertical.png",
+    "titulo": "Story / anúncio vertical",
+    "natureza": "conceitual",
+    "base": "imagem autoral + composição"
+  }
+]
