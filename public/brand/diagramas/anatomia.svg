@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-63.318 51.98 322.46500000000003 187.79" width="1612" height="939"><rect x="-63.318" y="51.98" width="322.46500000000003" height="187.79" fill="#f7f5f0"/><defs>
+    <linearGradient
+       xlink:href="#linearGradient24"
+       id="linearGradient105"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.33409051,0,0,0.33409051,340.2719,-197.22268)"
+       x1="-937.10175"
+       y1="793.86194"
+       x2="-531.00122"
+       y2="1256.7292" />
+    <linearGradient
+       id="linearGradient24">
+      <stop
+         style="stop-color:#9ab5cc;stop-opacity:1;"
+         offset="0"
+         id="stop24" />
+      <stop
+         style="stop-color:#cccccc;stop-opacity:1;"
+         offset="0.45464826"
+         id="stop28" />
+      <stop
+         style="stop-color:#e9e9e8;stop-opacity:1;"
+         offset="0.50447321"
+         id="stop27" />
+      <stop
+         style="stop-color:#b0b0b0;stop-opacity:1;"
+         offset="0.5530957"
+         id="stop26" />
+      <stop
+         style="stop-color:#90aec7;stop-opacity:1;"
+         offset="1"
+         id="stop25" />
+    </linearGradient>
+    <linearGradient
+       xlink:href="#linearGradient50"
+       id="linearGradient104"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.33409051,0,0,0.33409051,285.429,-219.52419)"
+       x1="-846.85718"
+       y1="885.56213"
+       x2="-413.10098"
+       y2="1307.6738" />
+    <linearGradient
+       id="linearGradient50">
+      <stop
+         style="stop-color:#566475;stop-opacity:1;"
+         offset="0"
+         id="stop46" />
+      <stop
+         style="stop-color:#547387;stop-opacity:1;"
+         offset="0.22732413"
+         id="stop51" />
+      <stop
+         style="stop-color:#cccccc;stop-opacity:1;"
+         offset="0.45464826"
+         id="stop47" />
+      <stop
+         style="stop-color:#e9e9e8;stop-opacity:1;"
+         offset="0.50447321"
+         id="stop48" />
+      <stop
+         style="stop-color:#b0b0b0;stop-opacity:1;"
+         offset="0.5530957"
+         id="stop49" />
+      <stop
+         style="stop-color:#262524;stop-opacity:1;"
+         offset="1"
+         id="stop50" />
+    </linearGradient>
+    <linearGradient
+       xlink:href="#linearGradient72"
+       id="linearGradient103"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.33409051,0,0,0.33409051,338.92069,-197.15492)"
+       x1="-937.10175"
+       y1="793.86194"
+       x2="-531.00122"
+       y2="1256.7292" />
+    <linearGradient
+       id="linearGradient72">
+      <stop
+         style="stop-color:#4f4b5a;stop-opacity:1;"
+         offset="0"
+         id="stop68" />
+      <stop
+         style="stop-color:#5f5b6a;stop-opacity:1;"
+         offset="0.20438503"
+         id="stop74" />
+      <stop
+         style="stop-color:#706c7b;stop-opacity:1;"
+         offset="0.34512374"
+         id="stop69" />
+      <stop
+         style="stop-color:#717a85;stop-opacity:1;"
+         offset="0.50258863"
+         id="stop70" />
+      <stop
+         style="stop-color:#708093;stop-opacity:1;"
+         offset="0.65396512"
+         id="stop73" />
+      <stop
+         style="stop-color:#6f87a2;stop-opacity:1;"
+         offset="0.80044478"
+         id="stop71" />
+      <stop
+         style="stop-color:#678493;stop-opacity:1;"
+         offset="1"
+         id="stop72" />
+    </linearGradient>
+    <linearGradient
+       xlink:href="#linearGradient56"
+       id="linearGradient108"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.18435628,0,0,0.18435628,-231.23997,-3.6304913)"
+       x1="1490.0817"
+       y1="1330.7096"
+       x2="1490.0817"
+       y2="1441.8669" />
+    <linearGradient
+       id="linearGradient56">
+      <stop
+         style="stop-color:#30404e;stop-opacity:1;"
+         offset="0"
+         id="stop56" />
+      <stop
+         style="stop-color:#485462;stop-opacity:1;"
+         offset="0.5"
+         id="stop58" />
+      <stop
+         style="stop-color:#2b3641;stop-opacity:1;"
+         offset="1"
+         id="stop57" />
+    </linearGradient>
+    <linearGradient
+       xlink:href="#linearGradient56"
+       id="linearGradient107"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="translate(760)"
+       x1="1490.0817"
+       y1="1330.7096"
+       x2="1490.0817"
+       y2="1441.8669" />
+    <linearGradient
+       xlink:href="#linearGradient89"
+       id="linearGradient110"
+       gradientUnits="userSpaceOnUse"
+       gradientTransform="matrix(0.18455209,0,0,0.18455209,-240.28883,-3.9212912)"
+       x1="1885.2246"
+       y1="1335.3295"
+       x2="1885.2246"
+       y2="1440.1295" />
+    <linearGradient
+       id="linearGradient89">
+      <stop
+         style="stop-color:#979792;stop-opacity:1;"
+         offset="0"
+         id="stop87" />
+      <stop
+         style="stop-color:#706e7c;stop-opacity:1;"
+         offset="0.50285649"
+         id="stop88" />
+      <stop
+         style="stop-color:#688494;stop-opacity:1;"
+         offset="1"
+         id="stop89" />
+    </linearGradient>
+  <linearGradient id="mcmClaroA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f2ed"/><stop offset=".5" stop-color="#e9e9e8"/><stop offset="1" stop-color="#cfd3d6"/></linearGradient><linearGradient id="mcmClaroB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cccccc"/><stop offset=".5" stop-color="#b9bcc8"/><stop offset="1" stop-color="#9ab5cc"/></linearGradient></defs>
+<g id="monograma" transform="translate(-2.8617044)"><path id="path103" fill="url(#linearGradient103)" fill-rule="evenodd" d="m 33.745083,63.350525 c -7.764767,-0.237476 -12.866531,0.773611 -12.866531,0.773611 10.64219,0 29.957166,0.276467 47.807526,21.28284 h -8.131169 v 3.68405 h 6.65519 c 2.139111,0 3.327341,0.910897 3.565011,2.733096 v 61.559248 c 0,4.19903 -1.10925,7.24947 -3.327608,9.15091 -0.792258,0.71301 -3.406188,1.06933 -7.84288,1.06933 v 3.68401 h 14.705135 c 0.130823,11.80596 3.656083,21.82199 10.57476,30.04753 7.130396,8.31879 15.765633,12.47785 25.906653,12.47785 3.82332,0 7.31785,-0.32867 10.48302,-0.98687 21.21034,26.19333 45.39984,18.57947 45.39984,18.57947 -16.66284,-1.34651 -28.0878,-9.44888 -36.48203,-21.78123 4.0393,-2.28601 7.87202,-5.9605 11.4978,-11.02295 l -1.66381,-1.90123 c -4.18468,4.1847 -8.21081,7.32195 -12.078,9.41125 -8.50047,-14.16621 -13.68983,-33.01379 -18.36624,-53.34068 l 8.24893,-20.75842 c 3.63739,0.59194 6.48006,1.91203 8.52851,3.96051 2.58235,2.51777 4.29694,6.32483 5.14326,11.42032 v 20.21044 h -11.05209 v 3.68401 h 33.03728 v -3.68401 H 142.43553 V 89.091026 h 11.05211 v -3.68405 h -22.69808 l -15.70749,38.894044 c -1.33153,-0.0351 -2.76191,-0.0527 -4.2909,-0.0527 -2.32167,0 -4.55944,0.20212 -6.71348,0.60688 -4.7034,-17.11383 -11.751566,-29.545365 -19.792599,-38.548774 0,0 -6.34e-4,-6.35e-4 0,0 L 83.967072,85.407617 H 83.468071 C 67.024911,67.611282 46.687017,63.746958 33.745717,63.351153 Z m 97.757367,30.25644 v 33.359605 c -2.44772,-0.81271 -4.63735,-1.40188 -6.56903,-1.76731 -1.4591,-0.31548 -3.35998,-0.55258 -5.70239,-0.71104 z m -56.805286,0.356441 13.983592,38.406774 c -1.272319,1.10236 -2.498463,2.31635 -3.677834,3.64313 -5.218227,5.81123 -8.527488,12.90985 -9.92884,21.29526 -0.251203,-1.1777 -0.376918,-2.48624 -0.376918,-3.9252 z m 39.029186,33.694964 -5.71666,14.15592 c -0.72567,-3.25585 -1.44704,-6.53942 -2.17396,-9.83837 -0.24131,-1.09498 -0.49118,-2.17308 -0.75009,-3.23397 1.86699,-0.59734 3.88788,-0.9461 6.06257,-1.047 0.89048,-0.0404 1.74973,-0.053 2.57814,-0.0366 z m -21.660357,14.01088 8.894857,24.43005 h 0.0107 c 4.87675,17.3137 10.9839,29.90668 17.4978,39.03476 -2.51604,0.38247 -5.27335,0.5558 -8.27188,0.52009 -6.65505,-0.15847 -12.042724,-3.80269 -16.162532,-10.93308 -3.961312,-7.20962 -5.941667,-16.43927 -5.941667,-27.68946 0,-10.59074 1.323973,-19.04481 3.972901,-25.36172 z"/></g>
+
+<circle cx="32.98" cy="66.85" r="1.3" fill="#a3352b"/><line x1="32.98" y1="66.85" x2="10.68" y2="68.48" stroke="#a3352b" stroke-width=".3"/><text x="-51.32" y="66.98" font-family="'Bodoni Moda 28pt', serif" font-size="6.5" fill="#1d2027">Crescente</text><text x="-51.32" y="73.48" font-family="Lato, sans-serif" font-size="4.2" letter-spacing=".5" fill="#545b66">Traço do C, de fino a grosso</text><circle cx="141.23" cy="94.34" r="1.3" fill="#a3352b"/><line x1="141.23" y1="94.34" x2="172.15" y2="76.48" stroke="#a3352b" stroke-width=".3"/><text x="175.15" y="74.98" font-family="'Bodoni Moda 28pt', serif" font-size="6.5" fill="#1d2027">M didone</text><text x="175.15" y="81.48" font-family="Lato, sans-serif" font-size="4.2" letter-spacing=".5" fill="#545b66">Hastes retas, serifas finas e planas</text><circle cx="86.34" cy="140.72" r="1.3" fill="#a3352b"/><line x1="86.34" y1="140.72" x2="172.15" y2="144.38" stroke="#a3352b" stroke-width=".3"/><text x="175.15" y="142.88" font-family="'Bodoni Moda 28pt', serif" font-size="6.5" fill="#1d2027">Entrelaçamento</text><text x="175.15" y="149.38" font-family="Lato, sans-serif" font-size="4.2" letter-spacing=".5" fill="#545b66">O C atravessa o M</text><circle cx="139.7" cy="223.18" r="1.3" fill="#a3352b"/><line x1="139.7" y1="223.18" x2="10.68" y2="199.35" stroke="#a3352b" stroke-width=".3"/><text x="-51.32" y="197.85" font-family="'Bodoni Moda 28pt', serif" font-size="6.5" fill="#1d2027">Cauda</text><text x="-51.32" y="204.35" font-family="Lato, sans-serif" font-size="4.2" letter-spacing=".5" fill="#545b66">Conduz o olhar ao nome</text></svg>

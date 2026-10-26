@@ -1,170 +1,358 @@
-[
-  {
-    "id": 1,
-    "arquivo": "01-fachada-diurna.png",
-    "titulo": "Fachada frontal diurna",
-    "natureza": "conceitual",
-    "base": "imagem autoral + composição"
-  },
-  {
-    "id": 2,
-    "arquivo": "02-fachada-noturna.png",
-    "titulo": "Fachada noturna",
-    "natureza": "conceitual",
-    "base": "imagem autoral + composição"
-  },
-  {
-    "id": 3,
-    "arquivo": "03-recepcao-principal.png",
-    "titulo": "Recepção principal",
-    "natureza": "conceitual",
-    "base": "imagem autoral + composição"
-  },
-  {
-    "id": 4,
-    "arquivo": "04-recepcao-detalhe.png",
-    "titulo": "Recepção — detalhe",
-    "natureza": "conceitual",
-    "base": "imagem autoral + composição"
-  },
-  {
-    "id": 5,
-    "arquivo": "05-sala-de-espera.png",
-    "titulo": "Sala de espera",
-    "natureza": "conceitual",
-    "base": "composição vetorial autoral"
-  },
-  {
-    "id": 6,
-    "arquivo": "06-porta-de-vidro.png",
-    "titulo": "Porta de vidro",
-    "natureza": "conceitual",
-    "base": "composição vetorial autoral"
-  },
-  {
-    "id": 7,
-    "arquivo": "07-sinalizacao-interna.png",
-    "titulo": "Sinalização interna",
-    "natureza": "conceitual",
-    "base": "composição vetorial autoral"
-  },
-  {
-    "id": 8,
-    "arquivo": "08-cartao-de-visita.png",
-    "titulo": "Cartão de visita",
-    "natureza": "conceitual",
-    "base": "composição vetorial autoral"
-  },
-  {
-    "id": 9,
-    "arquivo": "09-papel-timbrado.png",
-    "titulo": "Papel timbrado",
-    "natureza": "conceitual",
-    "base": "composição vetorial autoral"
-  },
-  {
-    "id": 10,
-    "arquivo": "10-envelope.png",
-    "titulo": "Envelope institucional",
-    "natureza": "conceitual",
-    "base": "composição vetorial autoral"
-  },
-  {
-    "id": 11,
-    "arquivo": "11-pasta-institucional.png",
-    "titulo": "Pasta institucional",
-    "natureza": "conceitual",
-    "base": "composição vetorial autoral"
-  },
-  {
-    "id": 12,
-    "arquivo": "12-cartao-agradecimento.png",
-    "titulo": "Cartão de agradecimento",
-    "natureza": "conceitual",
-    "base": "composição vetorial autoral"
-  },
-  {
-    "id": 13,
-    "arquivo": "13-cartao-agendamento.png",
-    "titulo": "Cartão de agendamento",
-    "natureza": "conceitual",
-    "base": "composição vetorial autoral"
-  },
-  {
-    "id": 14,
-    "arquivo": "14-sacola-premium.png",
-    "titulo": "Sacola premium",
-    "natureza": "conceitual",
-    "base": "imagem autoral + composição"
-  },
-  {
-    "id": 15,
-    "arquivo": "15-caixa-rigida.png",
-    "titulo": "Caixa rígida",
-    "natureza": "conceitual",
-    "base": "imagem autoral + composição"
-  },
-  {
-    "id": 16,
-    "arquivo": "16-frasco-cosmetico.png",
-    "titulo": "Frasco conceitual",
-    "natureza": "conceitual",
-    "base": "imagem autoral + composição"
-  },
-  {
-    "id": 17,
-    "arquivo": "17-etiqueta-adesivo.png",
-    "titulo": "Etiqueta e adesivo",
-    "natureza": "conceitual",
-    "base": "composição vetorial autoral"
-  },
-  {
-    "id": 18,
-    "arquivo": "18-necessaire.png",
-    "titulo": "Nécessaire bordada",
-    "natureza": "conceitual",
-    "base": "composição vetorial autoral"
-  },
-  {
-    "id": 19,
-    "arquivo": "19-uniforme.png",
-    "titulo": "Uniforme de atendimento",
-    "natureza": "conceitual",
-    "base": "composição vetorial autoral"
-  },
-  {
-    "id": 20,
-    "arquivo": "20-cracha.png",
-    "titulo": "Crachá genérico",
-    "natureza": "conceitual",
-    "base": "composição vetorial autoral"
-  },
-  {
-    "id": 21,
-    "arquivo": "21-smartphone-landing.png",
-    "titulo": "Landing page no smartphone",
-    "natureza": "conceitual",
-    "base": "imagem autoral + composição"
-  },
-  {
-    "id": 22,
-    "arquivo": "22-notebook-landing.png",
-    "titulo": "Landing page no notebook",
-    "natureza": "conceitual",
-    "base": "imagem autoral + composição"
-  },
-  {
-    "id": 23,
-    "arquivo": "23-post-instagram.png",
-    "titulo": "Post Instagram",
-    "natureza": "conceitual",
-    "base": "imagem autoral + composição"
-  },
-  {
-    "id": 24,
-    "arquivo": "24-story-vertical.png",
-    "titulo": "Story / anúncio vertical",
-    "natureza": "conceitual",
-    "base": "imagem autoral + composição"
-  }
-]
+{
+  "gerado": "scripts/generate-mockups.mjs",
+  "total": 32,
+  "itens": [
+    {
+      "arquivo": "01-fachada-diurna.jpg",
+      "titulo": "Fachada diurna",
+      "categoria": "Arquitetura e ambiente",
+      "largura": 2400,
+      "altura": 1350,
+      "origem": "Imagem-base gerada por IA, sem marca nem texto. Letras 3D renderizadas a partir do SVG e aplicadas por composição.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Letras-caixa em aço inox escovado; monograma 40 mm e wordmark 15 mm de espessura; afastadores; medidas, fixação e licenças a validar.",
+      "sha256": "69af6e97c5b7a1a2bb6235cd63b94fcf8fd2d8db46a0b4858b2ea895a1efe9b3"
+    },
+    {
+      "arquivo": "25-letreiro-aco-escovado.jpg",
+      "titulo": "Letreiro em aço escovado",
+      "categoria": "Arquitetura e ambiente",
+      "largura": 2400,
+      "altura": 1600,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Aço inox escovado; monograma 30 mm e wordmark 10 mm de espessura; afastadores de 25 mm e 7 mm; altura total indicativa 1,25 m.",
+      "sha256": "c49c55ccff4eb8b5078f2dcd0509101fbd2c70f5a87c767f1f1ca5a4bf085893"
+    },
+    {
+      "arquivo": "02-letreiro-noturno.jpg",
+      "titulo": "Letreiro noturno retroiluminado",
+      "categoria": "Arquitetura e ambiente",
+      "largura": 2400,
+      "altura": 1600,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Letras-caixa com LED traseiro (halo) em branco quente; exige projeto elétrico, grau de proteção adequado e aprovação municipal.",
+      "sha256": "be9b7df8be39195f29242699065dcb836f3c84b0c076428f9787b5c84c0ba6d8"
+    },
+    {
+      "arquivo": "03-recepcao-principal.jpg",
+      "titulo": "Recepção principal",
+      "categoria": "Arquitetura e ambiente",
+      "largura": 2400,
+      "altura": 1350,
+      "origem": "Imagem-base gerada por IA, sem marca nem texto. Letras 3D renderizadas a partir do SVG e aplicadas por composição.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Monograma em aço inox escovado 30 mm com afastadores; altura indicativa 0,78 m; parede e iluminação a definir em projeto de interiores.",
+      "sha256": "e498ab66c0929adf318a8451c0fb559ebd685bb5e30d0f88bcfbd0842e920fcf"
+    },
+    {
+      "arquivo": "04-balcao-recepcao.jpg",
+      "titulo": "Balcão de recepção",
+      "categoria": "Arquitetura e ambiente",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Monograma em inox escovado 15 mm, 80 cm de altura, afastadores de 25 mm; parede em microcimento #30404E; frente em ripado de carvalho e tampo em travertino; luz 3000 K.",
+      "sha256": "1f513a55a44c2bd8734c8941211ca305b7457a529df5c6c8f1a5ff994d548e45"
+    },
+    {
+      "arquivo": "05-mesa-de-boas-vindas.jpg",
+      "titulo": "Mesa de boas-vindas",
+      "categoria": "Arquitetura e ambiente",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Cartão em tenda de papel algodão 450 g/m² com hot stamping prata; mobiliário e bandeja ilustrativos.",
+      "sha256": "21d09aea24bf37db882cd86475184d34cbe7c8858c6389e7c7b4d57113e58694"
+    },
+    {
+      "arquivo": "06-vidro-jateado.jpg",
+      "titulo": "Vidro jateado",
+      "categoria": "Arquitetura e ambiente",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Vidro temperado incolor 10 mm; película jateada com 42 cm de largura, centro a 1,50 m do piso; perfis em alumínio grafite.",
+      "sha256": "dee2c8b582f206a17de7d3b2e94804accc209770f028625aa5551bdcc50b8f0b"
+    },
+    {
+      "arquivo": "07-sinalizacao-interna.jpg",
+      "titulo": "Sinalização interna",
+      "categoria": "Arquitetura e ambiente",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Placa direcional 400 × 300 mm e placa de sala 200 × 70 mm em alumínio escovado 3 mm com impressão carvão; nomes dos ambientes dependem da operação real.",
+      "sha256": "84f1ff61cea1006f4f70316a1c31c41fda920c22fec67b95113a2ca77c915278"
+    },
+    {
+      "arquivo": "26-placa-de-porta.jpg",
+      "titulo": "Placa de porta",
+      "categoria": "Arquitetura e ambiente",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Inox escovado 200 × 70 × 3 mm, monograma em relevo polido de 0,8 mm, texto gravado e preenchido em carvão; fixação por fita dupla-face.",
+      "sha256": "2232ea30eb221c4517d7de6a459540cc95c3ce1ed55259be72912691ae8542b1"
+    },
+    {
+      "arquivo": "27-conjunto-papelaria.jpg",
+      "titulo": "Conjunto de papelaria",
+      "categoria": "Papelaria",
+      "largura": 2400,
+      "altura": 1600,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Os mesmos acabamentos das peças individuais; formatos e gramaturas a fechar com a gráfica.",
+      "sha256": "4fa42fe5e6e3105d53febfc98949ddc6ac82db4b8c36084f28011030763e29f9"
+    },
+    {
+      "arquivo": "08-cartao-de-visita.jpg",
+      "titulo": "Cartão de visita",
+      "categoria": "Papelaria",
+      "largura": 2400,
+      "altura": 1600,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Duplex de papel algodão 600 g/m² (frente pérola, verso carvão), hot stamping prata, verniz localizado no padrão, borda pintada carvão; 90 × 50 mm.",
+      "sha256": "eae7c3951f59d74641781823f5d372d13edaa98dd82e7246b40f92afb2ed3454"
+    },
+    {
+      "arquivo": "09-papel-timbrado.jpg",
+      "titulo": "Papel timbrado",
+      "categoria": "Papelaria",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Papel algodão 120 g/m², offset 2 cores; texto de corpo ilustrativo (lorem ipsum).",
+      "sha256": "49af1f2f36d78738f5b6acc814f99aeca8a15a77e9ea18302686690492468c28"
+    },
+    {
+      "arquivo": "10-envelope.jpg",
+      "titulo": "Envelope com lacre",
+      "categoria": "Papelaria",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Envelope DL 220 × 110 mm em papel 120 g/m² azul-gelo; lacre de cera com sinete do monograma.",
+      "sha256": "d863df672a35fd00f733b2e9acf5b156136881d44541e597c7175244d291c1ce"
+    },
+    {
+      "arquivo": "11-pasta-institucional.jpg",
+      "titulo": "Pasta institucional",
+      "categoria": "Papelaria",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Cartão triplex 350 g/m² carvão, hot stamping prata, verniz localizado no padrão interno, bolso com encaixe de 4 cantos.",
+      "sha256": "eaaba0d36a97658a9858243e4fb95e55c9aee5fed74ca99676323d49f6d72760"
+    },
+    {
+      "arquivo": "12-cartao-agradecimento.jpg",
+      "titulo": "Cartão de agradecimento",
+      "categoria": "Papelaria",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Papel algodão 450 g/m², vinco central, relevo seco sem tinta, impressão 1 cor carvão.",
+      "sha256": "dd59c773070b97e6d8d346a6c6a44e6447c9910095af61e6bab5bf7336ec5b61"
+    },
+    {
+      "arquivo": "13-cartao-agendamento.jpg",
+      "titulo": "Cartão de agendamento",
+      "categoria": "Papelaria",
+      "largura": 2400,
+      "altura": 1600,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Duplex algodão 600 g/m² com superfície que aceite caneta; campos definidos após validação da operação.",
+      "sha256": "d86d2bb0d136f26dceef343dc564ce81ea8e2f353189a1083c31d835a0cf25e4"
+    },
+    {
+      "arquivo": "28-kit-presente-aberto.jpg",
+      "titulo": "Kit presenteável",
+      "categoria": "Embalagens",
+      "largura": 2400,
+      "altura": 1600,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Caixa rígida azul com foil prata, seda com o padrão, cartão algodão 600 g/m² com hot stamping e relevo seco, fita de gorgorão; conteúdo ilustrativo.",
+      "sha256": "7ab4bd68c1f2dd30ab5afbcc07d6a90760fcabf61959ee0233dbe3ec83e07dc1"
+    },
+    {
+      "arquivo": "14-sacola-premium.jpg",
+      "titulo": "Sacola",
+      "categoria": "Embalagens",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Papel couché 250 g/m² carvão com laminação soft-touch, hot stamping prata, alças de gorgorão 15 mm com reforço, seda 18 g/m² com o padrão em 1 cor.",
+      "sha256": "838e5f8b01f88b1de527e65b6ed617e357268cd83df89d32f362e1971eb0b15f"
+    },
+    {
+      "arquivo": "15-caixa-rigida.jpg",
+      "titulo": "Caixa rígida",
+      "categoria": "Embalagens",
+      "largura": 2400,
+      "altura": 1600,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Papelão rígido 2 mm revestido em papel texturizado azul original, hot stamping prata, forro pérola, fita de gorgorão 25 mm; dieline a desenvolver.",
+      "sha256": "36f6702e4faada02e29d32eaea9f8f74005efc31839dd19275b97f99709b16d5"
+    },
+    {
+      "arquivo": "16-frasco-cosmetico.jpg",
+      "titulo": "Frasco conceitual",
+      "categoria": "Embalagens",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Estudo de linguagem; rotulagem depende de produto real e das normas sanitárias aplicáveis.",
+      "sha256": "b272a981b4036e8389e71c5dd5b0a6553908b83885499516700239c908478981"
+    },
+    {
+      "arquivo": "17-etiqueta-adesivo.jpg",
+      "titulo": "Adesivo e papel de seda",
+      "categoria": "Embalagens",
+      "largura": 2400,
+      "altura": 1600,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Adesivo redondo 40 mm em papel carvão fosco com hot stamping prata; seda pérola com o padrão em 1 cor.",
+      "sha256": "69ad48baccd716461271b6354838b782797a09d28298ade8ba2f015df0312e9e"
+    },
+    {
+      "arquivo": "29-fita-personalizada.jpg",
+      "titulo": "Fita personalizada",
+      "categoria": "Embalagens",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Cetim face simples 25 mm, impressão metálica prata em repetição a cada 90 mm.",
+      "sha256": "93f80a1853ea2e9f010e5b8f9934921766ff7dc824f37438472de24edc09a127"
+    },
+    {
+      "arquivo": "18-necessaire.jpg",
+      "titulo": "Nécessaire bordada",
+      "categoria": "Vestuário e objetos",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Linho encorpado #30404E, 24 × 15 × 9,5 cm; zíper metálico nº 5; bordado em ponto cheio, 58 mm, fio pérola.",
+      "sha256": "4073232e33388256d3a2440583ad6730647d2b9bbcadb55114e559b36b543769"
+    },
+    {
+      "arquivo": "19-uniforme.jpg",
+      "titulo": "Avental de atendimento",
+      "categoria": "Vestuário e objetos",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Sarja de algodão carvão; bordado de 90 mm em fio pérola; modelagem e tamanhos a definir.",
+      "sha256": "6af85087b410690f6f8aa86885b87631bcbd67d8f908aefad02cc99c1607d2c3"
+    },
+    {
+      "arquivo": "20-cracha.jpg",
+      "titulo": "Identificação",
+      "categoria": "Vestuário e objetos",
+      "largura": 2400,
+      "altura": 1600,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Inox escovado 75 × 25 mm sobre base magnética; gravação a laser preenchida em carvão; nome real a definir.",
+      "sha256": "7d02a180786b4a62e262c3bbe8144635fda477eb8594e1b74bf390caa9594d34"
+    },
+    {
+      "arquivo": "30-bordado-macro.jpg",
+      "titulo": "Bordado em detalhe",
+      "categoria": "Vestuário e objetos",
+      "largura": 2400,
+      "altura": 1600,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Ponto cetim de 50 mm em fio de rayon pérola sobre sarja carvão; digitalização final por bordadeira.",
+      "sha256": "bc94ec8fda0cffad3ff53f97502b8d314f9343ae332a1ab5a4a3690e88aea72f"
+    },
+    {
+      "arquivo": "21-smartphone-landing.jpg",
+      "titulo": "Showroom no smartphone",
+      "categoria": "Digital e campanha",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Captura real da página publicada neste projeto.",
+      "sha256": "f1ddfc0bb40bf9e4d3f3581e663591bd63a0af66c1cc4e1fb42d8aba46883c60"
+    },
+    {
+      "arquivo": "22-notebook-landing.jpg",
+      "titulo": "Showroom no notebook",
+      "categoria": "Digital e campanha",
+      "largura": 2400,
+      "altura": 1600,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Captura real da página publicada neste projeto.",
+      "sha256": "de21421b88fde4bbbbd58c632e3ef71af2049e5ff759aca3eae72dfd108edaac"
+    },
+    {
+      "arquivo": "23-post-instagram.jpg",
+      "titulo": "Post editorial",
+      "categoria": "Digital e campanha",
+      "largura": 2160,
+      "altura": 2700,
+      "origem": "Peça gráfica composta com os vetores, fontes e paleta do projeto.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "1080 × 1350 px.",
+      "sha256": "49d95ca6b0bef30b8ac043fdd3ad1a8bd5a2960e06ac3e2b1fc9c92e370ab072"
+    },
+    {
+      "arquivo": "24-story-vertical.jpg",
+      "titulo": "Story vertical",
+      "categoria": "Digital e campanha",
+      "largura": 2160,
+      "altura": 3840,
+      "origem": "Peça gráfica composta com os vetores, fontes e paleta do projeto.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "1080 × 1920 px.",
+      "sha256": "91465eea85773a16c7a584a73c93a6935cd63de8ada03a3200be3ccae2c674cd"
+    },
+    {
+      "arquivo": "31-carrossel.jpg",
+      "titulo": "Carrossel de apresentação",
+      "categoria": "Digital e campanha",
+      "largura": 3240,
+      "altura": 1350,
+      "origem": "Peça gráfica composta com os vetores, fontes e paleta do projeto.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "3 × 1080 × 1350 px.",
+      "sha256": "424403b33f095ca7e4b95f8172f75d85728022d8dc899af2427159c39a4724f9"
+    },
+    {
+      "arquivo": "32-assinatura-email.jpg",
+      "titulo": "Assinatura de e-mail",
+      "categoria": "Digital e campanha",
+      "largura": 4000,
+      "altura": 2500,
+      "origem": "Peça gráfica composta com os vetores, fontes e paleta do projeto.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "HTML de e-mail com imagem hospedada; campos a preencher após aprovação.",
+      "sha256": "c5e5a40263f8911a4052000c4370166f6acfc486c78bb2d2f79793dd8e237421"
+    }
+  ]
+}
