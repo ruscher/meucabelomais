@@ -57,7 +57,8 @@ def embroidered_patch(name, width, height, res, maps, logo_center, fabric_color=
 def bordado_macro():
     lib.setup_render(2400, 1600, samples=768)
     maps = la.embroidery_maps("bordado-macro", height_mm=50, px_per_mm=50, thread_mm=0.34)
-    patch, rect = embroidered_patch("tecido", 0.16, 0.11, 0.0001, maps, (0.0, 0.0), wrinkles=0.0012, wrinkle_size=0.03)
+    patch, rect = embroidered_patch("tecido", 0.2, 0.17, 0.00012, maps, (0.0, -0.015), wrinkles=0.0012, wrinkle_size=0.03)
+    patch.location.y = 0.015  # centro do bordado na origem; o tecido se estende mais ao fundo
     # Fundo infinito escuro, longe (só para o caso de a borda aparecer).
     lib.world_hdri("studio", strength=0.06, rotation=30, tint="#dfe3ea")
     # Chave rasante e suave pela esquerda-alto: revela os fios; contraluz fria para o brilho do cetim.
@@ -255,7 +256,7 @@ def necessaire():
     rect = (lc[0] - Wm / 2000, lc[1] - Hm / 2000, Wm / 1000, Hm / 1000)
     mat = la.embroidered_textile("linho_azul", "azul_original", PEARL, maps, rect, pitch=0.0006, kind="plain",
                                  thread_bump=0.6, thread_depth=0.0003, fabric_bump=0.8, thread_roughness=0.26, sheen=0.3,
-                                 fabric_roughness=0.95, heather=0.16, slub=0.5)
+                                 fabric_roughness=0.95, heather=0.1, slub=0.4)
     pouch.data.materials.append(mat)
     la.displace_from_maps(pouch, maps, rect, strength=0.0006)
     rug = wrinkle(pouch, strength=0.0022, size=0.035)

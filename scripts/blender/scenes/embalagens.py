@@ -566,7 +566,7 @@ def kit():
     lib.world_hdri("interior", strength=0.06, rotation=120, tint="#f1f1ef")
     sun_deg = (44, 0, -46)
     lib.sun(direction_deg=sun_deg, strength=3.0, angle=0.8, temperature=5400)
-    E.branch_shadow((-0.22, 0.30, 0.0), sun_deg, distance=0.8, branches=4, leaves=15, leaf=(0.05, 0.012), spread=(0.14, 0.12), seed=44)
+    E.branch_shadow((-0.30, 0.30, 0.0), sun_deg, distance=0.8, branches=4, leaves=15, leaf=(0.05, 0.012), spread=(0.11, 0.10), seed=44)
     lib.area_light((0.8, -0.7, 0.9), (0.05, 0, 0.05), 14, size=(1.0, 1.0), temperature=5800, name="rebatedor", visible_glossy=False)
     cam = Vector((0.30, -0.70, 0.66))
     tgt = Vector((0.085, 0.07, 0.03))
@@ -578,12 +578,134 @@ def kit():
 
 
 
+# ---------------------------------------------------------------- 29 fita personalizada
+
+def ribbon_tile(tile_mm, width_mm, name):
+    """Tile da fita: wordmark do kit (máscara para tinta metálica prata), repetido a cada tile_mm."""
+    word = E.logo_at("wordmark", tile_mm / 2, width_mm / 2, height=width_mm * 0.25, color="#000000")
+    return E.raster(name, tile_mm, width_mm, word, px_per_mm=40)
+
+
+def fita():
+    lib.setup_render(2000, 2500, samples=640)
+    L, W, Hb, Hl, wall = 0.30, 0.22, 0.085, 0.032, 0.0022
+    base, lid, (Ll, Wl) = rigid_box(L, W, Hb, Hl, "carvao", None, name="caixa_fita")
+    zl = Hb - Hl + wall
+    lid.location = (0, 0, zl)
+    zt = zl + Hl  # topo da tampa
+    zlb = zl  # borda inferior da tampa
+
+    rw, rt = 0.025, 0.0003
+    tile = ribbon_tile(90, 25, "fita-wordmark")
+    satin = E.ribbon_mat("cetim_impresso", "azul_original", kind="satin", ink_tile=tile, tile_len=0.09, ink_color="#d3d6db", ink_roughness=0.2)
+    lift = rt / 2 + 0.00015
+    verso = E.ribbon_mat("cetim_verso", "azul_original", kind="satin")
+
+    def band(axis, offset_z=0.0, name="faixa"):
+        # Faixa que contorna a caixa: lateral da tampa, degrau até o fundo, desce até a mesa.
+        hl = (Ll if axis == "x" else Wl) / 2
+        hb = (L if axis == "x" else W) / 2
+        prof = [(-(hb + lift), 0.0008), (-(hb + lift), zlb - 0.006), (-(hl + lift), zlb - 0.0004), (-(hl + lift), zt - 0.0006),
+                (-(hl - 0.001), zt + lift + offset_z), (0.0, zt + lift + offset_z),
+                ((hl - 0.001), zt + lift + offset_z), ((hl + lift), zt - 0.0006), ((hl + lift), zlb - 0.0004), ((hb + lift), zlb - 0.006), ((hb + lift), 0.0008)]
+        pts = [(c, 0, z) if axis == "x" else (0, c, z) for c, z in prof]
+        path = E.fillet(pts, radius=[0.002, 0.003, 0.0015, 0.0018, 0.05, 0.05, 0.0018, 0.0015, 0.003, 0.002], steps=10)
+        hint = Vector((0, 1, 0)) if axis == "x" else Vector((-1, 0, 0))
+        return E.strip(name, path, rw, hint, satin, thickness=rt, segs=8, back_material=verso)
+
+    band("x", 0.0, "faixa_x")
+    # A faixa em y cruza por cima da faixa em x (sobe a espessura da fita só no cruzamento).
+    hy = Wl / 2
+    prof_pts = []
+    for k in range(-60, 61):
+        y = hy * 0.98 * k / 60
+        bump = rt * (1 - E.smoothstep(rw / 2, rw / 2 + 0.006, abs(y)))
+        prof_pts.append((0, y, zt + lift + bump))
+    ends_lo = [(0, -(W / 2 + lift), 0.0008), (0, -(W / 2 + lift), zlb - 0.006), (0, -(hy + lift), zlb - 0.0004), (0, -(hy + lift), zt - 0.0006)]
+    ends_hi = [(0, (hy + lift), zt - 0.0006), (0, (hy + lift), zlb - 0.0004), (0, (W / 2 + lift), zlb - 0.006), (0, (W / 2 + lift), 0.0008)]
+    path = E.fillet(ends_lo + [prof_pts[0]], radius=[0.002, 0.003, 0.0015, 0.0018], steps=10)[:-1] + [Vector(p) for p in prof_pts] + \
+        E.fillet([prof_pts[-1]] + ends_hi, radius=[0.0018, 0.0015, 0.003, 0.002], steps=10)[1:]
+    E.strip("faixa_y", E.resample(path, 0.0008), rw, Vector((-1, 0, 0)), satin, thickness=rt, segs=8, back_material=verso)
+
+    # Laço: nó assentado sobre o cruzamento; alças franzidas com as pontas escondidas no nó;
+    # pontas da fita saem por baixo das alças pelas laterais do nó, em alturas diferentes.
+    band_top = zt + lift + rt / 2 + rt          # topo das faixas cruzadas
+    kz, ky, khz = zt + 0.0016 + 0.0074, 0.0108, 0.0074  # centro e semi-eixos do nó (YZ)
+    kw = 0.021
+    loop_pts = [(0.0, 0.0050), (0.012, 0.0046), (0.025, 0.0046), (0.045, 0.0078), (0.061, 0.0185), (0.059, 0.030),
+                (0.043, 0.0335), (0.022, 0.0218), (0.010, 0.0148), (0.0, 0.0128)]
+
+    def gather(f):
+        return 0.6 + 0.4 * E.smoothstep(0.03, 0.12, f) * (1 - E.smoothstep(0.88, 0.97, f))
+    for side, yaw in ((1, math.radians(-7)), (-1, math.radians(187))):
+        pts = []
+        for x, z in loop_pts:
+            v = Vector((x, 0, 0))
+            v.rotate(Matrix.Rotation(yaw, 3, "Z"))
+            pts.append(Vector((v.x, v.y, zt + z)))
+        path = E.resample(E.catmull(pts, steps=14), 0.0007)
+        hint = Vector((0, 1, 0))
+        hint.rotate(Matrix.Rotation(yaw, 3, "Z"))
+        E.strip(f"alca_{side}", path, rw, hint, satin, thickness=rt, segs=10, width_scale=gather, back_material=verso)
+    knot = []
+    for k in range(97):
+        a = math.tau * k / 96
+        knot.append(Vector((0, ky * math.cos(a), kz + khz * math.sin(a))))
+    E.strip("no", knot, kw, Vector((1, 0, 0)), satin, thickness=rt, segs=8, back_material=verso)
+
+    def surface_z(x, y):
+        on_x = 1 - E.smoothstep(rw / 2, rw / 2 + 0.003, abs(y))
+        on_y = 1 - E.smoothstep(rw / 2, rw / 2 + 0.003, abs(x))
+        return zt + lift + rt * (on_x + on_y) + rt / 2 + 0.00012
+    for nm, sgn, z0, ang, length in (("ponta_a", -1, 0.0031, math.radians(-128), 0.075), ("ponta_b", 1, 0.0024, math.radians(-57), 0.068)):
+        d = Vector((math.cos(ang), math.sin(ang), 0))
+        p2 = Vector((sgn * 0.024, -0.011, 0))
+        ctrl = [Vector((0.0, -0.001, zt + z0)), Vector((sgn * 0.012, -0.003, zt + z0 - 0.0002)), p2]
+        ctrl += [p2 + d * (length * k / 4) for k in range(1, 5)]
+        pts = []
+        for i, c in enumerate(ctrl):
+            if i >= 2:
+                t = (i - 2) / 4
+                wave = 0.0016 * math.sin(math.pi * E.smoothstep(0.25, 0.95, t)) ** 2
+                c = Vector((c.x, c.y, surface_z(c.x, c.y) + wave + (0.0006 if i == 2 else 0.0)))
+            pts.append(c)
+        path = E.resample(E.catmull(pts, steps=16), 0.0007)
+
+        def hint(i, p, f, d=d, sgn=sgn):
+            # Ao sair do nó corre em ±x (largura em y); depois gira para a direção da ponta.
+            h0 = Vector((0, 1, 0)) * sgn
+            h1 = Vector((-d.y, d.x, 0))
+            k = E.smoothstep(0.08, 0.3, f)
+            return (h0 * (1 - k) + h1 * k).normalized()
+        if sgn < 0:
+            # Ponta esquerda: impressão corre da ponta para o nó (wordmark lido sem ficar de cabeça para baixo).
+            E.strip(nm, list(reversed(path)), rw, lambda i, p, f, h=hint: -h(i, p, 1 - f), satin, thickness=rt, segs=10,
+                    vcut=(0.010, 0), back_material=verso)
+        else:
+            E.strip(nm, path, rw, hint, satin, thickness=rt, segs=10, vcut=(0, 0.010), back_material=verso)
+
+    lib.box("mesa", (2.4, 2.4, 0.04), location=(0, -0.2, -0.02), bevel=0.003, material=travertine())
+    studio_backdrop("perola", y=0.75, floor_z=-0.04)
+    lib.world_hdri("interior", strength=0.06, rotation=120, tint="#f1f1ef")
+    sun_deg = (50, 0, -44)
+    lib.sun(direction_deg=sun_deg, strength=3.0, angle=0.8, temperature=5400)
+    E.branch_shadow((-0.08, 0.06, zt), sun_deg, distance=0.6, branches=3, leaves=14, leaf=(0.045, 0.011), spread=(0.05, 0.05), seed=52)
+    lib.area_light((0.6, -0.6, 0.7), (0, 0, zt), 10, size=(0.8, 0.8), temperature=5800, name="rebatedor", visible_glossy=False)
+    cam = Vector((0.07, -0.36, zt + 0.15))
+    tgt = Vector((-0.004, -0.02, zt + 0.008))
+    E.reflection_edge(Vector((-0.04, 0, zt)), cam, (0, 0, 1), distance=0.45, size=(0.5, 0.3), edge_offset=-0.004, side=1, color="#eef1f5", strength=1.2, name="softbox_fita")
+    lib.reflection_card((-0.35, -0.3, 0.35), (0, 0, zt), size=(0.2, 0.5), color="#f2f4f7", strength=0.6, name="faixa_brilho")
+    lib.camera(tuple(cam), tuple(tgt), lens=85, fstop=3.5, focus=(0.0, -0.012, zt + 0.008))
+
+
+
 VARIANTS = {
     "14-sacola-premium": sacola,
     "15-caixa-rigida": caixa,
     "16-frasco-cosmetico": frasco,
     "17-etiqueta-adesivo": etiqueta,
     "28-kit-presente-aberto": kit,
+    "29-fita-personalizada": fita,
 }
 
 lib.reset()

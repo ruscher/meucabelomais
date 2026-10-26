@@ -1,6 +1,6 @@
 {
   "gerado": "scripts/generate-mockups.mjs",
-  "total": 18,
+  "total": 26,
   "itens": [
     {
       "arquivo": "01-fachada-diurna.jpg",
@@ -47,6 +47,17 @@
       "sha256": "e498ab66c0929adf318a8451c0fb559ebd685bb5e30d0f88bcfbd0842e920fcf"
     },
     {
+      "arquivo": "04-balcao-recepcao.jpg",
+      "titulo": "Balcão de recepção",
+      "categoria": "Arquitetura e ambiente",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Aço inox escovado com afastadores; tampo e frente em pedra; medidas a definir em projeto.",
+      "sha256": "1f513a55a44c2bd8734c8941211ca305b7457a529df5c6c8f1a5ff994d548e45"
+    },
+    {
       "arquivo": "05-mesa-de-boas-vindas.jpg",
       "titulo": "Mesa de boas-vindas",
       "categoria": "Arquitetura e ambiente",
@@ -56,6 +67,39 @@
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Cartão em tenda de papel algodão 450 g/m² com hot stamping prata; mobiliário e bandeja ilustrativos.",
       "sha256": "21d09aea24bf37db882cd86475184d34cbe7c8858c6389e7c7b4d57113e58694"
+    },
+    {
+      "arquivo": "06-vidro-jateado.jpg",
+      "titulo": "Vidro jateado",
+      "categoria": "Arquitetura e ambiente",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Película jateada de recorte sobre vidro temperado; medidas e posição a confirmar no local.",
+      "sha256": "dee2c8b582f206a17de7d3b2e94804accc209770f028625aa5551bdcc50b8f0b"
+    },
+    {
+      "arquivo": "07-sinalizacao-interna.jpg",
+      "titulo": "Sinalização interna",
+      "categoria": "Arquitetura e ambiente",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Placas em alumínio escovado com gravação; nomes dos ambientes dependem da operação real.",
+      "sha256": "84f1ff61cea1006f4f70316a1c31c41fda920c22fec67b95113a2ca77c915278"
+    },
+    {
+      "arquivo": "26-placa-de-porta.jpg",
+      "titulo": "Placa de porta",
+      "categoria": "Arquitetura e ambiente",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Aço inox escovado com gravação; fixação por fita VHB ou parafusos ocultos.",
+      "sha256": "2232ea30eb221c4517d7de6a459540cc95c3ce1ed55259be72912691ae8542b1"
     },
     {
       "arquivo": "27-conjunto-papelaria.jpg",
@@ -133,6 +177,50 @@
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Duplex algodão 600 g/m² com superfície que aceite caneta; campos definidos após validação da operação.",
       "sha256": "d86d2bb0d136f26dceef343dc564ce81ea8e2f353189a1083c31d835a0cf25e4"
+    },
+    {
+      "arquivo": "18-necessaire.jpg",
+      "titulo": "Nécessaire bordada",
+      "categoria": "Vestuário e objetos",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Tecido encorpado com bordado em linha prata ou pérola; testar largura mínima de linha.",
+      "sha256": "2483a154f16b6b78f045c369c35d9225ffc2ed13b204c8128a47a06b56507836"
+    },
+    {
+      "arquivo": "19-uniforme.jpg",
+      "titulo": "Avental de atendimento",
+      "categoria": "Vestuário e objetos",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Sarja com bordado monocromático; modelagem e tamanhos a definir.",
+      "sha256": "6af85087b410690f6f8aa86885b87631bcbd67d8f908aefad02cc99c1607d2c3"
+    },
+    {
+      "arquivo": "20-cracha.jpg",
+      "titulo": "Identificação",
+      "categoria": "Vestuário e objetos",
+      "largura": 2400,
+      "altura": 1600,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Alumínio escovado com gravação e fixação magnética.",
+      "sha256": "7d02a180786b4a62e262c3bbe8144635fda477eb8594e1b74bf390caa9594d34"
+    },
+    {
+      "arquivo": "30-bordado-macro.jpg",
+      "titulo": "Bordado em detalhe",
+      "categoria": "Vestuário e objetos",
+      "largura": 2400,
+      "altura": 1600,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Bordado em linha prata/pérola; validar densidade e vazados com o fornecedor.",
+      "sha256": "18ee5c8207f91578e4bd577b1eab0d5221ddd25728c59eead334019d1448ed20"
     },
     {
       "arquivo": "21-smartphone-landing.jpg",

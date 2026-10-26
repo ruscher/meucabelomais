@@ -235,10 +235,10 @@ def ribbon_mat(name, color, kind="grosgrain", ink_tile=None, tile_len=0.08, ink_
         links.new(uvs, fib.inputs["Vector"])
         n = _bump(nodes, links, _noise(nodes, links, fib.outputs["Vector"], 1, 4), 0.12, 0.0001, n)
     else:
-        bsdf.inputs["Roughness"].default_value = 0.24
-        bsdf.inputs["Anisotropic"].default_value = 0.85
-        bsdf.inputs["Sheen Weight"].default_value = 0.35
-        bsdf.inputs["Specular IOR Level"].default_value = 0.55
+        bsdf.inputs["Roughness"].default_value = 0.34
+        bsdf.inputs["Anisotropic"].default_value = 0.75
+        bsdf.inputs["Sheen Weight"].default_value = 0.1
+        bsdf.inputs["Specular IOR Level"].default_value = 0.3
         fib = nodes.new("ShaderNodeMapping")
         fib.inputs["Scale"].default_value = (300, 9000, 1)
         links.new(uvs, fib.inputs["Vector"])
@@ -472,13 +472,15 @@ def resample_n(points, n):
     return out
 
 
-def strip(name, path, width, hint, material, thickness=0.0004, segs=4, width_scale=None, vcut=(0.0, 0.0), offset=0.0):
+def strip(name, path, width, hint, material, thickness=0.0004, segs=4, width_scale=None, vcut=(0.0, 0.0), offset=0.0,
+          back_material=None):
     """Fita como faixa ao longo de `path`.
 
     hint: Vector fixo ou função(índice, ponto, fração) -> Vector com a direção da largura.
     width_scale: função(fração) -> fator (franzido no nó do laço).
     vcut: profundidade do corte em V (rabo de andorinha) no início/fim.
     offset: deslocamento da espessura (-1 para dentro, 0 centrado, 1 para fora).
+    back_material: verso (fita impressa só de um lado). A face impressa é a da normal t × w.
     """
     path = [Vector(p) for p in path]
     n = len(path)
@@ -513,8 +515,10 @@ def strip(name, path, width, hint, material, thickness=0.0004, segs=4, width_sca
         for k in range(segs):
             a = i * (segs + 1) + k
             faces.append((a, a + segs + 1, a + segs + 2, a + 1))
-    obj = mesh_obj(name, verts, faces, uvs=uvs, mats=[material])
-    solidify(obj, thickness, offset=offset)
+    obj = mesh_obj(name, verts, faces, uvs=uvs, mats=[material] + ([back_material] if back_material else []))
+    # Espessura simples: o modo "even" cria espetos em dobras agudas de fitas finas.
+    sol = solidify(obj, thickness, offset=offset, even=False, material_offset=1 if back_material else 0)
+    sol.material_offset_rim = 1 if back_material else 0
     return obj
 
 
@@ -889,7 +893,6 @@ def cyl_label(name, R, z0, z1, arc_deg, material, center_deg=-90, thickness=0.00
         a = a0 + (a1 - a0) * u
         return (R * math.cos(a), R * math.sin(a), z0 + (z1 - z0) * v)
     obj = grid(name, nu, nv, f, mats=[material])
-    me = obj.data
     # Ordem garante normal para fora (u anti-horário + v para cima).
     solidify(obj, thickness, offset=1)
     bevel(obj, thickness * 0.4, segments=1, angle=60)

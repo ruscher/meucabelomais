@@ -107,9 +107,9 @@
           "04-balcao-recepcao"
         ]
       },
-      "legenda": "Simulação conceitual de detalhe do balcão de recepção com monograma em aço escovado.",
-      "producao": "Aço inox escovado com afastadores; tampo e frente em pedra; medidas a definir em projeto.",
-      "alt": "Detalhe de balcão de recepção em pedra clara com o monograma em aço escovado na parede ao fundo."
+      "legenda": "Simulação conceitual de balcão de recepção com monograma em aço escovado afastado da parede em microcimento azul.",
+      "producao": "Monograma em inox escovado 15 mm, 80 cm de altura, afastadores de 25 mm; parede em microcimento #30404E; frente em ripado de carvalho e tampo em travertino; luz 3000 K.",
+      "alt": "Balcão de recepção com frente em ripado de madeira clara e o monograma em aço escovado na parede azul."
     },
     {
       "slug": "05-mesa-de-boas-vindas",
@@ -141,8 +141,8 @@
           "06-vidro-jateado"
         ]
       },
-      "legenda": "Simulação conceitual de divisória de vidro com o logotipo em película jateada.",
-      "producao": "Película jateada de recorte sobre vidro temperado; medidas e posição a confirmar no local.",
+      "legenda": "Simulação conceitual de porta de vidro com o logotipo em película jateada.",
+      "producao": "Vidro temperado incolor 10 mm; película jateada com 42 cm de largura, centro a 1,50 m do piso; perfis em alumínio grafite.",
       "alt": "Divisória de vidro com o logotipo Meu Cabelo Mais em película jateada e ambiente desfocado ao fundo."
     },
     {
@@ -158,9 +158,9 @@
           "07-sinalizacao-interna"
         ]
       },
-      "legenda": "Simulação conceitual de sistema de sinalização interna com placas em metal escovado.",
-      "producao": "Placas em alumínio escovado com gravação; nomes dos ambientes dependem da operação real.",
-      "alt": "Placas de sinalização em metal escovado com os textos Recepção e Atendimento em parede clara."
+      "legenda": "Simulação conceitual de sinalização interna em alumínio escovado sobre reboco pérola.",
+      "producao": "Placa direcional 400 × 300 mm e placa de sala 200 × 70 mm em alumínio escovado 3 mm com impressão carvão; nomes dos ambientes dependem da operação real.",
+      "alt": "Placas de sinalização em alumínio escovado com os textos Recepção, Atendimento e Sala 01 em parede clara."
     },
     {
       "slug": "26-placa-de-porta",
@@ -175,9 +175,9 @@
           "26-placa-de-porta"
         ]
       },
-      "legenda": "Simulação conceitual de placa de porta em metal escovado com monograma gravado.",
-      "producao": "Aço inox escovado com gravação; fixação por fita VHB ou parafusos ocultos.",
-      "alt": "Placa de porta em metal escovado com o monograma gravado, fixada em porta de madeira clara."
+      "legenda": "Simulação conceitual de placa de porta em inox escovado com monograma em baixo-relevo polido.",
+      "producao": "Inox escovado 200 × 70 × 3 mm, monograma em relevo polido de 0,8 mm, texto gravado e preenchido em carvão; fixação por fita dupla-face.",
+      "alt": "Placa de porta em inox escovado com o monograma e a palavra Atendimento, em porta de carvalho claro."
     },
     {
       "slug": "27-conjunto-papelaria",
@@ -413,9 +413,9 @@
           "18-necessaire"
         ]
       },
-      "legenda": "Simulação conceitual de nécessaire com monograma bordado.",
-      "producao": "Tecido encorpado com bordado em linha prata ou pérola; testar largura mínima de linha.",
-      "alt": "Nécessaire de tecido escuro com o monograma bordado em linha clara."
+      "legenda": "Simulação conceitual de nécessaire em linho azul com zíper metálico e monograma bordado em fio pérola.",
+      "producao": "Linho encorpado #30404E, 24 × 15 × 9,5 cm; zíper metálico nº 5; bordado em ponto cheio, 58 mm, fio pérola.",
+      "alt": "Nécessaire de linho azul com o monograma bordado em fio claro."
     },
     {
       "slug": "19-uniforme",
@@ -430,9 +430,9 @@
           "19-uniforme"
         ]
       },
-      "legenda": "Simulação conceitual de avental de atendimento com monograma bordado.",
-      "producao": "Sarja com bordado monocromático; modelagem e tamanhos a definir.",
-      "alt": "Avental escuro pendurado com o monograma bordado no peito."
+      "legenda": "Simulação conceitual de avental de atendimento em sarja carvão com monograma bordado no peito.",
+      "producao": "Sarja de algodão carvão; bordado de 90 mm em fio pérola; modelagem e tamanhos a definir.",
+      "alt": "Avental carvão pendurado em cabideiro de carvalho com o monograma bordado no peito."
     },
     {
       "slug": "20-cracha",
@@ -447,9 +447,9 @@
           "20-cracha"
         ]
       },
-      "legenda": "Simulação conceitual de placa de identificação em metal escovado.",
-      "producao": "Alumínio escovado com gravação e fixação magnética.",
-      "alt": "Placa de identificação em metal escovado com o monograma gravado."
+      "legenda": "Simulação conceitual de crachá magnético em inox escovado com monograma gravado e campo de nome em branco.",
+      "producao": "Inox escovado 75 × 25 mm sobre base magnética; gravação a laser preenchida em carvão; nome real a definir.",
+      "alt": "Crachá em aço escovado com o monograma gravado e os textos Nome e Atendimento, sobre tecido escuro."
     },
     {
       "slug": "30-bordado-macro",
@@ -464,8 +464,8 @@
           "30-bordado-macro"
         ]
       },
-      "legenda": "Simulação conceitual de bordado do monograma em macro.",
-      "producao": "Bordado em linha prata/pérola; validar densidade e vazados com o fornecedor.",
+      "legenda": "Simulação conceitual do monograma bordado em ponto cheio, em macro.",
+      "producao": "Ponto cetim de 50 mm em fio de rayon pérola sobre sarja carvão; digitalização final por bordadeira.",
       "alt": "Macro do monograma bordado em linha clara sobre tecido escuro."
     },
     {
