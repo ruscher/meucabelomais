@@ -1,0 +1,89 @@
+/* Impressão: manual A4 e deck 16:9. Tamanho de página definido no export (scripts/export-pdfs.mjs). */
+@page { margin: 0; }
+html, body { background: #fff; }
+body { overflow: visible; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* ---------- Manual A4 ---------- */
+.print-manual {
+  --fs-xs: 7.5pt; --fs-sm: 9pt; --fs-md: 10pt; --fs-lg: 13pt; --fs-xl: 18pt; --fs-2xl: 26pt; --fs-3xl: 40pt;
+  font-size: 10pt; line-height: 1.5;
+}
+.sheet { width: 210mm; height: 297mm; padding: 14mm 15mm 13mm; display: flex; flex-direction: column; gap: 6mm; background: var(--papel); position: relative; overflow: hidden; break-after: page; }
+.sheet:last-child { break-after: auto; }
+.sheet-head, .sheet-foot { display: flex; justify-content: space-between; font: 700 6.5pt/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.sheet-foot { margin-top: auto; padding-top: 4mm; border-top: .3pt solid var(--line); }
+.sheet-title { display: flex; align-items: baseline; gap: 5mm; padding-bottom: 4mm; border-bottom: .4pt solid var(--carvao); }
+.sheet-title .no { font: italic 400 16pt/1 var(--serif); color: var(--muted); }
+.sheet-title h2 { font-size: 26pt; flex: 1; }
+.sheet-body { display: grid; gap: 5mm; align-content: start; min-height: 0; flex: 1; overflow: hidden; }
+.sheet-body > * { min-width: 0; }
+.print-manual .lead { font-size: 13pt; }
+.print-manual .quote { font-size: 26pt; }
+.print-manual .figure.strip img { height: 62mm; max-height: none; }
+.print-manual .alphabet.serif p { font-size: 17pt; } .print-manual .alphabet.serif .it { font-size: 13pt; }
+.print-manual .alphabet.sans p { font-size: 12pt; } .print-manual .alphabet.sans .light { font-size: 10pt; }
+.print-manual .color-bars { height: 16mm; }
+.print-manual .contrast-samples { grid-template-columns: repeat(4, 1fr); }
+.print-manual .checklist { grid-template-columns: repeat(2, 1fr); }
+.print-manual .checklist li { padding: 2.5mm 3mm; }
+.print-manual .spec { font-size: 9pt; }
+.print-manual .cols-2 { grid-template-columns: 1fr 1fr; gap: 6mm; }
+.print-manual .cols-3 { grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.print-manual .plate { min-height: 0; aspect-ratio: 4 / 3; padding: 8%; }
+.print-manual .plate img { max-height: 100%; }
+.print-manual .misuse { grid-template-columns: repeat(4, 1fr); }
+.print-manual .misuse .plate { min-height: 0; aspect-ratio: 1; }
+.print-manual .figure img { max-height: 92mm; width: 100%; object-fit: cover; }
+.print-manual .cols-3 .figure img { max-height: 58mm; }
+.print-manual .figure figcaption { font-size: 6.5pt; margin-top: 1.5mm; }
+.print-manual .diagram { max-height: 120mm; object-fit: contain; }
+.print-manual .cols-2 .diagram { max-height: 150mm; }
+.print-manual .spec th, .print-manual .spec td { padding: 1.6mm 1.2mm; }
+.print-manual .swatch.small { min-height: 26mm; padding: 2.5mm; }
+.print-manual .swatch strong { font-size: 10pt; }
+.print-manual .swatches { grid-template-columns: repeat(4, 1fr); gap: 2mm; }
+.print-manual .name-grid > div { padding-block: 3mm; }
+.print-manual .steps li { padding-block: 2.5mm; }
+.print-manual .steps strong { font-size: 12pt; }
+.print-manual .decision-list li { grid-template-columns: 1fr 1.6fr auto; padding-block: 2mm; gap: 3mm; }
+.print-manual .decision-list strong { font-size: 10.5pt; }
+.print-manual .reduction { padding: 5mm; gap: 5mm 7mm; }
+.print-manual .layers figure { padding: 2mm; }
+.print-manual .pattern-sample { min-height: 70mm; background-size: 22mm auto; }
+.print-manual .t-display { font-size: 38pt; }
+.print-manual .t-display-italic { font-size: 30pt; }
+.print-manual .t-sans { font-size: 14pt; }
+.print-manual .photo-plate { aspect-ratio: 4 / 3; }
+.print-manual .photo-plate img { max-height: 30mm; }
+.print-manual .say { font-size: 11pt; padding: 2mm 3mm; }
+.print-manual .note { font-size: 7.5pt; }
+
+/* Sumário na ficha */
+.sheet-toc ol { list-style: none; margin: 3mm 0 0; padding: 0; columns: 2; column-gap: 8mm; font-size: 8.5pt; }
+.sheet-toc li { display: grid; grid-template-columns: 8mm 1fr; padding: 1.2mm 0; border-bottom: .3pt solid var(--line); break-inside: avoid; }
+.sheet-toc li span { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Capa e contracapa */
+.sheet.capa { background: var(--carvao); color: var(--papel); padding: 0; }
+.sheet.capa .sheet-body { display: block; height: 100%; }
+.sheet.capa .cover { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 22mm 20mm; background: radial-gradient(120% 80% at 80% 0%, #2a3240 0%, var(--carvao) 60%); }
+.sheet.capa .cover-logo { width: 92mm; height: auto; }
+.sheet.capa .cover h1 { font-size: 44pt; max-width: 12ch; margin: 4mm 0 6mm; }
+.sheet.capa .cover .eyebrow { color: #b9bcc4; }
+.sheet.capa .cover.back { align-items: center; justify-content: center; gap: 10mm; text-align: center; color: #b9bcc4; font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; }
+.sheet.capa .cover.back .cover-logo { width: 40mm; }
+
+/* ---------- Deck 16:9 ---------- */
+.print-deck .slide { break-after: page; }
+.print-deck .slide:last-child { break-after: auto; }
+
+/* Páginas técnicas: diagramas e pranchas ocupam a página */
+.print-manual #grade .cols-2, .print-manual #protecao .cols-2 { grid-template-columns: 1fr; }
+.print-manual #grade .diagram, .print-manual #protecao .diagram { max-height: 150mm; width: auto; margin-inline: auto; }
+.print-manual #cor-aplicacao .plate { aspect-ratio: 3 / 4; }
+.print-manual #fundos .photo-plate { aspect-ratio: 3 / 4; }
+.print-manual #fundos .photo-plate img { max-height: 40mm; }
+.print-manual #grafismos .cols-2 { grid-template-columns: 1fr; }
+.print-manual #grafismos .pattern-sample { min-height: 110mm; }
+.print-manual #assinaturas .plate { aspect-ratio: 4 / 3.2; }
+.print-manual #cores .swatch.small { min-height: 34mm; }
