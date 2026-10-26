@@ -33,7 +33,7 @@
      inkscape:window-y="0"
      inkscape:window-maximized="1"
      inkscape:current-layer="layer1" />
-  <style>#layer1 path,#layer1 text,#layer1 tspan{fill:#f6f3ed!important}</style>
+  <style>#layer1 path,#layer1 text,#layer1 tspan{fill:#eeeae2!important}</style>
   <defs
      id="defs1">
     <linearGradient

@@ -26,13 +26,13 @@ const monogram = normalized
 const variants = {
   "logo-principal.svg": normalized,
   "logo-fundo-claro.svg": normalized,
-  "logo-fundo-escuro.svg": withCss(normalized, "#g2 path{fill:#dfe7ed!important}"),
-  "logo-monocromatico-escuro.svg": withCss(normalized, "#layer1 path,#layer1 text,#layer1 tspan{fill:#26333e!important}"),
-  "logo-monocromatico-claro.svg": withCss(normalized, "#layer1 path,#layer1 text,#layer1 tspan{fill:#f6f3ed!important}"),
+  "logo-fundo-escuro.svg": withCss(normalized, "#g2 path{fill:#c3d4d8!important}"),
+  "logo-monocromatico-escuro.svg": withCss(normalized, "#layer1 path,#layer1 text,#layer1 tspan{fill:#17191f!important}"),
+  "logo-monocromatico-claro.svg": withCss(normalized, "#layer1 path,#layer1 text,#layer1 tspan{fill:#eeeae2!important}"),
   "logo-uma-cor.svg": withCss(normalized, "#layer1 path,#layer1 text,#layer1 tspan{fill:#000!important}"),
   "monograma-principal.svg": withCss(monogram, "#g2{display:none!important}"),
-  "monograma-escuro.svg": withCss(monogram, "#g2{display:none!important}#layer1 path{fill:#26333e!important}"),
-  "monograma-claro.svg": withCss(monogram, "#g2{display:none!important}#layer1 path{fill:#fff!important}")
+  "monograma-escuro.svg": withCss(monogram, "#g2{display:none!important}#layer1 path{fill:#17191f!important}"),
+  "monograma-claro.svg": withCss(monogram, "#g2{display:none!important}#layer1 path{fill:#eeeae2!important}")
 };
 
 for (const [name, svg] of Object.entries(variants)) {

@@ -18,7 +18,9 @@ O tipo de operação não foi confirmado. “Meu Cabelo Mais Ltda.”, o CNPJ `6
 
 ## Direção recomendada
 
-**Editorial Silver** combina azul-acinzentado e prata originais com branco quente, azul profundo, tipografia editorial e materiais minerais. As rotas **Deep Signature** e **Soft Ritual** são atmosferas alternativas do mesmo sistema, não novos logotipos.
+**Editorial Silver** combina as cores originais da marca com uma paleta de suporte extraída da referência de produto fornecida: carvão, azul-pervinca metálico, prata, azul-gelo e pérola quente. As rotas **Deep Signature** e **Soft Ritual** são atmosferas alternativas do mesmo sistema, não novos logotipos.
+
+A referência cromática está arquivada em `assets/brand/audit/palette/referencia-produtos.jpg`. Ela orienta apenas temperatura, contraste e proporção de cor; marca, layout, textos e elementos próprios do produto fotografado não são reproduzidos.
 
 As imagens-base de fachada, recepção, embalagens e retrato foram geradas por IA para este projeto, sem marcas ou textos. O logotipo verdadeiro é aplicado em composição posterior. As demais cenas são composições vetoriais autorais.
 
