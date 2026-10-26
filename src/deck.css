@@ -135,3 +135,6 @@
 .slide .bg.pos-bottom { object-position: 50% 100%; }
 .s-pattern { background: var(--carvao) url("/brand/padrao.svg") 0 0 / 150px auto repeat; }
 .s-pattern .s-copy.center { background: radial-gradient(closest-side, var(--carvao) 55%, rgb(29 32 39 / 0)); }
+.slide .shade.strong { background: linear-gradient(0deg, rgb(17 19 24 / .88), rgb(17 19 24 / .35) 45%, rgb(17 19 24 / 0) 70%); }
+.s-copy.top-right { right: var(--pad); top: 110px; text-align: right; max-width: 900px; }
+.slide .inset.pos-garment { object-position: 50% 62%; }

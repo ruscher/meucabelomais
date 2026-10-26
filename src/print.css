@@ -76,3 +76,14 @@ body { overflow: visible; -webkit-print-color-adjust: exact; print-color-adjust:
 /* ---------- Deck 16:9 ---------- */
 .print-deck .slide { break-after: page; }
 .print-deck .slide:last-child { break-after: auto; }
+
+/* Páginas técnicas: diagramas e pranchas ocupam a página */
+.print-manual #grade .cols-2, .print-manual #protecao .cols-2 { grid-template-columns: 1fr; }
+.print-manual #grade .diagram, .print-manual #protecao .diagram { max-height: 150mm; width: auto; margin-inline: auto; }
+.print-manual #cor-aplicacao .plate { aspect-ratio: 3 / 4; }
+.print-manual #fundos .photo-plate { aspect-ratio: 3 / 4; }
+.print-manual #fundos .photo-plate img { max-height: 40mm; }
+.print-manual #grafismos .cols-2 { grid-template-columns: 1fr; }
+.print-manual #grafismos .pattern-sample { min-height: 110mm; }
+.print-manual #assinaturas .plate { aspect-ratio: 4 / 3.2; }
+.print-manual #cores .swatch.small { min-height: 34mm; }

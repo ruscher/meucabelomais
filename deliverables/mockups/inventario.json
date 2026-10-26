@@ -1,6 +1,6 @@
 {
   "gerado": "scripts/generate-mockups.mjs",
-  "total": 26,
+  "total": 32,
   "itens": [
     {
       "arquivo": "01-fachada-diurna.jpg",
@@ -54,7 +54,7 @@
       "altura": 2500,
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
-      "producao": "Aço inox escovado com afastadores; tampo e frente em pedra; medidas a definir em projeto.",
+      "producao": "Monograma em inox escovado 15 mm, 80 cm de altura, afastadores de 25 mm; parede em microcimento #30404E; frente em ripado de carvalho e tampo em travertino; luz 3000 K.",
       "sha256": "1f513a55a44c2bd8734c8941211ca305b7457a529df5c6c8f1a5ff994d548e45"
     },
     {
@@ -76,7 +76,7 @@
       "altura": 2500,
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
-      "producao": "Película jateada de recorte sobre vidro temperado; medidas e posição a confirmar no local.",
+      "producao": "Vidro temperado incolor 10 mm; película jateada com 42 cm de largura, centro a 1,50 m do piso; perfis em alumínio grafite.",
       "sha256": "dee2c8b582f206a17de7d3b2e94804accc209770f028625aa5551bdcc50b8f0b"
     },
     {
@@ -87,7 +87,7 @@
       "altura": 2500,
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
-      "producao": "Placas em alumínio escovado com gravação; nomes dos ambientes dependem da operação real.",
+      "producao": "Placa direcional 400 × 300 mm e placa de sala 200 × 70 mm em alumínio escovado 3 mm com impressão carvão; nomes dos ambientes dependem da operação real.",
       "sha256": "84f1ff61cea1006f4f70316a1c31c41fda920c22fec67b95113a2ca77c915278"
     },
     {
@@ -98,7 +98,7 @@
       "altura": 2500,
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
-      "producao": "Aço inox escovado com gravação; fixação por fita VHB ou parafusos ocultos.",
+      "producao": "Inox escovado 200 × 70 × 3 mm, monograma em relevo polido de 0,8 mm, texto gravado e preenchido em carvão; fixação por fita dupla-face.",
       "sha256": "2232ea30eb221c4517d7de6a459540cc95c3ce1ed55259be72912691ae8542b1"
     },
     {
@@ -179,6 +179,72 @@
       "sha256": "d86d2bb0d136f26dceef343dc564ce81ea8e2f353189a1083c31d835a0cf25e4"
     },
     {
+      "arquivo": "28-kit-presente-aberto.jpg",
+      "titulo": "Kit presenteável",
+      "categoria": "Embalagens",
+      "largura": 2400,
+      "altura": 1600,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Caixa rígida azul com foil prata, seda com o padrão, cartão algodão 600 g/m² com hot stamping e relevo seco, fita de gorgorão; conteúdo ilustrativo.",
+      "sha256": "7ab4bd68c1f2dd30ab5afbcc07d6a90760fcabf61959ee0233dbe3ec83e07dc1"
+    },
+    {
+      "arquivo": "14-sacola-premium.jpg",
+      "titulo": "Sacola",
+      "categoria": "Embalagens",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Papel couché 250 g/m² carvão com laminação soft-touch, hot stamping prata, alças de gorgorão 15 mm com reforço, seda 18 g/m² com o padrão em 1 cor.",
+      "sha256": "838e5f8b01f88b1de527e65b6ed617e357268cd83df89d32f362e1971eb0b15f"
+    },
+    {
+      "arquivo": "15-caixa-rigida.jpg",
+      "titulo": "Caixa rígida",
+      "categoria": "Embalagens",
+      "largura": 2400,
+      "altura": 1600,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Papelão rígido 2 mm revestido em papel texturizado azul original, hot stamping prata, forro pérola, fita de gorgorão 25 mm; dieline a desenvolver.",
+      "sha256": "36f6702e4faada02e29d32eaea9f8f74005efc31839dd19275b97f99709b16d5"
+    },
+    {
+      "arquivo": "16-frasco-cosmetico.jpg",
+      "titulo": "Frasco conceitual",
+      "categoria": "Embalagens",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Estudo de linguagem; rotulagem depende de produto real e das normas sanitárias aplicáveis.",
+      "sha256": "b272a981b4036e8389e71c5dd5b0a6553908b83885499516700239c908478981"
+    },
+    {
+      "arquivo": "17-etiqueta-adesivo.jpg",
+      "titulo": "Adesivo e papel de seda",
+      "categoria": "Embalagens",
+      "largura": 2400,
+      "altura": 1600,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Adesivo redondo 40 mm em papel carvão fosco com hot stamping prata; seda pérola com o padrão em 1 cor.",
+      "sha256": "69ad48baccd716461271b6354838b782797a09d28298ade8ba2f015df0312e9e"
+    },
+    {
+      "arquivo": "29-fita-personalizada.jpg",
+      "titulo": "Fita personalizada",
+      "categoria": "Embalagens",
+      "largura": 2000,
+      "altura": 2500,
+      "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
+      "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
+      "producao": "Cetim face simples 25 mm, impressão metálica prata em repetição a cada 90 mm.",
+      "sha256": "93f80a1853ea2e9f010e5b8f9934921766ff7dc824f37438472de24edc09a127"
+    },
+    {
       "arquivo": "18-necessaire.jpg",
       "titulo": "Nécessaire bordada",
       "categoria": "Vestuário e objetos",
@@ -186,8 +252,8 @@
       "altura": 2500,
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
-      "producao": "Tecido encorpado com bordado em linha prata ou pérola; testar largura mínima de linha.",
-      "sha256": "2483a154f16b6b78f045c369c35d9225ffc2ed13b204c8128a47a06b56507836"
+      "producao": "Linho encorpado #30404E, 24 × 15 × 9,5 cm; zíper metálico nº 5; bordado em ponto cheio, 58 mm, fio pérola.",
+      "sha256": "4073232e33388256d3a2440583ad6730647d2b9bbcadb55114e559b36b543769"
     },
     {
       "arquivo": "19-uniforme.jpg",
@@ -197,7 +263,7 @@
       "altura": 2500,
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
-      "producao": "Sarja com bordado monocromático; modelagem e tamanhos a definir.",
+      "producao": "Sarja de algodão carvão; bordado de 90 mm em fio pérola; modelagem e tamanhos a definir.",
       "sha256": "6af85087b410690f6f8aa86885b87631bcbd67d8f908aefad02cc99c1607d2c3"
     },
     {
@@ -208,7 +274,7 @@
       "altura": 1600,
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
-      "producao": "Alumínio escovado com gravação e fixação magnética.",
+      "producao": "Inox escovado 75 × 25 mm sobre base magnética; gravação a laser preenchida em carvão; nome real a definir.",
       "sha256": "7d02a180786b4a62e262c3bbe8144635fda477eb8594e1b74bf390caa9594d34"
     },
     {
@@ -219,8 +285,8 @@
       "altura": 1600,
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
-      "producao": "Bordado em linha prata/pérola; validar densidade e vazados com o fornecedor.",
-      "sha256": "18ee5c8207f91578e4bd577b1eab0d5221ddd25728c59eead334019d1448ed20"
+      "producao": "Ponto cetim de 50 mm em fio de rayon pérola sobre sarja carvão; digitalização final por bordadeira.",
+      "sha256": "bc94ec8fda0cffad3ff53f97502b8d314f9343ae332a1ab5a4a3690e88aea72f"
     },
     {
       "arquivo": "21-smartphone-landing.jpg",

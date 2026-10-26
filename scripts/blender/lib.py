@@ -223,62 +223,6 @@ def point_light(location, power, radius=0.05, color="#ffe9cf", temperature=None,
     return obj
 
 
-def window_gobo(light_location, target, size=(2.4, 2.4), panes=(3, 2), frame=0.07, distance=1.2, foliage=False):
-    """Caixilho entre a luz e a cena: produz a sombra de janela típica da fotografia editorial."""
-    loc = Vector(light_location)
-    direction = (Vector(target) - loc).normalized()
-    center = loc + direction * distance
-    bpy.ops.mesh.primitive_plane_add(size=1, location=center)
-    gobo = bpy.context.object
-    gobo.name = "gobo"
-    gobo.scale = (size[0], size[1], 1)
-    gobo.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
-    bpy.ops.object.transform_apply(scale=True)
-    # Furos dos vidros.
-    cols, rows = panes
-    w = (size[0] - frame * (cols + 1)) / cols
-    h = (size[1] - frame * (rows + 1)) / rows
-    cutters = []
-    for c in range(cols):
-        for r in range(rows):
-            x = -size[0] / 2 + frame + w / 2 + c * (w + frame)
-            y = -size[1] / 2 + frame + h / 2 + r * (h + frame)
-            bpy.ops.mesh.primitive_cube_add(size=1)
-            cutter = bpy.context.object
-            cutter.scale = (w, h, 0.5)
-            cutter.parent = gobo
-            cutter.location = (x, y, 0)
-            cutters.append(cutter)
-    solid = gobo.modifiers.new("espessura", "SOLIDIFY")
-    solid.thickness = 0.01
-    bpy.context.view_layer.objects.active = gobo
-    bpy.ops.object.modifier_apply(modifier="espessura")
-    for cutter in cutters:
-        mod = gobo.modifiers.new("furo", "BOOLEAN")
-        mod.object = cutter
-        mod.operation = "DIFFERENCE"
-        bpy.ops.object.modifier_apply(modifier="furo")
-        bpy.data.objects.remove(cutter)
-    gobo.visible_camera = False
-    gobo.visible_glossy = False
-    gobo.data.materials.append(principled("gobo", "#000000", roughness=1))
-    if foliage:
-        leaves = []
-        import random
-        rnd = random.Random(11)
-        for _ in range(foliage if isinstance(foliage, int) else 26):
-            bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=8, ring_count=6)
-            leaf = bpy.context.object
-            leaf.scale = (0.05 + rnd.random() * 0.05, 0.13 + rnd.random() * 0.08, 0.004)
-            leaf.rotation_euler = (0, 0, rnd.random() * math.pi)
-            leaf.location = center + direction * -0.25 + Vector((rnd.uniform(-1, 1) * size[0] * 0.5, rnd.uniform(-1, 1) * size[1] * 0.5, rnd.uniform(-0.1, 0.1)))
-            leaf.visible_camera = False
-            leaf.visible_glossy = False
-            leaf.data.materials.append(gobo.data.materials[0])
-            leaves.append(leaf)
-    return gobo
-
-
 # ---------------------------------------------------------------- materiais
 
 def _nodes(mat):

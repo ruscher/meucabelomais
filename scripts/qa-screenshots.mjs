@@ -22,10 +22,11 @@ for (const [width, height] of viewports) {
     page.on("console", (m) => { if (m.type() === "error") problems.push(`console: ${m.text()}`); });
     page.on("response", (r) => { if (r.status() >= 400) problems.push(`${r.status()} ${r.url().replace(base, "")}`); });
     await page.goto(base + route, { waitUntil: "networkidle" });
-    await page.evaluate(async () => {
-      document.querySelectorAll("img").forEach((i) => { i.loading = "eager"; });
-      await Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))));
-    });
+    // Rola como um usuário para disparar o carregamento sob demanda antes da captura.
+    const total = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y < total; y += height) { await page.mouse.wheel(0, height); await page.waitForTimeout(60); }
+    await page.waitForLoadState("networkidle");
+    await page.evaluate(() => window.scrollTo(0, 0));
     const metrics = await page.evaluate(() => ({
       overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       broken: [...document.images].filter((i) => i.complete && !i.naturalWidth && i.getAttribute("src")).map((i) => i.getAttribute("src")),
