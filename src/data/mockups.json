@@ -1,8 +1,9 @@
 {
   "origens": {
-    "render-3d": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores do kit — nenhuma IA desenhou a marca.",
-    "ia-composicao": "Imagem-base gerada por IA, sem marca nem texto. Letras 3D renderizadas a partir do SVG e aplicadas por composição.",
-    "grafico": "Peça gráfica composta com os vetores, fontes e paleta do projeto."
+    "render-3d": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
+    "ia-composicao": "Imagem-base gerada por IA, sem marca nem texto (no universo claro, recolorida para a paleta). Letras 3D renderizadas a partir do SVG e aplicadas por composição.",
+    "grafico": "Peça gráfica composta em HTML com os vetores, as fontes OFL e a paleta oficial do projeto.",
+    "comparativo": "Painel comparativo montado com renders deste catálogo: a mesma peça nos dois universos."
   },
   "categorias": {
     "arquitetura": "Arquitetura e ambiente",
@@ -11,10 +12,323 @@
     "vestuario": "Vestuário e objetos",
     "digital": "Digital e campanha"
   },
+  "universos": {
+    "feminino-claro": "Feminino — Claro",
+    "masculino-azul": "Masculino — Azul",
+    "institucional": "Institucional e comparativo"
+  },
   "itens": [
     {
-      "slug": "01-fachada-diurna",
-      "titulo": "Fachada diurna",
+      "slug": "a01-fachada-diurna-clara",
+      "titulo": "Fachada diurna — clara",
+      "categoria": "arquitetura",
+      "formato": "panorama",
+      "origem": "ia-composicao",
+      "fonte": {
+        "tipo": "composicao",
+        "base": "fachada-base-dia-claro.png",
+        "cena": "fachada-letras",
+        "args": [
+          "fachada"
+        ],
+        "regiao": [
+          405,
+          103,
+          1591,
+          253
+        ]
+      },
+      "legenda": "Simulação conceitual: testeira em champagne com a assinatura horizontal em letras-caixa — Ms em laca petróleo, C e “Cabelo” em bronze.",
+      "producao": "Letras-caixa: laca acetinada petróleo (#244050) e bronze escovado; monograma 40 mm e wordmark 15 mm de espessura; medidas, fixação e licenças a validar.",
+      "alt": "Fachada de loja com testeira champagne e a assinatura MeuCabeloMais em letras petróleo e bronze, portas de vidro e oliveiras.",
+      "par": "b01-fachada-azul",
+      "universo": "feminino-claro"
+    },
+    {
+      "slug": "a02-letreiro-pedra-clara",
+      "titulo": "Letreiro em pedra clara",
+      "categoria": "arquitetura",
+      "formato": "paisagem",
+      "origem": "render-3d",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "letreiro",
+        "args": [
+          "dia"
+        ]
+      },
+      "legenda": "Simulação conceitual: assinatura vertical completa em letras-caixa sobre pedra clara, ao sol da manhã.",
+      "producao": "Ms e “Meu”/“Mais” em laca petróleo; C, “Cabelo” e estrela em bronze escovado; mecha em nude metálico; afastadores de 40 mm.",
+      "alt": "Parede de placas de pedra clara com o logotipo MCM e o nome MeuCabeloMais em relevo, petróleo e bronze, com sombra de folhagem.",
+      "par": "b02-letreiro-azul-dia",
+      "universo": "feminino-claro"
+    },
+    {
+      "slug": "a03-recepcao-clara",
+      "titulo": "Recepção clara",
+      "categoria": "arquitetura",
+      "formato": "panorama",
+      "origem": "ia-composicao",
+      "fonte": {
+        "tipo": "composicao",
+        "base": "recepcao-base-claro.png",
+        "cena": "fachada-letras",
+        "args": [
+          "recepcao"
+        ],
+        "regiao": [
+          765,
+          0,
+          900,
+          760
+        ]
+      },
+      "legenda": "Simulação conceitual: monograma em letras-caixa na parede em nude atrás do balcão de travertino.",
+      "producao": "Monograma de 90 cm em laca petróleo, bronze e nude metálico; parede em acabamento mineral nude; iluminação de sanca 3000 K.",
+      "alt": "Recepção com balcão curvo de travertino e parede nude com o monograma MCM em relevo.",
+      "par": "b04-recepcao-azul",
+      "universo": "feminino-claro"
+    },
+    {
+      "slug": "a04-balcao-recepcao-claro",
+      "titulo": "Balcão de recepção — claro",
+      "categoria": "arquitetura",
+      "formato": "retrato",
+      "origem": "render-3d",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "ambientes",
+        "args": [
+          "04-balcao-recepcao"
+        ]
+      },
+      "legenda": "Simulação conceitual: balcão com o monograma aplicado em relevo e materiais claros e quentes.",
+      "producao": "Monograma em metal; tampo e painéis ilustrativos; medidas e marcenaria a definir com o projeto de interiores.",
+      "alt": "Balcão de recepção claro com o monograma MCM em metal no painel frontal.",
+      "par": "b05-balcao-recepcao-azul",
+      "universo": "feminino-claro"
+    },
+    {
+      "slug": "a05-cartao-de-visita-claro",
+      "titulo": "Cartão de visita — claro",
+      "categoria": "papelaria",
+      "formato": "paisagem",
+      "origem": "render-3d",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "papelaria",
+        "args": [
+          "08-cartao-de-visita"
+        ]
+      },
+      "legenda": "Simulação conceitual: frente e verso em papel de algodão champagne, monograma em hot stamping.",
+      "producao": "90 × 50 mm, papel algodão 600 g/m²; hot stamping e impressão em tons da paleta; dados de contato são placeholders.",
+      "alt": "Dois cartões de visita claros, frente e verso, com o monograma e o nome em destaque.",
+      "par": "b06-cartao-de-visita-azul",
+      "universo": "feminino-claro"
+    },
+    {
+      "slug": "a06-papel-timbrado-claro",
+      "titulo": "Papel timbrado — claro",
+      "categoria": "papelaria",
+      "formato": "retrato",
+      "origem": "render-3d",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "papelaria",
+        "args": [
+          "09-papel-timbrado"
+        ]
+      },
+      "legenda": "Simulação conceitual: carta A4 com a assinatura no cabeçalho e texto de exemplo.",
+      "producao": "A4, papel offset 120 g/m²; impressão digital ou offset; texto de exemplo (lorem ipsum).",
+      "alt": "Folha timbrada clara com a assinatura no topo e texto de exemplo.",
+      "par": "b07-conjunto-papelaria-azul",
+      "universo": "feminino-claro"
+    },
+    {
+      "slug": "a07-envelope-claro",
+      "titulo": "Envelope — claro",
+      "categoria": "papelaria",
+      "formato": "retrato",
+      "origem": "render-3d",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "papelaria",
+        "args": [
+          "10-envelope"
+        ]
+      },
+      "legenda": "Simulação conceitual: envelope DL com aba aplicada e monograma.",
+      "producao": "DL 220 × 110 mm, papel 120 g/m²; dados do remetente a confirmar.",
+      "alt": "Envelope claro com o monograma na aba.",
+      "universo": "feminino-claro"
+    },
+    {
+      "slug": "a08-sacola-clara",
+      "titulo": "Sacola — clara",
+      "categoria": "embalagens",
+      "formato": "retrato",
+      "origem": "render-3d",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "embalagens",
+        "args": [
+          "14-sacola-premium"
+        ]
+      },
+      "legenda": "Simulação conceitual: sacola em papel champagne com a assinatura em hot stamping bronze e alças de fita.",
+      "producao": "Papel 210 g/m² laminado fosco; hot stamping bronze; fita gorgorão; formato e fornecedor a definir.",
+      "alt": "Sacola de papel champagne com o logotipo em bronze.",
+      "par": "b10-sacola-azul",
+      "universo": "feminino-claro"
+    },
+    {
+      "slug": "a09-caixa-rigida-clara",
+      "titulo": "Caixa rígida — clara",
+      "categoria": "embalagens",
+      "formato": "paisagem",
+      "origem": "render-3d",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "embalagens",
+        "args": [
+          "15-caixa-rigida"
+        ]
+      },
+      "legenda": "Simulação conceitual: caixa rígida champagne com o monograma em hot stamping bronze na tampa.",
+      "producao": "Papelão rígido revestido; hot stamping bronze; dimensões a definir.",
+      "alt": "Caixa rígida champagne com o monograma em bronze na tampa.",
+      "par": "b08-caixa-rigida-azul",
+      "universo": "feminino-claro"
+    },
+    {
+      "slug": "a10-frasco-claro",
+      "titulo": "Frasco conceitual — claro",
+      "categoria": "embalagens",
+      "formato": "retrato",
+      "origem": "render-3d",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "embalagens",
+        "args": [
+          "16-frasco-cosmetico"
+        ]
+      },
+      "legenda": "Simulação conceitual: frasco e rótulo sem produto definido, sem alegações.",
+      "producao": "Embalagem ilustrativa: nenhum produto, fórmula ou claim existe; rótulo final depende de regulação.",
+      "alt": "Frasco com rótulo claro e a marca MeuCabeloMais, sem texto de produto.",
+      "par": "b09-frasco-azul",
+      "universo": "feminino-claro"
+    },
+    {
+      "slug": "a11-etiqueta-clara",
+      "titulo": "Etiqueta e adesivo — claros",
+      "categoria": "embalagens",
+      "formato": "paisagem",
+      "origem": "render-3d",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "embalagens",
+        "args": [
+          "17-etiqueta-adesivo"
+        ]
+      },
+      "legenda": "Simulação conceitual: adesivo circular de fechamento e etiqueta com o monograma.",
+      "producao": "Adesivo couché com hot stamping; diâmetro e acabamento a definir.",
+      "alt": "Adesivos redondos e etiqueta com o monograma em tons claros e bronze.",
+      "universo": "feminino-claro"
+    },
+    {
+      "slug": "a12-necessaire-clara",
+      "titulo": "Nécessaire — clara",
+      "categoria": "vestuario",
+      "formato": "retrato",
+      "origem": "render-3d",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "vestuario",
+        "args": [
+          "18-necessaire"
+        ]
+      },
+      "legenda": "Simulação conceitual: nécessaire em tecido champagne com o monograma bordado em terracota.",
+      "producao": "Tecido e bordado a definir com fornecedor; monograma ≥ 25 mm de altura.",
+      "alt": "Nécessaire de tecido claro com o monograma bordado.",
+      "universo": "feminino-claro"
+    },
+    {
+      "slug": "a13-uniforme-claro",
+      "titulo": "Uniforme — claro",
+      "categoria": "vestuario",
+      "formato": "retrato",
+      "origem": "render-3d",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "vestuario",
+        "args": [
+          "19-uniforme"
+        ]
+      },
+      "legenda": "Simulação conceitual: avental em tecido champagne com o monograma bordado no peito.",
+      "producao": "Sarja ou linho; bordado em linha terracota; modelagem e tamanhos a definir.",
+      "alt": "Avental claro com o monograma MCM bordado em terracota.",
+      "par": "b11-uniforme-azul",
+      "universo": "feminino-claro"
+    },
+    {
+      "slug": "a14-post-claro",
+      "titulo": "Post — claro",
+      "categoria": "digital",
+      "formato": "retrato",
+      "origem": "grafico",
+      "fonte": {
+        "tipo": "html",
+        "pagina": "post"
+      },
+      "legenda": "Peça gráfica conceitual para feed (1080 × 1350) no universo claro.",
+      "producao": "Arquivo digital; fotografia editorial gerada por IA apenas como referência de direção de arte.",
+      "alt": "Post com retrato editorial, wordmark e a frase “Seu cabelo. Seu reconhecer”.",
+      "par": "b13-post-azul",
+      "universo": "feminino-claro"
+    },
+    {
+      "slug": "a15-story-claro",
+      "titulo": "Story — claro",
+      "categoria": "digital",
+      "formato": "vertical",
+      "origem": "grafico",
+      "fonte": {
+        "tipo": "html",
+        "pagina": "story"
+      },
+      "legenda": "Story conceitual (1080 × 1920) no universo claro.",
+      "producao": "Arquivo digital; texto conceitual, sem alegações.",
+      "alt": "Story vertical claro com retrato, monograma e a frase “Mais de você, em cada fio”.",
+      "par": "b14-story-azul",
+      "universo": "feminino-claro"
+    },
+    {
+      "slug": "a16-smartphone-claro",
+      "titulo": "Landing no smartphone — clara",
+      "categoria": "digital",
+      "formato": "retrato",
+      "origem": "render-3d",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "dispositivos",
+        "args": [
+          "21-smartphone-landing"
+        ]
+      },
+      "legenda": "Simulação conceitual: hero mobile da landing conceitual no tema claro.",
+      "producao": "Tela capturada do protótipo do projeto; dispositivo ilustrativo.",
+      "alt": "Smartphone sobre superfície clara exibindo a landing conceitual MeuCabeloMais.",
+      "universo": "feminino-claro"
+    },
+    {
+      "slug": "b01-fachada-azul",
+      "titulo": "Fachada — azul",
       "categoria": "arquitetura",
       "formato": "panorama",
       "origem": "ia-composicao",
@@ -32,13 +346,15 @@
           253
         ]
       },
-      "legenda": "Simulação conceitual de fachada com letras-caixa em aço escovado na testeira, usando a assinatura horizontal proposta.",
-      "producao": "Letras-caixa em aço inox escovado; monograma 40 mm e wordmark 15 mm de espessura; afastadores; medidas, fixação e licenças a validar.",
-      "alt": "Fachada de loja com testeira azul-ardósia e a assinatura Meu Cabelo Mais em letras de aço escovado, portas de vidro e oliveiras."
+      "legenda": "Simulação conceitual: testeira azul-petróleo com a assinatura horizontal em champagne e bronze.",
+      "producao": "Letras-caixa em metal champagne e bronze escovado; espessuras 40/15 mm; medidas e licenças a validar.",
+      "alt": "Fachada com testeira azul e a assinatura MeuCabeloMais em letras champagne e bronze.",
+      "par": "a01-fachada-diurna-clara",
+      "universo": "masculino-azul"
     },
     {
-      "slug": "25-letreiro-aco-escovado",
-      "titulo": "Letreiro em aço escovado",
+      "slug": "b02-letreiro-azul-dia",
+      "titulo": "Letreiro em placas azul-petróleo",
       "categoria": "arquitetura",
       "formato": "paisagem",
       "origem": "render-3d",
@@ -49,13 +365,15 @@
           "dia"
         ]
       },
-      "legenda": "Simulação conceitual de letreiro em aço escovado com afastadores sobre placas de pedra clara, sob sol rasante.",
-      "producao": "Aço inox escovado; monograma 30 mm e wordmark 10 mm de espessura; afastadores de 25 mm e 7 mm; altura total indicativa 1,25 m.",
-      "alt": "Monograma e wordmark Meu Cabelo Mais em aço escovado fixados com afastadores em parede de pedra clara, com sombras projetadas pelo sol."
+      "legenda": "Simulação conceitual: assinatura completa em letras-caixa sobre placas pintadas em azul-petróleo.",
+      "producao": "Ms e “Meu”/“Mais” em metal champagne; C, “Cabelo” e estrela em bronze; mecha nude metálico; afastadores de 40 mm.",
+      "alt": "Parede azul-petróleo com o logotipo MCM e MeuCabeloMais em relevo champagne e bronze ao sol.",
+      "par": "a02-letreiro-pedra-clara",
+      "universo": "masculino-azul"
     },
     {
-      "slug": "02-letreiro-noturno",
-      "titulo": "Letreiro noturno retroiluminado",
+      "slug": "b03-letreiro-noturno",
+      "titulo": "Letreiro noturno",
       "categoria": "arquitetura",
       "formato": "paisagem",
       "origem": "render-3d",
@@ -66,13 +384,14 @@
           "noite"
         ]
       },
-      "legenda": "Simulação conceitual do mesmo letreiro à noite, com retroiluminação em halo sobre pedra escura.",
-      "producao": "Letras-caixa com LED traseiro (halo) em branco quente; exige projeto elétrico, grau de proteção adequado e aprovação municipal.",
-      "alt": "Letreiro Meu Cabelo Mais à noite, com luz quente atrás das letras desenhando um halo na parede escura."
+      "legenda": "Simulação conceitual: retroiluminação em halo quente sobre parede azul-petróleo.",
+      "producao": "LED 3000 K atrás das letras; potência, fonte e aprovação municipal a definir.",
+      "alt": "Letreiro à noite com halo de luz quente atrás das letras champagne e bronze.",
+      "universo": "masculino-azul"
     },
     {
-      "slug": "03-recepcao-principal",
-      "titulo": "Recepção principal",
+      "slug": "b04-recepcao-azul",
+      "titulo": "Recepção — azul",
       "categoria": "arquitetura",
       "formato": "panorama",
       "origem": "ia-composicao",
@@ -90,13 +409,15 @@
           760
         ]
       },
-      "legenda": "Simulação conceitual de recepção com o monograma em aço escovado na parede azul-ardósia, sob luz de sanca.",
-      "producao": "Monograma em aço inox escovado 30 mm com afastadores; altura indicativa 0,78 m; parede e iluminação a definir em projeto de interiores.",
-      "alt": "Recepção com balcão curvo de travertino e o monograma Meu Cabelo Mais em aço escovado na parede azul."
+      "legenda": "Simulação conceitual: monograma em champagne e bronze na parede azul atrás do balcão.",
+      "producao": "Monograma de 90 cm em metal champagne, bronze e nude; parede em acabamento mineral azul-petróleo.",
+      "alt": "Recepção com parede azul e o monograma MCM em metal, balcão de travertino.",
+      "par": "a03-recepcao-clara",
+      "universo": "masculino-azul"
     },
     {
-      "slug": "04-balcao-recepcao",
-      "titulo": "Balcão de recepção",
+      "slug": "b05-balcao-recepcao-azul",
+      "titulo": "Balcão de recepção — azul",
       "categoria": "arquitetura",
       "formato": "retrato",
       "origem": "render-3d",
@@ -107,98 +428,15 @@
           "04-balcao-recepcao"
         ]
       },
-      "legenda": "Simulação conceitual de balcão de recepção com monograma em aço escovado afastado da parede em microcimento azul.",
-      "producao": "Monograma em inox escovado 15 mm, 80 cm de altura, afastadores de 25 mm; parede em microcimento #30404E; frente em ripado de carvalho e tampo em travertino; luz 3000 K.",
-      "alt": "Balcão de recepção com frente em ripado de madeira clara e o monograma em aço escovado na parede azul."
+      "legenda": "Simulação conceitual: balcão com monograma em metal e acabamentos em azul-petróleo.",
+      "producao": "Medidas e marcenaria a definir com o projeto de interiores.",
+      "alt": "Balcão de recepção em tons de azul-petróleo com o monograma em metal.",
+      "par": "a04-balcao-recepcao-claro",
+      "universo": "masculino-azul"
     },
     {
-      "slug": "05-mesa-de-boas-vindas",
-      "titulo": "Mesa de boas-vindas",
-      "categoria": "arquitetura",
-      "formato": "retrato",
-      "origem": "render-3d",
-      "fonte": {
-        "tipo": "blender",
-        "cena": "papelaria",
-        "args": [
-          "05-mesa-de-boas-vindas"
-        ]
-      },
-      "legenda": "Simulação conceitual de mesa de boas-vindas em travertino com bandeja de aço escovado e cartão com o monograma.",
-      "producao": "Cartão em tenda de papel algodão 450 g/m² com hot stamping prata; mobiliário e bandeja ilustrativos.",
-      "alt": "Mesa lateral com bandeja de metal escovado, cartão de boas-vindas com o monograma e um pequeno vaso."
-    },
-    {
-      "slug": "06-vidro-jateado",
-      "titulo": "Vidro jateado",
-      "categoria": "arquitetura",
-      "formato": "retrato",
-      "origem": "render-3d",
-      "fonte": {
-        "tipo": "blender",
-        "cena": "ambientes",
-        "args": [
-          "06-vidro-jateado"
-        ]
-      },
-      "legenda": "Simulação conceitual de porta de vidro com o logotipo em película jateada.",
-      "producao": "Vidro temperado incolor 10 mm; película jateada com 42 cm de largura, centro a 1,50 m do piso; perfis em alumínio grafite.",
-      "alt": "Divisória de vidro com o logotipo Meu Cabelo Mais em película jateada e ambiente desfocado ao fundo."
-    },
-    {
-      "slug": "07-sinalizacao-interna",
-      "titulo": "Sinalização interna",
-      "categoria": "arquitetura",
-      "formato": "retrato",
-      "origem": "render-3d",
-      "fonte": {
-        "tipo": "blender",
-        "cena": "ambientes",
-        "args": [
-          "07-sinalizacao-interna"
-        ]
-      },
-      "legenda": "Simulação conceitual de sinalização interna em alumínio escovado sobre reboco pérola.",
-      "producao": "Placa direcional 400 × 300 mm e placa de sala 200 × 70 mm em alumínio escovado 3 mm com impressão carvão; nomes dos ambientes dependem da operação real.",
-      "alt": "Placas de sinalização em alumínio escovado com os textos Recepção, Atendimento e Sala 01 em parede clara."
-    },
-    {
-      "slug": "26-placa-de-porta",
-      "titulo": "Placa de porta",
-      "categoria": "arquitetura",
-      "formato": "retrato",
-      "origem": "render-3d",
-      "fonte": {
-        "tipo": "blender",
-        "cena": "ambientes",
-        "args": [
-          "26-placa-de-porta"
-        ]
-      },
-      "legenda": "Simulação conceitual de placa de porta em inox escovado com monograma em baixo-relevo polido.",
-      "producao": "Inox escovado 200 × 70 × 3 mm, monograma em relevo polido de 0,8 mm, texto gravado e preenchido em carvão; fixação por fita dupla-face.",
-      "alt": "Placa de porta em inox escovado com o monograma e a palavra Atendimento, em porta de carvalho claro."
-    },
-    {
-      "slug": "27-conjunto-papelaria",
-      "titulo": "Conjunto de papelaria",
-      "categoria": "papelaria",
-      "formato": "paisagem",
-      "origem": "render-3d",
-      "fonte": {
-        "tipo": "blender",
-        "cena": "papelaria",
-        "args": [
-          "27-conjunto-papelaria"
-        ]
-      },
-      "legenda": "Simulação conceitual do sistema de papelaria: pasta, timbrado, envelope com lacre, cartões e cartão de agradecimento.",
-      "producao": "Os mesmos acabamentos das peças individuais; formatos e gramaturas a fechar com a gráfica.",
-      "alt": "Conjunto de papelaria Meu Cabelo Mais com papel timbrado, envelope, cartões e pasta sobre superfície clara."
-    },
-    {
-      "slug": "08-cartao-de-visita",
-      "titulo": "Cartão de visita",
+      "slug": "b06-cartao-de-visita-azul",
+      "titulo": "Cartão de visita — azul",
       "categoria": "papelaria",
       "formato": "paisagem",
       "origem": "render-3d",
@@ -209,80 +447,196 @@
           "08-cartao-de-visita"
         ]
       },
-      "legenda": "Simulação conceitual de cartões pérola com logotipo em hot stamping prata e verso carvão com o padrão tom sobre tom.",
-      "producao": "Duplex de papel algodão 600 g/m² (frente pérola, verso carvão), hot stamping prata, verniz localizado no padrão, borda pintada carvão; 90 × 50 mm.",
-      "alt": "Cartões de visita Meu Cabelo Mais com logotipo em hot stamping prata e verso carvão."
+      "legenda": "Simulação conceitual: cartão em papel azul-petróleo com hot stamping champagne.",
+      "producao": "90 × 50 mm, papel tingido na massa 600 g/m²; dados de contato são placeholders.",
+      "alt": "Cartões de visita azul-petróleo, frente e verso, com o monograma em metal.",
+      "par": "a05-cartao-de-visita-claro",
+      "universo": "masculino-azul"
     },
     {
-      "slug": "09-papel-timbrado",
-      "titulo": "Papel timbrado",
+      "slug": "b07-conjunto-papelaria-azul",
+      "titulo": "Conjunto de papelaria — azul",
       "categoria": "papelaria",
-      "formato": "retrato",
+      "formato": "paisagem",
       "origem": "render-3d",
       "fonte": {
         "tipo": "blender",
         "cena": "papelaria",
         "args": [
-          "09-papel-timbrado"
+          "27-conjunto-papelaria"
         ]
       },
-      "legenda": "Simulação conceitual de papel timbrado A4 com a assinatura horizontal e filete prata no rodapé.",
-      "producao": "Papel algodão 120 g/m², offset 2 cores; texto de corpo ilustrativo (lorem ipsum).",
-      "alt": "Folha A4 timbrada com a assinatura Meu Cabelo Mais no topo."
+      "legenda": "Simulação conceitual: carta, envelope, cartões e caneta em composição de mesa.",
+      "producao": "Gramaturas e acabamentos conforme cada peça; textos de exemplo.",
+      "alt": "Conjunto de papelaria com peças azuis e champagne sobre a mesa.",
+      "par": "c04-conjunto-papelaria-institucional",
+      "universo": "masculino-azul"
     },
     {
-      "slug": "10-envelope",
-      "titulo": "Envelope com lacre",
-      "categoria": "papelaria",
+      "slug": "b08-caixa-rigida-azul",
+      "titulo": "Caixa rígida — azul",
+      "categoria": "embalagens",
+      "formato": "paisagem",
+      "origem": "render-3d",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "embalagens",
+        "args": [
+          "15-caixa-rigida"
+        ]
+      },
+      "legenda": "Simulação conceitual: caixa rígida azul-petróleo com o monograma em hot stamping champagne.",
+      "producao": "Papelão rígido revestido; hot stamping champagne; dimensões a definir.",
+      "alt": "Caixa rígida azul com o monograma em metal champagne na tampa.",
+      "par": "a09-caixa-rigida-clara",
+      "universo": "masculino-azul"
+    },
+    {
+      "slug": "b09-frasco-azul",
+      "titulo": "Frasco conceitual — azul",
+      "categoria": "embalagens",
       "formato": "retrato",
       "origem": "render-3d",
       "fonte": {
         "tipo": "blender",
-        "cena": "papelaria",
+        "cena": "embalagens",
         "args": [
-          "10-envelope"
+          "16-frasco-cosmetico"
         ]
       },
-      "legenda": "Simulação conceitual de envelope DL azul-gelo selado com lacre de cera do monograma.",
-      "producao": "Envelope DL 220 × 110 mm em papel 120 g/m² azul-gelo; lacre de cera com sinete do monograma.",
-      "alt": "Envelope claro fechado com lacre do monograma Meu Cabelo Mais."
+      "legenda": "Simulação conceitual: frasco e rótulo sem produto definido, sem alegações.",
+      "producao": "Embalagem ilustrativa: nenhum produto ou claim existe.",
+      "alt": "Frasco com rótulo azul-petróleo e a marca, sem texto de produto.",
+      "par": "a10-frasco-claro",
+      "universo": "masculino-azul"
     },
     {
-      "slug": "11-pasta-institucional",
-      "titulo": "Pasta institucional",
-      "categoria": "papelaria",
+      "slug": "b10-sacola-azul",
+      "titulo": "Sacola — azul",
+      "categoria": "embalagens",
       "formato": "retrato",
       "origem": "render-3d",
       "fonte": {
         "tipo": "blender",
-        "cena": "papelaria",
+        "cena": "embalagens",
         "args": [
-          "11-pasta-institucional"
+          "14-sacola-premium"
         ]
       },
-      "legenda": "Simulação conceitual de pasta carvão com monograma em hot stamping prata, padrão interno e bolso com encaixe para cartão.",
-      "producao": "Cartão triplex 350 g/m² carvão, hot stamping prata, verniz localizado no padrão interno, bolso com encaixe de 4 cantos.",
-      "alt": "Pasta carvão com o monograma em hot stamping prata e folha timbrada."
+      "legenda": "Simulação conceitual: sacola em papel azul-petróleo com a assinatura em hot stamping champagne.",
+      "producao": "Papel 210 g/m² laminado fosco; fita gorgorão; fornecedor a definir.",
+      "alt": "Sacola de papel azul-petróleo com o logotipo em metal champagne.",
+      "par": "a08-sacola-clara",
+      "universo": "masculino-azul"
     },
     {
-      "slug": "12-cartao-agradecimento",
-      "titulo": "Cartão de agradecimento",
-      "categoria": "papelaria",
+      "slug": "b11-uniforme-azul",
+      "titulo": "Uniforme — azul",
+      "categoria": "vestuario",
       "formato": "retrato",
       "origem": "render-3d",
       "fonte": {
         "tipo": "blender",
-        "cena": "papelaria",
+        "cena": "vestuario",
         "args": [
-          "12-cartao-agradecimento"
+          "19-uniforme"
         ]
       },
-      "legenda": "Simulação conceitual de cartão dobrado com o monograma em relevo seco.",
-      "producao": "Papel algodão 450 g/m², vinco central, relevo seco sem tinta, impressão 1 cor carvão.",
-      "alt": "Cartão com a frase Agradecemos a sua confiança e o monograma em relevo seco."
+      "legenda": "Simulação conceitual: avental em sarja azul-petróleo com o monograma bordado em champagne.",
+      "producao": "Sarja; bordado em linha champagne; modelagem e tamanhos a definir.",
+      "alt": "Avental azul-petróleo com o monograma MCM bordado em champagne.",
+      "par": "a13-uniforme-claro",
+      "universo": "masculino-azul"
     },
     {
-      "slug": "13-cartao-agendamento",
+      "slug": "b12-sinalizacao-interna-azul",
+      "titulo": "Sinalização interna — azul",
+      "categoria": "arquitetura",
+      "formato": "retrato",
+      "origem": "render-3d",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "ambientes",
+        "args": [
+          "07-sinalizacao-interna"
+        ]
+      },
+      "legenda": "Simulação conceitual: placa direcional com pictogramas e textos de exemplo.",
+      "producao": "Chapa metálica e vinil recortado; textos e rotas a definir; acessibilidade (NBR 9050) a verificar.",
+      "alt": "Placa de sinalização interna em tons de azul-petróleo e metal.",
+      "universo": "masculino-azul"
+    },
+    {
+      "slug": "b13-post-azul",
+      "titulo": "Post — azul",
+      "categoria": "digital",
+      "formato": "retrato",
+      "origem": "grafico",
+      "fonte": {
+        "tipo": "html",
+        "pagina": "post"
+      },
+      "legenda": "Peça gráfica conceitual para feed no universo azul.",
+      "producao": "Arquivo digital; texto conceitual.",
+      "alt": "Post azul-petróleo com retrato editorial, wordmark e a frase “Presença começa em si”.",
+      "par": "a14-post-claro",
+      "universo": "masculino-azul"
+    },
+    {
+      "slug": "b14-story-azul",
+      "titulo": "Story — azul",
+      "categoria": "digital",
+      "formato": "vertical",
+      "origem": "grafico",
+      "fonte": {
+        "tipo": "html",
+        "pagina": "story"
+      },
+      "legenda": "Story conceitual no universo azul.",
+      "producao": "Arquivo digital; texto conceitual.",
+      "alt": "Story azul-petróleo com retrato, monograma e a frase “Mais de você, em cada fio”.",
+      "par": "a15-story-claro",
+      "universo": "masculino-azul"
+    },
+    {
+      "slug": "b15-notebook-azul",
+      "titulo": "Landing no notebook — azul",
+      "categoria": "digital",
+      "formato": "paisagem",
+      "origem": "render-3d",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "dispositivos",
+        "args": [
+          "22-notebook-landing"
+        ]
+      },
+      "legenda": "Simulação conceitual: hero desktop da landing conceitual.",
+      "producao": "Tela capturada do protótipo do projeto; dispositivo ilustrativo.",
+      "alt": "Notebook exibindo a landing conceitual MeuCabeloMais.",
+      "universo": "masculino-azul"
+    },
+    {
+      "slug": "b16-cracha-azul",
+      "titulo": "Crachá — azul",
+      "categoria": "vestuario",
+      "formato": "paisagem",
+      "origem": "render-3d",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "vestuario",
+        "args": [
+          "20-cracha"
+        ]
+      },
+      "legenda": "Simulação conceitual: crachá em metal com monograma; nome e função são placeholders.",
+      "producao": "Chapa metálica gravada; fixação magnética; dados de pessoas não definidos.",
+      "alt": "Crachá metálico com o monograma e campos de nome a definir.",
+      "par": "c09-cracha-institucional",
+      "universo": "masculino-azul"
+    },
+    {
+      "slug": "c03-cartao-agendamento",
       "titulo": "Cartão de agendamento",
       "categoria": "papelaria",
       "formato": "paisagem",
@@ -294,13 +648,154 @@
           "13-cartao-agendamento"
         ]
       },
-      "legenda": "Simulação conceitual de cartão de agendamento com campos em branco e monograma prata.",
-      "producao": "Duplex algodão 600 g/m² com superfície que aceite caneta; campos definidos após validação da operação.",
-      "alt": "Cartão de agendamento com campos Próximo encontro, Data e Horário em branco."
+      "legenda": "Simulação conceitual: cartão de próximo encontro em tons institucionais.",
+      "producao": "Papel 350 g/m²; campos de data e horário em branco.",
+      "alt": "Cartão com campos de data e horário e o monograma.",
+      "universo": "institucional"
     },
     {
-      "slug": "28-kit-presente-aberto",
-      "titulo": "Kit presenteável",
+      "slug": "c04-conjunto-papelaria-institucional",
+      "titulo": "Kit de papelaria institucional",
+      "categoria": "papelaria",
+      "formato": "paisagem",
+      "origem": "render-3d",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "papelaria",
+        "args": [
+          "27-conjunto-papelaria"
+        ]
+      },
+      "legenda": "Simulação conceitual: kit completo com a versão institucional em bronze.",
+      "producao": "Gramaturas e acabamentos conforme cada peça.",
+      "alt": "Kit de papelaria em champagne com aplicações em bronze.",
+      "par": "b07-conjunto-papelaria-azul",
+      "universo": "institucional"
+    },
+    {
+      "slug": "c05-placa-de-porta",
+      "titulo": "Placa de porta",
+      "categoria": "arquitetura",
+      "formato": "retrato",
+      "origem": "render-3d",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "ambientes",
+        "args": [
+          "26-placa-de-porta"
+        ]
+      },
+      "legenda": "Simulação conceitual: placa metálica com o monograma em relevo.",
+      "producao": "Chapa metálica escovada; medidas e fixação a definir.",
+      "alt": "Placa de porta metálica com o monograma em relevo.",
+      "universo": "institucional"
+    },
+    {
+      "slug": "c06-vidro-jateado",
+      "titulo": "Adesivo de vitrine jateado",
+      "categoria": "arquitetura",
+      "formato": "retrato",
+      "origem": "render-3d",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "ambientes",
+        "args": [
+          "06-vidro-jateado"
+        ]
+      },
+      "legenda": "Simulação conceitual: vinil jateado com a assinatura em porta de vidro.",
+      "producao": "Vinil jateado recortado; altura de instalação a definir.",
+      "alt": "Porta de vidro com a assinatura em vinil jateado.",
+      "universo": "institucional"
+    },
+    {
+      "slug": "c07-pasta-institucional",
+      "titulo": "Pasta institucional",
+      "categoria": "papelaria",
+      "formato": "retrato",
+      "origem": "render-3d",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "papelaria",
+        "args": [
+          "11-pasta-institucional"
+        ]
+      },
+      "legenda": "Simulação conceitual: pasta com bolsa interna e padrão do monograma.",
+      "producao": "Papel 350 g/m² com faca especial; verniz localizado.",
+      "alt": "Pasta institucional aberta com padrão do monograma.",
+      "universo": "institucional"
+    },
+    {
+      "slug": "c08-mesa-de-boas-vindas",
+      "titulo": "Mesa de boas-vindas",
+      "categoria": "arquitetura",
+      "formato": "retrato",
+      "origem": "render-3d",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "papelaria",
+        "args": [
+          "05-mesa-de-boas-vindas"
+        ]
+      },
+      "legenda": "Simulação conceitual: bandeja e cartão de boas-vindas com o monograma.",
+      "producao": "Cartão em tenda com hot stamping; mobiliário ilustrativo.",
+      "alt": "Mesa com bandeja metálica e cartão com o monograma.",
+      "universo": "institucional"
+    },
+    {
+      "slug": "c09-cracha-institucional",
+      "titulo": "Crachá institucional",
+      "categoria": "vestuario",
+      "formato": "paisagem",
+      "origem": "render-3d",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "vestuario",
+        "args": [
+          "20-cracha"
+        ]
+      },
+      "legenda": "Simulação conceitual: crachá em bronze; nome e função são placeholders.",
+      "producao": "Chapa metálica gravada; dados de pessoas não definidos.",
+      "alt": "Crachá em tom bronze com o monograma.",
+      "par": "b16-cracha-azul",
+      "universo": "institucional"
+    },
+    {
+      "slug": "c10-assinatura-email",
+      "titulo": "Assinatura de e-mail",
+      "categoria": "digital",
+      "formato": "paisagem",
+      "origem": "grafico",
+      "fonte": {
+        "tipo": "html",
+        "pagina": "email"
+      },
+      "legenda": "Assinatura de e-mail com monograma, wordmark e campos a confirmar.",
+      "producao": "HTML de e-mail a ser testado nos clientes de e-mail da cliente.",
+      "alt": "Janela de e-mail com assinatura contendo o monograma e campos entre colchetes.",
+      "universo": "institucional"
+    },
+    {
+      "slug": "c11-carrossel",
+      "titulo": "Carrossel de apresentação",
+      "categoria": "digital",
+      "formato": "faixa",
+      "origem": "grafico",
+      "fonte": {
+        "tipo": "html",
+        "pagina": "carrossel"
+      },
+      "legenda": "Carrossel de três telas que apresenta os dois universos da marca.",
+      "producao": "Arquivo digital; textos conceituais.",
+      "alt": "Três telas: logotipo em fundo azul, o significado do nome em fundo claro e o letreiro noturno.",
+      "universo": "institucional"
+    },
+    {
+      "slug": "c12-kit-presente-aberto",
+      "titulo": "Kit presente aberto",
       "categoria": "embalagens",
       "formato": "paisagem",
       "origem": "render-3d",
@@ -311,80 +806,31 @@
           "28-kit-presente-aberto"
         ]
       },
-      "legenda": "Simulação conceitual de kit presenteável aberto com frasco conceitual, cartão, papel de seda estampado e fita.",
-      "producao": "Caixa rígida azul com foil prata, seda com o padrão, cartão algodão 600 g/m² com hot stamping e relevo seco, fita de gorgorão; conteúdo ilustrativo.",
-      "alt": "Caixa aberta com papel de seda estampado, frasco conceitual e cartão com o monograma."
+      "legenda": "Simulação conceitual: caixa aberta com papel de seda estampado e cartão.",
+      "producao": "Itens internos ilustrativos; nenhum produto definido.",
+      "alt": "Caixa de presente aberta com papel de seda e cartão com monograma.",
+      "universo": "institucional"
     },
     {
-      "slug": "14-sacola-premium",
-      "titulo": "Sacola",
-      "categoria": "embalagens",
-      "formato": "retrato",
-      "origem": "render-3d",
-      "fonte": {
-        "tipo": "blender",
-        "cena": "embalagens",
-        "args": [
-          "14-sacola-premium"
-        ]
-      },
-      "legenda": "Simulação conceitual de sacola em papel carvão com logotipo em hot stamping prata e alças de gorgorão pervinca.",
-      "producao": "Papel couché 250 g/m² carvão com laminação soft-touch, hot stamping prata, alças de gorgorão 15 mm com reforço, seda 18 g/m² com o padrão em 1 cor.",
-      "alt": "Sacola Meu Cabelo Mais com logotipo prateado e alças de fita."
-    },
-    {
-      "slug": "15-caixa-rigida",
-      "titulo": "Caixa rígida",
-      "categoria": "embalagens",
+      "slug": "c13-bordado-macro",
+      "titulo": "Bordado em macro",
+      "categoria": "vestuario",
       "formato": "paisagem",
       "origem": "render-3d",
       "fonte": {
         "tipo": "blender",
-        "cena": "embalagens",
+        "cena": "vestuario",
         "args": [
-          "15-caixa-rigida"
+          "30-bordado-macro"
         ]
       },
-      "legenda": "Simulação conceitual de caixa rígida azul com monograma em foil prata e tampa deslocada.",
-      "producao": "Papelão rígido 2 mm revestido em papel texturizado azul original, hot stamping prata, forro pérola, fita de gorgorão 25 mm; dieline a desenvolver.",
-      "alt": "Caixa rígida escura com o monograma prateado na tampa."
+      "legenda": "Simulação conceitual: detalhe do monograma bordado em linha champagne.",
+      "producao": "Bordado plano; monograma ≥ 25 mm; arquivo de pontos a digitalizar com o fornecedor.",
+      "alt": "Close do monograma bordado em tecido.",
+      "universo": "institucional"
     },
     {
-      "slug": "16-frasco-cosmetico",
-      "titulo": "Frasco conceitual",
-      "categoria": "embalagens",
-      "formato": "retrato",
-      "origem": "render-3d",
-      "fonte": {
-        "tipo": "blender",
-        "cena": "embalagens",
-        "args": [
-          "16-frasco-cosmetico"
-        ]
-      },
-      "legenda": "Simulação conceitual de frasco em vidro jateado com válvula de metal escovado e rótulo minimalista — sem produto, fórmula ou alegação definidos.",
-      "producao": "Estudo de linguagem; rotulagem depende de produto real e das normas sanitárias aplicáveis.",
-      "alt": "Frasco de vidro com tampa metálica e rótulo minimalista com o monograma."
-    },
-    {
-      "slug": "17-etiqueta-adesivo",
-      "titulo": "Adesivo e papel de seda",
-      "categoria": "embalagens",
-      "formato": "paisagem",
-      "origem": "render-3d",
-      "fonte": {
-        "tipo": "blender",
-        "cena": "embalagens",
-        "args": [
-          "17-etiqueta-adesivo"
-        ]
-      },
-      "legenda": "Simulação conceitual de adesivo de fechamento em foil prata sobre papel de seda com o padrão da marca.",
-      "producao": "Adesivo redondo 40 mm em papel carvão fosco com hot stamping prata; seda pérola com o padrão em 1 cor.",
-      "alt": "Adesivo redondo com o monograma fechando papel de seda estampado com o padrão da marca."
-    },
-    {
-      "slug": "29-fita-personalizada",
+      "slug": "c14-fita-personalizada",
       "titulo": "Fita personalizada",
       "categoria": "embalagens",
       "formato": "retrato",
@@ -396,173 +842,120 @@
           "29-fita-personalizada"
         ]
       },
-      "legenda": "Simulação conceitual de fita de cetim azul com o wordmark impresso em prata envolvendo uma caixa carvão.",
-      "producao": "Cetim face simples 25 mm, impressão metálica prata em repetição a cada 90 mm.",
-      "alt": "Fita com o wordmark Meu Cabelo Mais impresso, envolvendo uma caixa."
+      "legenda": "Simulação conceitual: fita com o wordmark impresso em repetição.",
+      "producao": "Fita de cetim ou gorgorão com impressão; largura a definir.",
+      "alt": "Rolo de fita com o nome MeuCabeloMais impresso.",
+      "universo": "institucional"
     },
     {
-      "slug": "18-necessaire",
-      "titulo": "Nécessaire bordada",
-      "categoria": "vestuario",
+      "slug": "c15-cartao-agradecimento",
+      "titulo": "Cartão de agradecimento",
+      "categoria": "papelaria",
       "formato": "retrato",
       "origem": "render-3d",
       "fonte": {
         "tipo": "blender",
-        "cena": "vestuario",
+        "cena": "papelaria",
         "args": [
-          "18-necessaire"
+          "12-cartao-agradecimento"
         ]
       },
-      "legenda": "Simulação conceitual de nécessaire em linho azul com zíper metálico e monograma bordado em fio pérola.",
-      "producao": "Linho encorpado #30404E, 24 × 15 × 9,5 cm; zíper metálico nº 5; bordado em ponto cheio, 58 mm, fio pérola.",
-      "alt": "Nécessaire de linho azul com o monograma bordado em fio claro."
+      "legenda": "Simulação conceitual: cartão de agradecimento com frase da marca.",
+      "producao": "Papel algodão; hot stamping; texto final a aprovar.",
+      "alt": "Cartão de agradecimento com frase e monograma.",
+      "universo": "institucional"
     },
     {
-      "slug": "19-uniforme",
-      "titulo": "Avental de atendimento",
-      "categoria": "vestuario",
-      "formato": "retrato",
-      "origem": "render-3d",
+      "slug": "c01-dupla-fachada",
+      "titulo": "Dupla fachada: clara e azul",
+      "categoria": "arquitetura",
+      "formato": "panorama",
+      "origem": "comparativo",
       "fonte": {
-        "tipo": "blender",
-        "cena": "vestuario",
-        "args": [
-          "19-uniforme"
-        ]
+        "tipo": "comparativo",
+        "pecas": [
+          "a02-letreiro-pedra-clara",
+          "b02-letreiro-azul-dia"
+        ],
+        "fundo": "#EAD9C6",
+        "largura": 1600,
+        "altura": 1066
       },
-      "legenda": "Simulação conceitual de avental de atendimento em sarja carvão com monograma bordado no peito.",
-      "producao": "Sarja de algodão carvão; bordado de 90 mm em fio pérola; modelagem e tamanhos a definir.",
-      "alt": "Avental carvão pendurado em cabideiro de carvalho com o monograma bordado no peito."
+      "legenda": "A mesma assinatura em letras-caixa nas duas atmosferas: pedra clara com petróleo e bronze; azul-petróleo com champagne e bronze.",
+      "producao": "Painel de apresentação; cada peça segue a especificação do item correspondente.",
+      "alt": "Dois letreiros lado a lado: um em parede clara e outro em parede azul, com o mesmo logotipo.",
+      "universo": "institucional"
     },
     {
-      "slug": "20-cracha",
-      "titulo": "Identificação",
-      "categoria": "vestuario",
+      "slug": "c02-grade-aplicacoes",
+      "titulo": "Grade de aplicações",
+      "categoria": "papelaria",
       "formato": "paisagem",
-      "origem": "render-3d",
+      "origem": "comparativo",
       "fonte": {
-        "tipo": "blender",
-        "cena": "vestuario",
-        "args": [
-          "20-cracha"
-        ]
+        "tipo": "comparativo",
+        "pecas": [
+          "a05-cartao-de-visita-claro",
+          "a09-caixa-rigida-clara",
+          "a13-uniforme-claro",
+          "b06-cartao-de-visita-azul",
+          "b08-caixa-rigida-azul",
+          "b11-uniforme-azul"
+        ],
+        "fundo": "#EAD9C6",
+        "largura": 900,
+        "colunas": 3,
+        "altura": 900
       },
-      "legenda": "Simulação conceitual de crachá magnético em inox escovado com monograma gravado e campo de nome em branco.",
-      "producao": "Inox escovado 75 × 25 mm sobre base magnética; gravação a laser preenchida em carvão; nome real a definir.",
-      "alt": "Crachá em aço escovado com o monograma gravado e os textos Nome e Atendimento, sobre tecido escuro."
+      "legenda": "Seis peças, três pares: a mesma aplicação no universo claro (acima) e no azul (abaixo).",
+      "producao": "Painel de apresentação; cada peça segue a especificação do item correspondente.",
+      "alt": "Grade com seis aplicações: cartão, caixa e uniforme em versões clara e azul.",
+      "universo": "institucional"
     },
     {
-      "slug": "30-bordado-macro",
-      "titulo": "Bordado em detalhe",
-      "categoria": "vestuario",
-      "formato": "paisagem",
-      "origem": "render-3d",
-      "fonte": {
-        "tipo": "blender",
-        "cena": "vestuario",
-        "args": [
-          "30-bordado-macro"
-        ]
-      },
-      "legenda": "Simulação conceitual do monograma bordado em ponto cheio, em macro.",
-      "producao": "Ponto cetim de 50 mm em fio de rayon pérola sobre sarja carvão; digitalização final por bordadeira.",
-      "alt": "Macro do monograma bordado em linha clara sobre tecido escuro."
-    },
-    {
-      "slug": "21-smartphone-landing",
-      "titulo": "Showroom no smartphone",
-      "categoria": "digital",
-      "formato": "retrato",
-      "origem": "render-3d",
-      "fonte": {
-        "tipo": "blender",
-        "cena": "dispositivos",
-        "args": [
-          "21-smartphone-landing"
-        ]
-      },
-      "legenda": "Simulação conceitual da experiência digital em smartphone, com captura real do showroom.",
-      "producao": "Captura real da página publicada neste projeto.",
-      "alt": "Smartphone exibindo a página inicial do showroom Meu Cabelo Mais."
-    },
-    {
-      "slug": "22-notebook-landing",
-      "titulo": "Showroom no notebook",
+      "slug": "c16-landing-dispositivos",
+      "titulo": "Landing em dois dispositivos",
       "categoria": "digital",
       "formato": "paisagem",
-      "origem": "render-3d",
+      "origem": "comparativo",
       "fonte": {
-        "tipo": "blender",
-        "cena": "dispositivos",
-        "args": [
-          "22-notebook-landing"
-        ]
+        "tipo": "comparativo",
+        "pecas": [
+          "a16-smartphone-claro",
+          "b15-notebook-azul"
+        ],
+        "fundo": "#EAD9C6",
+        "largura": 1400,
+        "altura": 1400
       },
-      "legenda": "Simulação conceitual da experiência digital em notebook, com captura real do showroom.",
-      "producao": "Captura real da página publicada neste projeto.",
-      "alt": "Notebook exibindo o showroom Meu Cabelo Mais."
-    },
-    {
-      "slug": "23-post-instagram",
-      "titulo": "Post editorial",
-      "categoria": "digital",
-      "formato": "retrato",
-      "origem": "grafico",
-      "fonte": {
-        "tipo": "html",
-        "pagina": "post"
-      },
-      "legenda": "Peça conceitual de post 4:5 — texto e imagem sujeitos a aprovação.",
-      "producao": "1080 × 1350 px.",
-      "alt": "Post editorial com retrato em luz natural e a frase Seu cabelo. Seu reconhecer."
-    },
-    {
-      "slug": "24-story-vertical",
-      "titulo": "Story vertical",
-      "categoria": "digital",
-      "formato": "vertical",
-      "origem": "grafico",
-      "fonte": {
-        "tipo": "html",
-        "pagina": "story"
-      },
-      "legenda": "Peça conceitual de story 9:16 — texto e imagem sujeitos a aprovação.",
-      "producao": "1080 × 1920 px.",
-      "alt": "Story vertical com retrato, monograma e a frase Mais de você."
-    },
-    {
-      "slug": "31-carrossel",
-      "titulo": "Carrossel de apresentação",
-      "categoria": "digital",
-      "formato": "faixa",
-      "origem": "grafico",
-      "fonte": {
-        "tipo": "html",
-        "pagina": "carrossel"
-      },
-      "legenda": "Peça conceitual de carrossel em três quadros apresentando a marca.",
-      "producao": "3 × 1080 × 1350 px.",
-      "alt": "Três quadros de carrossel com o monograma, a paleta e a frase de marca."
-    },
-    {
-      "slug": "32-assinatura-email",
-      "titulo": "Assinatura de e-mail",
-      "categoria": "digital",
-      "formato": "paisagem",
-      "origem": "grafico",
-      "fonte": {
-        "tipo": "html",
-        "pagina": "email"
-      },
-      "legenda": "Peça conceitual de assinatura de e-mail — campos pendentes de dados reais.",
-      "producao": "HTML de e-mail com imagem hospedada; campos a preencher após aprovação.",
-      "alt": "Assinatura de e-mail com a assinatura horizontal e campos de nome e função."
+      "legenda": "A landing conceitual no smartphone (tema claro) e no notebook (tema azul).",
+      "producao": "Painel de apresentação; cada peça segue a especificação do item correspondente.",
+      "alt": "Smartphone e notebook exibindo a landing conceitual MeuCabeloMais.",
+      "universo": "institucional"
     }
   ],
   "extras": [
     {
-      "slug": "hero-letreiro",
-      "descricao": "Imagem de abertura do showroom (fora do catálogo).",
+      "slug": "hero-azul",
+      "universo": "masculino-azul",
+      "descricao": "Abertura do showroom — universo azul.",
+      "fonte": {
+        "tipo": "blender",
+        "cena": "letreiro",
+        "args": [
+          "hero"
+        ]
+      },
+      "larguras": [
+        1280,
+        1920,
+        2880
+      ]
+    },
+    {
+      "slug": "hero-claro",
+      "universo": "feminino-claro",
+      "descricao": "Abertura do showroom — universo claro.",
       "fonte": {
         "tipo": "blender",
         "cena": "letreiro",

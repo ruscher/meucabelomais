@@ -8,12 +8,12 @@ body { overflow: visible; -webkit-print-color-adjust: exact; print-color-adjust:
   --fs-xs: 7.5pt; --fs-sm: 9pt; --fs-md: 10pt; --fs-lg: 13pt; --fs-xl: 18pt; --fs-2xl: 26pt; --fs-3xl: 40pt;
   font-size: 10pt; line-height: 1.5;
 }
-.sheet { width: 210mm; height: 297mm; padding: 14mm 15mm 13mm; display: flex; flex-direction: column; gap: 6mm; background: var(--papel); position: relative; overflow: hidden; break-after: page; }
+.sheet { width: 210mm; height: 297mm; padding: 14mm 15mm 13mm; display: flex; flex-direction: column; gap: 6mm; background: var(--surface); position: relative; overflow: hidden; break-after: page; }
 .sheet:last-child { break-after: auto; }
-.sheet-head, .sheet-foot { display: flex; justify-content: space-between; font: 700 6.5pt/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
-.sheet-foot { margin-top: auto; padding-top: 4mm; border-top: .3pt solid var(--line); }
-.sheet-title { display: flex; align-items: baseline; gap: 5mm; padding-bottom: 4mm; border-bottom: .4pt solid var(--carvao); }
-.sheet-title .no { font: italic 400 16pt/1 var(--serif); color: var(--muted); }
+.sheet-head, .sheet-foot { display: flex; justify-content: space-between; font: 700 6.5pt/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--text-secondary); }
+.sheet-foot { margin-top: auto; padding-top: 4mm; border-top: .3pt solid var(--border); }
+.sheet-title { display: flex; align-items: baseline; gap: 5mm; padding-bottom: 4mm; border-bottom: .4pt solid var(--text-primary); }
+.sheet-title .no { font: italic 400 16pt/1 var(--serif); color: var(--text-secondary); }
 .sheet-title h2 { font-size: 26pt; flex: 1; }
 .sheet-body { display: grid; gap: 5mm; align-content: start; min-height: 0; flex: 1; overflow: hidden; }
 .sheet-body > * { min-width: 0; }
@@ -60,17 +60,17 @@ body { overflow: visible; -webkit-print-color-adjust: exact; print-color-adjust:
 
 /* Sumário na ficha */
 .sheet-toc ol { list-style: none; margin: 3mm 0 0; padding: 0; columns: 2; column-gap: 8mm; font-size: 8.5pt; }
-.sheet-toc li { display: grid; grid-template-columns: 8mm 1fr; padding: 1.2mm 0; border-bottom: .3pt solid var(--line); break-inside: avoid; }
-.sheet-toc li span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.sheet-toc li { display: grid; grid-template-columns: 8mm 1fr; padding: 1.2mm 0; border-bottom: .3pt solid var(--border); break-inside: avoid; }
+.sheet-toc li span { color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 
 /* Capa e contracapa */
-.sheet.capa { background: var(--carvao); color: var(--papel); padding: 0; }
+.sheet.capa { background: var(--mcm-petroleo); color: var(--mcm-champagne); padding: 0; }
 .sheet.capa .sheet-body { display: block; height: 100%; }
-.sheet.capa .cover { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 22mm 20mm; background: radial-gradient(120% 80% at 80% 0%, #2a3240 0%, var(--carvao) 60%); }
+.sheet.capa .cover { display: flex; flex-direction: column; justify-content: space-between; height: 100%; padding: 22mm 20mm; background: radial-gradient(120% 80% at 80% 0%, var(--mcm-petroleo-elevado) 0%, var(--mcm-petroleo) 60%); }
 .sheet.capa .cover-logo { width: 92mm; height: auto; }
 .sheet.capa .cover h1 { font-size: 44pt; max-width: 12ch; margin: 4mm 0 6mm; }
-.sheet.capa .cover .eyebrow { color: #b9bcc4; }
-.sheet.capa .cover.back { align-items: center; justify-content: center; gap: 10mm; text-align: center; color: #b9bcc4; font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; }
+.sheet.capa .cover .eyebrow { color: var(--mcm-champagne); }
+.sheet.capa .cover.back { align-items: center; justify-content: center; gap: 10mm; text-align: center; color: var(--mcm-champagne); font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; }
 .sheet.capa .cover.back .cover-logo { width: 40mm; }
 
 /* ---------- Deck 16:9 ---------- */
@@ -87,3 +87,16 @@ body { overflow: visible; -webkit-print-color-adjust: exact; print-color-adjust:
 .print-manual #grafismos .pattern-sample { min-height: 110mm; }
 .print-manual #assinaturas .plate { aspect-ratio: 4 / 3.2; }
 .print-manual #cores .swatch.small { min-height: 34mm; }
+/* Nova identidade: páginas por universo e ajustes A4 */
+.print-manual .sheet.tema-claro, .print-manual .sheet.tema-azul { background: var(--surface); color: var(--text-primary); }
+.print-manual .cols-4 { grid-template-columns: repeat(4, 1fr); gap: 3mm; }
+.print-manual .ladder { padding: 3mm; gap: 3mm 6mm; }
+.print-manual .pattern-tile { aspect-ratio: 5 / 2; }
+.print-manual .swatch { min-height: 0 !important; padding: 3mm; gap: 3mm; }
+.print-manual .swatch strong { font-size: 10pt; }
+.print-manual .table-wrap { overflow: visible; }
+.print-manual .spec code { font-size: 7.5pt; }
+.print-manual .checklist { gap: 1.5mm; }
+.print-manual .plate .cap { font-size: 5.5pt; }
+.sheet.capa .cover-logo { width: 120mm; }
+.sheet.capa .cover.back .cover-logo { width: 60mm; }

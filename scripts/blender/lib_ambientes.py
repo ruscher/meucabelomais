@@ -442,7 +442,7 @@ def _write_png(path, arr, rgb=False):
     return path
 
 
-def embroidery_maps(name, variant="monograma-uma-cor-preto", height_mm=60.0, px_per_mm=40, thread_mm=0.32,
+def embroidery_maps(name, variant="mcm-monograma-uma-cor-preto", height_mm=60.0, px_per_mm=40, thread_mm=0.32,
                     margin_mm=6.0, seed=3, satin_angle=0.0):
     """Gera mapas de bordado (ponto cheio/cetim) a partir da versão uma-cor do kit.
 

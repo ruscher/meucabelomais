@@ -1,4 +1,4 @@
-"""Embalagens Meu Cabelo Mais — família Editorial Silver.
+"""Embalagens MeuCabeloMais — nova identidade MCM (papel e hot stamping por universo).
 
 Uso: scripts/render-scene.sh embalagens <saida.png> <variante>
 Variantes: 14-sacola-premium, 15-caixa-rigida, 16-frasco-cosmetico, 17-etiqueta-adesivo,
@@ -21,8 +21,16 @@ import lib_embalagens as E
 
 output, variant = lib.args()[:2]
 
-FOIL = "#d5d8dd"
-CARVAO_PAPEL = "#22252c"  # carvão um pouco aberto: AgX + soft-touch puxam para baixo
+# Acabamentos por universo (tokens de src/content/paleta.mjs via lib.P):
+#   azul          → papel petróleo, hot stamping champagne
+#   claro         → papel champagne, hot stamping bronze
+#   institucional → papel terracota, hot stamping champagne
+_U = {"azul": (lib.P["petroleo"], lib.P["champagne"]), "claro": (lib.P["champagne"], lib.P["bronze"]),
+      "institucional": (lib.P["terracota"], lib.P["champagne"])}
+CARVAO_PAPEL, FOIL = _U.get(lib.UNIVERSO, _U["azul"])
+# Tinta impressa sobre o papel de marca: petróleo no papel champagne (claro), champagne nos demais.
+TINTA = lib.P["petroleo"] if lib.UNIVERSO == "claro" else lib.P["champagne"]
+TINTA_SEC = lib.P["taupe"] if lib.UNIVERSO == "claro" else lib.P["areiaClara"]
 
 
 # ---------------------------------------------------------------- artes compartilhadas
@@ -53,7 +61,7 @@ def travertine(name="travertino", scale=1.0):
 def sacola():
     lib.setup_render(2000, 2500, samples=512)
     W, D, H = 0.24, 0.10, 0.30
-    logo = E.logo_at("logo-uma-cor-preto", 120, 300 - 150, width=86)
+    logo = E.logo_at("mcm-uma-cor-preto", 120, 300 - 150, width=86)
     mask = foil_mask("sacola-frente", 240, 300, logo, ppm=14)
     front = E.pkg_paper("sacola_frente", CARVAO_PAPEL, foil=mask, foil_color=FOIL, roughness=0.5, specular=0.45, linen=0.0, tooth=0.03, sheen=0.08)
     plain = E.pkg_paper("sacola_lisa", CARVAO_PAPEL, roughness=0.5, specular=0.45, tooth=0.03, sheen=0.08)
@@ -132,8 +140,8 @@ def caixa():
     lib.setup_render(2400, 1600, samples=512)
     L, W, Hb, Hl = 0.30, 0.22, 0.085, 0.032
     Ll, Wl = L + 0.0050, W + 0.0050
-    mask = foil_mask("caixa-tampa", Ll * 1000, Wl * 1000, E.logo_at("monograma-uma-cor-preto", Ll * 500, Wl * 500, height=74), ppm=14)
-    base, lid, (Ll, Wl) = rigid_box(L, W, Hb, Hl, "azul_original", mask)
+    mask = foil_mask("caixa-tampa", Ll * 1000, Wl * 1000, E.logo_at("mcm-monograma-uma-cor-preto", Ll * 500, Wl * 500, height=74), ppm=14)
+    base, lid, (Ll, Wl) = rigid_box(L, W, Hb, Hl, CARVAO_PAPEL, mask)
     dx = 0.046
     lid.location = (dx, 0, Hb - Hl + 0.0022)
 
@@ -197,9 +205,9 @@ def caixa():
 
 def label_art(w, h, name):
     """Rótulo minimalista: monograma em foil, wordmark impresso carvão e só a palavra "Conceito"."""
-    art = (E.logo_at("wordmark", w / 2, h * 0.60, width=w * 0.74, color="perola")
-           + E.text(w / 2, h * 0.84, "CONCEITO", 2.3, family=lib.SANS, weight=400, color="gelo", spacing=0.9))
-    foil = E.logo_at("monograma-uma-cor-preto", w / 2, h * 0.31, height=h * 0.36)
+    art = (E.logo_at("mcm-wordmark-uma-cor-preto", w / 2, h * 0.60, width=w * 0.74, color=TINTA)
+           + E.text(w / 2, h * 0.84, "CONCEITO", 2.3, family=lib.SANS, weight=400, color=TINTA_SEC, spacing=0.9))
+    foil = E.logo_at("mcm-monograma-uma-cor-preto", w / 2, h * 0.31, height=h * 0.36)
     return E.raster(f"{name}-arte", w, h, art, px_per_mm=40), E.raster(f"{name}-foil", w, h, foil, px_per_mm=40)
 
 
@@ -215,7 +223,7 @@ def frasco_obj(name="frasco", location=(0, 0, 0), rotation=(0, 0, 0), label=True
         lw = 2 * math.pi * (R + 0.0002) * arc / 360 * 1000
         lh = 54.0
         art, foil = label_art(lw, lh, "rotulo")
-        mat = E.pkg_paper("rotulo", "azul_original", art=art, foil=foil, foil_color=FOIL, roughness=0.7, linen=0.0, tooth=0.05, sheen=0.12)
+        mat = E.pkg_paper("rotulo", CARVAO_PAPEL, art=art, foil=foil, foil_color=FOIL, roughness=0.7, linen=0.0, tooth=0.05, sheen=0.12)
         z0 = 0.030
         objs.append(E.cyl_label(name + "_rotulo", R + 0.00015, z0, z0 + lh / 1000, arc, mat, center_deg=-90))
     group = E.parent_all(objs, name + "_grp", location=location, rotation=rotation)
@@ -263,7 +271,7 @@ def frasco():
 
 def sticker_masks(d_mm, name):
     r = d_mm / 2
-    foil = (E.logo_at("monograma-uma-cor-preto", r, r * 0.98, height=d_mm * 0.6)
+    foil = (E.logo_at("mcm-monograma-uma-cor-preto", r, r * 0.98, height=d_mm * 0.6)
             + f'<circle cx="{r}" cy="{r}" r="{r - 2.2}" fill="none" stroke="#000" stroke-width="0.35"/>')
     return E.raster(f"{name}-foil", d_mm, d_mm, foil, px_per_mm=60)
 
@@ -314,7 +322,7 @@ def sticker(name, center, radius, surfaces, material, thickness=0.00012, n=160, 
 def etiqueta():
     lib.setup_render(2400, 1600, samples=640)
     L, W, Hb = 0.30, 0.22, 0.085
-    base, lid, _ = rigid_box(L, W, Hb, 0.032, "azul_original", None)
+    base, lid, _ = rigid_box(L, W, Hb, 0.032, CARVAO_PAPEL, None)
     bpy.data.objects.remove(lid)
     seda = E.tissue("seda", "papel", art=tissue_art(), translucency=0.3, crinkle=0.15)
     ix, iy = L / 2 - 0.0026, W / 2 - 0.0026
@@ -404,8 +412,8 @@ def etiqueta():
 def card_art(w, h, name):
     """Cartão de agradecimento: monograma em foil + relevo, frase curta e wordmark impressos."""
     art = (E.text(w / 2, h * 0.70, "Com gratidão", 6.2, family=lib.SERIF, weight=400, color="carvao", style="italic")
-           + E.logo_at("wordmark", w / 2, h * 0.86, width=w * 0.30, color="ardosia"))
-    foil = E.logo_at("monograma-uma-cor-preto", w / 2, h * 0.33, height=h * 0.36)
+           + E.logo_at("mcm-wordmark-uma-cor-preto", w / 2, h * 0.86, width=w * 0.30, color="ardosia"))
+    foil = E.logo_at("mcm-monograma-uma-cor-preto", w / 2, h * 0.33, height=h * 0.36)
     return E.raster(f"{name}-arte", w, h, art, px_per_mm=24), E.raster(f"{name}-foil", w, h, foil, px_per_mm=24)
 
 
@@ -431,8 +439,8 @@ def kit():
     lib.setup_render(2400, 1600, samples=640)
     L, W, Hb, Hl, wall = 0.30, 0.22, 0.085, 0.032, 0.0022
     Ll, Wl = L + 0.0050, W + 0.0050
-    mask = foil_mask("kit-tampa", Ll * 1000, Wl * 1000, E.logo_at("monograma-uma-cor-preto", Ll * 500, Wl * 500, height=74), ppm=14)
-    base, lid, (Ll, Wl) = rigid_box(L, W, Hb, Hl, "azul_original", mask)
+    mask = foil_mask("kit-tampa", Ll * 1000, Wl * 1000, E.logo_at("mcm-monograma-uma-cor-preto", Ll * 500, Wl * 500, height=74), ppm=14)
+    base, lid, (Ll, Wl) = rigid_box(L, W, Hb, Hl, CARVAO_PAPEL, mask)
     lid_pos = (0.265, 0.28, 0.0)
     lid.location = lid_pos
     lid.rotation_euler.z = math.radians(16)
@@ -582,7 +590,7 @@ def kit():
 
 def ribbon_tile(tile_mm, width_mm, name):
     """Tile da fita: wordmark do kit (máscara para tinta metálica prata), repetido a cada tile_mm."""
-    word = E.logo_at("wordmark", tile_mm / 2, width_mm / 2, height=width_mm * 0.25, color="#000000")
+    word = E.logo_at("mcm-wordmark-uma-cor-preto", tile_mm / 2, width_mm / 2, height=width_mm * 0.25, color="#000000")
     return E.raster(name, tile_mm, width_mm, word, px_per_mm=40)
 
 

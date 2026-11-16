@@ -5,7 +5,8 @@ import { dirname, join } from "node:path";
 import { aplicacoes, apresentacao, decisoes, landing, landingConceito, manual } from "../src/pages.mjs";
 import { manualPages } from "../src/content/manual.mjs";
 import { slides } from "../src/content/deck.mjs";
-import { PROJETO } from "../src/content/marca.mjs";
+import { PROJETO, STATUS } from "../src/content/marca.mjs";
+import { temaCss } from "../src/content/paleta.mjs";
 
 const root = process.cwd();
 const dist = join(root, "dist");
@@ -25,12 +26,9 @@ const copyIfPresent = async (/** @type {string} */ from, /** @type {string} */ t
 await cp(join(root, "public"), dist, { recursive: true });
 for (const file of ["styles.css", "deck.css", "print.css", "site.js"]) await cp(join(root, "src", file), join(dist, file));
 
-// Retrato editorial (base gerada por IA) em WebP responsivo.
-await mkdir(join(dist, "images"), { recursive: true });
-for (const width of [800, 1200]) {
-  execFileSync("magick", [join(root, "assets/photography/generated/editorial-cachos.png"), "-resize", `${width}x`, "-quality", "82", "-strip", join(dist, "images", `editorial-cachos-${width}.webp`)]);
-}
-await write("images/slide-placeholder.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90"><rect width="160" height="90" fill="#d8d4c9"/></svg>');
+// Tokens de cor gerados da paleta oficial (única fonte de HEX do site).
+await write("tokens.css", temaCss());
+await write("images/slide-placeholder.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90"><rect width="160" height="90" fill="#EAD9C6"/></svg>');
 
 // Dimensões reais dos mockups (evitam salto de layout e alimentam srcset).
 const manifest = JSON.parse(await readFile(join(root, "src/data/mockups.json"), "utf8"));
@@ -44,7 +42,8 @@ if (webps.length) {
     sizes[file.replace("-1600.webp", "")] = [Number(w), Number(h)];
   }
 }
-const ctx = { manifest, sizes };
+const images = new Set(await readdir(join(dist, "images")).catch(() => []));
+const ctx = { manifest, sizes, images };
 const missing = manifest.itens.filter((/** @type {{slug:string}} */ i) => !sizes[i.slug]).map((/** @type {{slug:string}} */ i) => i.slug);
 if (missing.length) console.warn(`Aviso: ${missing.length} mockups ainda sem imagem web: ${missing.join(", ")}`);
 
@@ -59,27 +58,37 @@ await write("404.html", (await readFile(join(dist, "index.html"), "utf8")).repla
 
 // Versões de impressão (Playwright → PDF). Mesmo conteúdo da web.
 const printCtx = { ...ctx, print: true };
-const printHead = (/** @type {string} */ title, /** @type {string} */ css) => `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${title}</title><link rel="stylesheet" href="/styles.css">${css}<link rel="stylesheet" href="/print.css"></head>`;
+const printHead = (/** @type {string} */ title, /** @type {string} */ css, universo = "claro") => `<!doctype html><html lang="pt-BR" data-universo="${universo}"><head><meta charset="utf-8"><title>${title}</title><link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/styles.css">${css}<link rel="stylesheet" href="/print.css"></head>`;
 const pages = manualPages(printCtx);
 await write("manual/impressao/index.html", `${printHead("Manual de marca — Meu Cabelo Mais", "")}<body class="print-manual">${pages.map((p, i) => `
-<section class="sheet ${p.tema ?? ""}" id="${p.id}">
+<section class="sheet ${p.tema === "capa" ? "capa" : p.tema ? `tema-${p.tema}` : ""}" id="${p.id}">
   ${p.tema === "capa" ? "" : `<header class="sheet-head"><span>Meu Cabelo Mais · Manual de marca ${PROJETO.versao}</span><span>${p.titulo}</span></header>
-  <div class="sheet-title"><span class="no">${p.no}</span><h2>${p.titulo}</h2>${p.status ? `<span class="status ${p.status}">${{ conceito: "Conceito", pendente: "Pendente de aprovação", validado: "Validado" }[p.status]}</span>` : ""}</div>`}
+  <div class="sheet-title"><span class="no">${p.no}</span><h2>${p.titulo}</h2>${p.status ? `<span class="status ${p.status}">${STATUS[p.status]?.rotulo ?? p.status}</span>` : ""}</div>`}
   <div class="sheet-body">${p.id === "ficha" ? `${p.html}<div class="sheet-toc"><p class="eyebrow">Sumário</p><ol>${pages.filter((x) => !x.soImpressao).map((x) => `<li><span>${x.no}</span>${x.titulo}</li>`).join("")}</ol></div>` : p.html}</div>
   ${p.tema === "capa" ? "" : `<footer class="sheet-foot"><span>${PROJETO.data}</span><span>${String(i + 1).padStart(2, "0")} / ${pages.length}</span></footer>`}
 </section>`).join("")}</body></html>`);
 const deck = slides(printCtx);
 await write("apresentacao/impressao/index.html", `${printHead("Apresentação — Meu Cabelo Mais", '<link rel="stylesheet" href="/deck.css">')}<body class="print-deck">${deck.map((s) => `<section class="slide ${s.cls ?? ""}">${s.html}</section>`).join("")}</body></html>`);
 
-// Downloads: PDFs e kit de identidade compactado (sem ferramentas de desenvolvimento).
+// Downloads: PDFs e kits compactados por universo (sem ferramentas de desenvolvimento).
 await mkdir(join(dist, "downloads"), { recursive: true });
-for (const [from, to] of [["brand-book/manual-meu-cabelo-mais.pdf", "manual-meu-cabelo-mais.pdf"], ["brand-book/manual-meu-cabelo-mais-leve.pdf", "manual-meu-cabelo-mais-leve.pdf"], ["apresentacao-cliente/apresentacao-meu-cabelo-mais.pdf", "apresentacao-meu-cabelo-mais.pdf"]]) {
+for (const [from, to] of [["brand-book/manual-meu-cabelo-mais.pdf", "manual-meu-cabelo-mais.pdf"], ["apresentacao-cliente/apresentacao-meu-cabelo-mais.pdf", "apresentacao-meu-cabelo-mais.pdf"]]) {
   await copyIfPresent(join(root, "deliverables", from), join(dist, "downloads", to));
 }
-execFileSync("zip", ["-qr", "-X", join(dist, "downloads/kit-identidade-meu-cabelo-mais.zip"), "identidade-vetorial", "kit-digital"], { cwd: join(root, "deliverables") });
+const kitDir = join(root, "deliverables/identidade-vetorial");
+const zip = (/** @type {string} */ nome, /** @type {string} */ cwd, /** @type {string[]} */ arquivos) => {
+  if (arquivos.length) execFileSync("python3", ["-I", join(root, "scripts/lib/zip.py"), join(dist, "downloads", nome), cwd, ...arquivos]);
+};
+const todos = (await readdir(kitDir, { recursive: true })).map(String).filter((f) => /\.(svg|pdf|eps|png|md)$/.test(f));
+zip("kit-institucional-meu-cabelo-mais.zip", kitDir, todos);
+for (const [u, nome] of [["feminino-claro", "kit-feminino-claro-meu-cabelo-mais.zip"], ["masculino-azul", "kit-masculino-azul-meu-cabelo-mais.zip"]]) {
+  zip(nome, kitDir, todos.filter((f) => f.includes(u) || f.includes("uma-cor") || f.endsWith("LEIA-ME.md")));
+}
+const deckDir = join(root, "deliverables/apresentacao-cliente");
+zip("apresentacao-cliente-meu-cabelo-mais.zip", deckDir, (await readdir(deckDir).catch(() => [])).map(String).filter((f) => f.endsWith(".pdf")));
 
 await copyIfPresent(join(root, "deliverables/kit-digital/open-graph.jpg"), join(dist, "brand/open-graph.jpg"));
-await write("site.webmanifest", JSON.stringify({ name: "Meu Cabelo Mais", short_name: "Meu Cabelo Mais", lang: "pt-BR", start_url: "/", display: "standalone", background_color: "#eeeae2", theme_color: "#1d2027", icons: [{ src: "/brand/icone-192.png", sizes: "192x192", type: "image/png" }, { src: "/brand/icone-512.png", sizes: "512x512", type: "image/png" }] }, null, 2));
+await write("site.webmanifest", JSON.stringify({ name: "MeuCabeloMais", short_name: "MeuCabeloMais", lang: "pt-BR", start_url: "/", display: "standalone", background_color: "#F7F1E9", theme_color: "#244050", icons: [{ src: "/brand/icone-192.png", sizes: "192x192", type: "image/png" }, { src: "/brand/icone-512.png", sizes: "512x512", type: "image/png" }] }, null, 2));
 // Showroom privado: não indexar até decisão da cliente.
 await write("robots.txt", "User-agent: *\nDisallow: /\n");
 console.log(`Site gerado em ${dist} (${Object.keys(sizes).length} mockups com imagem).`);

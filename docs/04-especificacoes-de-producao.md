@@ -1,45 +1,51 @@
-# Especificações de produção
+# 04 · Especificações de produção
 
-## Identidade
+Todas as peças físicas são **simulações conceituais** até haver medidas, fornecedor e aprovação. Os valores abaixo são pontos de partida para orçamento.
 
-- **Master**: `assets/brand/source/logo-meu-cabelo-mais.svg`, intocado (SHA-256 `329ddae76900ba22e8f888f5e8cb507822444db386c5ea5b748316e08a1911fb`).
-- **Curvas**: `assets/brand/vector/logo-curvas.svg` substitui cada `<text>` do master por `<path>` com os contornos do GFS Didot. Posições por glifo medidas no Chromium (HarfBuzz, com kerning e `letter-spacing` do arquivo); contornos via fontTools (`scripts/outline-wordmark.mjs`). Verificação: RMSE 1,9% na página inteira e 0,06% dos pixels acima de 25% de tolerância — apenas suavização de borda, em librsvg e em Chromium.
-- **Versão editável** com texto vivo mantida em `logo-editavel-texto.svg` (requer GFS Didot instalada).
-- **Uma cor**: usa só a face do monograma (camada `path103`); as camadas de relevo (sombra, meio-tom, brilho) não entram, para não engrossar a silhueta em gravação, bordado ou recorte.
-- **Para 3D**: a estrela do “Mais” é importada como polígono de 160 pontos (`estrela-poligono-3d.json`), porque o importador SVG do Blender preenche errado os segmentos de comprimento zero do path original. Os vetores entregues não mudam.
+## Arquivos por processo
 
-## Proporções
-
-- Módulo **x** = altura das maiúsculas do wordmark (0,689 × corpo).
-- Assinatura ≈ 9,6x × 10x; monograma ≈ 8,7x; respiro monograma–nome ≈ 0,23x (do master).
-- Área de proteção: **1x** recomendado; **0,5x** mínimo absoluto.
-
-## Redução (testada em tela)
-
-| Versão | Tela | Impressão (a provar) |
+| Processo | Arquivo do kit (`deliverables/identidade-vetorial/`) | Observações |
 | --- | --- | --- |
-| Assinatura vertical | 80 px de altura | 25 mm |
-| Assinatura horizontal | 140 px de largura | 35 mm |
-| Monograma (face) | 16 px | 6 mm |
+| Tela / web | `svg/mcm-masculino-azul.svg`, `svg/mcm-feminino-claro.svg`, `png/*-2400.png` | PNG transparente; não converter para JPEG com fundo |
+| Offset | `pdf/mcm-master-contornos.pdf`, `pdf/mcm-feminino-claro.pdf`, `pdf/mcm-masculino-azul.pdf` | CMYK indicativo em `docs/03`; prova de cor obrigatória |
+| Hot stamping | `pdf/mcm-flat-uma-cor.pdf`, `eps/mcm-flat-uma-cor.eps` | Foil bronze ou champagne; monograma ≥ 12 mm; assinatura ≥ 40 mm |
+| Relevo seco | `pdf/mcm-flat-uma-cor.pdf` | Filetes e pontas da mecha ≥ 0,3 mm na escala final |
+| Bordado | `svg/mcm-monograma-uma-cor-preto.svg` | Digitalização profissional; monograma ≥ 25 mm; teste de ponto |
+| Vinil de recorte | `svg/mcm-uma-cor-branco.svg`, `svg/mcm-uma-cor-preto.svg` | Testar descolagem das estrelas e pontas da mecha |
+| Letra-caixa / metal | `pdf/mcm-horizontal-uma-cor-preto.pdf`, `pdf/mcm-master-contornos.pdf` | Espessura mínima de chapa nas pontas; projeto executivo |
+| Gravação a laser | `svg/mcm-monograma-uma-cor-preto.svg` | Validar profundidade por material |
+| Favicon / app | `png/icone-masculino-azul-512.png`, `png/icone-feminino-claro-512.png`, `favicon.ico` | Símbolo reduzido, sem estrela |
+
+## Tamanhos mínimos
+
+| Elemento | Tela | Impresso |
+| --- | --- | --- |
+| Assinatura vertical | 160 px de largura | 35 mm |
+| Assinatura horizontal | 160 px | 40 mm |
+| Monograma com estrela | 48 px | 12 mm |
+| Símbolo reduzido | 16–47 px | — |
+| Bordado do monograma | — | 25 mm de altura |
+
+## Área de proteção
+
+1 X ao redor da assinatura, sendo X a altura do “M” de “Meu” (≈ 15,9% da altura da assinatura vertical). Diagrama: `public/brand/diagramas/protecao.svg`.
+
+## Papelaria (proposta)
+
+| Peça | Formato | Papel | Acabamento |
+| --- | --- | --- | --- |
+| Cartão de visita | 90 × 50 mm | 600 g/m² algodão marfim (claro) / cartão petróleo tingido (azul) | Hot stamping bronze ou champagne no monograma |
+| Papel timbrado | A4 | 120 g/m² | Offset 1–2 cores; margens 20 mm |
+| Envelope | DL 220 × 110 mm | 120 g/m² | Monograma no fecho |
+| Pasta | 230 × 310 mm (fechada) | 350 g/m² | Bolso interno, faca a definir |
+| Cartão de agendamento / agradecimento | 100 × 70 mm | 400 g/m² | Uma cor |
+
+## Dados que NÃO podem ser inventados
+
+Endereço, telefone, WhatsApp, e-mail, nomes e cargos da equipe, redes sociais, CNPJ em uso público, registros profissionais, preços, nomes de produtos e qualquer informação regulatória. Em todas as peças eles aparecem como `[a definir]` ou equivalente.
 
 ## Cor
 
-Referências CMYK calculadas por ICC (sRGB → FOGRA39 couché e FOGRA29 não revestido, relativa colorimétrica com compensação de ponto preto) em `src/data/cores-cmyk.json`. São ponto de partida, não substituem prova. Nenhuma correspondência Pantone é declarada; prata metálica é escolhida por amostra física.
-
-## Processos e arquivos
-
-| Processo | Arquivo do kit | Validar com o fornecedor |
-| --- | --- | --- |
-| Hot stamping, relevo seco, clichê | `pdf/logo-uma-cor-preto.pdf`, `pdf/monograma-uma-cor-preto.pdf` | Detalhes < 0,3 mm, prova no substrato |
-| Letras-caixa e placas | `pdf/assinatura-horizontal-carvao.pdf` + desenho técnico | Espessura, afastadores, fixação, elétrica, normas locais |
-| Bordado | `svg/monograma-uma-cor-preto.svg` | Digitalização, vazados, largura mínima de linha |
-| Vinil, jateado, recorte | `svg/logo-uma-cor-*.svg` | Sem gradientes; menores contraformas |
-| Impressão em cores | `pdf/logo-principal.pdf` | Perfil ICC do processo e prova de cor |
-
-Medidas indicadas nos mockups (ex.: letras de aço com 30–40 mm de espessura, afastadores de 25 mm; cartão 90 × 50 mm em algodão 600 g/m²) são **sugestões de linguagem**, não especificações aprovadas.
-
-## Checklist por peça
-
-Formato final e tolerâncias · sangria 3 mm e área segura 5 mm · substrato, gramatura e acabamento · perfil de cor · arquivo em curvas · prova física · quantidade e prazo · aprovação assinada.
-
-Nenhum arquivo do kit é arte-final de produção. A pasta `deliverables/producao/` não foi criada porque não há medidas, textos legais nem provas aprovadas.
+- Pantone: nenhuma correspondência é sugerida. Escolher com o fornecedor sobre prova física e registrar em `docs/05`.
+- Gradiente metálico não existe em produção: substituir por foil, pintura metálica ou bronze escovado real.
+- Ver `docs/03-sistema-de-marca-e-paleta.md` para HEX, RGB, HSL e CMYK indicativo.

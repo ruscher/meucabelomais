@@ -22,20 +22,23 @@ const onlyArg = argv.find((a) => a.startsWith("--only"));
 const only = onlyArg ? (onlyArg.includes("=") ? onlyArg.split("=")[1] : argv[argv.indexOf(onlyArg) + 1]).split(",") : null;
 const exists = async (/** @type {string} */ p) => access(p).then(() => true, () => false);
 const magick = (/** @type {string[]} */ ...args) => execFileSync("magick", args, { stdio: ["ignore", "pipe", "inherit"] }).toString().trim();
-const blender = (/** @type {string} */ scene, /** @type {string} */ out, /** @type {string[]} */ args) =>
-  execFileSync("blender", ["-b", "--factory-startup", "-P", join(root, "scripts/blender/scenes", `${scene}.py`), "--", out, ...args], { env: { ...process.env, MCM_ROOT: root }, stdio: ["ignore", "ignore", "inherit"] });
+// Blender: MCM_BLENDER aponta para o executável (padrão: "blender" no PATH). O universo da peça vira MCM_UNIVERSO.
+const UNIVERSOS = /** @type {Record<string, string>} */ ({ "feminino-claro": "claro", "masculino-azul": "azul", institucional: "institucional" });
+const blender = (/** @type {string} */ scene, /** @type {string} */ out, /** @type {string[]} */ args, /** @type {string} */ universo = "masculino-azul") =>
+  execFileSync(process.env.MCM_BLENDER || "blender", ["-b", "--factory-startup", "-P", join(root, "scripts/blender/scenes", `${scene}.py`), "--", out, ...args],
+    { env: { ...process.env, MCM_ROOT: root, MCM_UNIVERSO: UNIVERSOS[universo] ?? universo }, stdio: ["ignore", "ignore", "inherit"] });
 
-/** @typedef {{ slug: string, titulo: string, categoria: string, formato: string, origem: string, fonte: any, legenda: string, producao: string, alt: string }} Item */
+/** @typedef {{ slug: string, titulo: string, categoria: string, formato: string, origem: string, fonte: any, legenda: string, producao: string, alt: string, universo: string, par?: string }} Item */
 /** @param {Item} item */
 async function produce(item) {
   const out = join(renders, `${item.slug}.png`);
   const { fonte } = item;
   if (fonte.tipo === "blender") {
-    blender(fonte.cena, out, fonte.args);
+    blender(fonte.cena, out, fonte.args, item.universo);
   } else if (fonte.tipo === "composicao") {
     // Base de IA ampliada para 2400 px + letras 3D com sombra real (shadow catcher) na região medida.
     const letters = join(cache, `${item.slug}-letras.png`);
-    blender(fonte.cena, letters, fonte.args);
+    blender(fonte.cena, letters, fonte.args, item.universo);
     const base = join(cache, `${item.slug}-base.png`);
     magick(join(root, "assets/photography/generated", fonte.base), "-filter", "Lanczos", "-resize", "2400x1351!", base);
     const [x, y, w, h] = fonte.regiao;
@@ -44,7 +47,21 @@ async function produce(item) {
     // Leve grão comum às duas camadas para unificar a textura da foto e do render.
     magick(base, sized, "-geometry", `+${x}+${y}`, "-composite", "-crop", "2400x1350+0+0", "+repage", "-attenuate", "0.25", "+noise", "Gaussian", out);
   } else if (fonte.tipo === "html") {
-    execFileSync("node", [join(root, "scripts/render-pieces.mjs"), fonte.pagina, out], { stdio: "inherit" });
+    execFileSync("node", [join(root, "scripts/render-pieces.mjs"), fonte.pagina, out, item.universo ?? "masculino-azul"], { stdio: "inherit" });
+  } else if (fonte.tipo === "comparativo") {
+    // Painel comparativo montado a partir de renders já prontos (mesma peça nos dois universos).
+    const tiles = fonte.pecas.map((/** @type {string} */ s) => join(renders, `${s}.png`));
+    for (const /** @type {string} */ t of tiles) if (!(await exists(t))) throw new Error(`comparativo ${item.slug}: falta ${t}`);
+    const [cols, tileW] = [fonte.colunas ?? tiles.length, fonte.largura ?? 1400];
+    const gap = Math.round(tileW * 0.02);
+    const rows = [];
+    for (let r = 0; r < tiles.length; r += cols) {
+      const row = join(cache, `${item.slug}-linha-${r}.png`);
+      const parts = tiles.slice(r, r + cols).flatMap((/** @type {string} */ t) => ["(", t, "-resize", `${tileW}x${fonte.altura ?? tileW}^`, "-gravity", "center", "-extent", `${tileW}x${fonte.altura ?? tileW}`, ")"]);
+      magick(...parts, "-background", fonte.fundo ?? "#EAD9C6", "-splice", `${gap}x0`, "+append", "-chop", `${gap}x0`, row);
+      rows.push(row);
+    }
+    magick(...rows, "-background", fonte.fundo ?? "#EAD9C6", "-splice", `0x${gap}`, "-append", "-chop", `0x${gap}`, "-bordercolor", fonte.fundo ?? "#EAD9C6", "-border", String(gap * 2), out);
   }
 }
 
@@ -84,7 +101,7 @@ for (const item of items) {
 for (const extra of manifest.extras ?? []) {
   if (only && !only.includes(extra.slug)) continue;
   const raw = join(renders, `${extra.slug}.png`);
-  if (doRender) blender(extra.fonte.cena, raw, extra.fonte.args);
+  if (doRender) blender(extra.fonte.cena, raw, extra.fonte.args, extra.universo);
   if (!(await exists(raw))) continue;
   await mkdir(join(root, "public/images"), { recursive: true });
   for (const width of extra.larguras) magick(raw, "-filter", "Lanczos", "-resize", `${width}x`, "-quality", "84", "-define", "webp:method=6", "-strip", join(root, "public/images", `${extra.slug}-${width}.webp`));
@@ -109,7 +126,7 @@ for (const item of manifest.itens) {
   if (!(await exists(file))) continue;
   const [w, h] = magick(file, "-format", "%w %h", "info:").split(" ").map(Number);
   inventory.push({
-    arquivo: `${item.slug}.jpg`, titulo: item.titulo, categoria: manifest.categorias[item.categoria], largura: w, altura: h,
+    arquivo: `${item.slug}.jpg`, titulo: item.titulo, universo: item.universo, par: item.par ?? null, categoria: manifest.categorias[item.categoria], largura: w, altura: h,
     origem: manifest.origens[item.origem], situacao: "Conceito — simulação de aplicação, não arte-final de produção",
     producao: item.producao, sha256: createHash("sha256").update(await readFile(file)).digest("hex")
   });

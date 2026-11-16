@@ -1,24 +1,27 @@
 {
   "name": "meu-cabelo-mais-brand-experience",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "description": "Identidade, showroom, manual, apresentação e aplicações da marca Meu Cabelo Mais.",
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "build": "node scripts/build-diagrams.mjs && node scripts/build-site.mjs",
     "generate:curves": "node scripts/outline-wordmark.mjs",
-    "generate:brand": "node scripts/generate-brand.mjs",
+    "generate:brand": "node scripts/generate-brand.mjs && python3 scripts/auditar_vetor.py",
     "generate:fonts": "scripts/build-fonts.sh",
     "generate:cmyk": "node scripts/compute-cmyk.mjs",
     "render": "node scripts/generate-mockups.mjs --render",
     "generate:mockups": "node scripts/generate-mockups.mjs",
     "generate:pdf": "node scripts/export-pdfs.mjs",
-    "generate": "npm run generate:brand && npm run generate:mockups && npm run build && node scripts/capture-ui.mjs && npm run generate:pdf && npm run build",
+    "generate": "npm run generate:brand && npm run generate:mockups && npm run build && node scripts/capture-ui.mjs && npm run generate:pdf && npm run build && npm run generate:docs",
     "qa": "node scripts/qa-screenshots.mjs",
-    "lint": "node --check src/site.js && for f in scripts/*.mjs scripts/lib/*.mjs src/*.mjs src/content/*.mjs; do node --check \"$f\" || exit 1; done && python3 -m py_compile scripts/outline_glyphs.py scripts/blender/lib.py scripts/blender/scenes/*.py",
+    "lint": "node --check src/site.js && for f in scripts/*.mjs scripts/lib/*.mjs src/*.mjs src/content/*.mjs; do node --check \"$f\" || exit 1; done && python3 -m py_compile scripts/outline_glyphs.py scripts/vetorizar_referencia.py scripts/auditar_vetor.py scripts/lib/zip.py scripts/blender/lib.py scripts/blender/scenes/*.py",
     "typecheck": "tsc -p jsconfig.json",
     "test": "node --test tests/assets.test.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "generate:vector": "python3 scripts/vetorizar_referencia.py",
+    "audit:vector": "python3 scripts/auditar_vetor.py",
+    "generate:docs": "node scripts/doc-paleta.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.56.1",

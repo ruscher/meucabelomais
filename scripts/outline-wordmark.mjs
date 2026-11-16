@@ -2,11 +2,11 @@
 // 1. Chromium (HarfBuzz) mede a posição de cada glifo, com kerning e letter-spacing do arquivo original.
 // 2. fontTools (Python) desenha os contornos do GFS Didot nessas posições.
 // Saída: assets/brand/vector/logo-curvas.svg — base de todas as variantes em curvas.
+import { launch } from "./lib/browser.mjs";
 import { execFileSync } from "node:child_process";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { chromium } from "@playwright/test";
 
 const root = process.cwd();
 const master = join(root, "assets/brand/source/logo-meu-cabelo-mais.svg");
@@ -15,7 +15,7 @@ const work = join(root, "assets/brand/audit/curvas");
 await mkdir(work, { recursive: true });
 
 const svg = await readFile(master, "utf8");
-const browser = await chromium.launch();
+const browser = await launch();
 const page = await browser.newPage();
 // Abre o SVG como documento XML (como o Inkscape o salvou) com a fonte original injetada.
 const probe = join(work, "medicao.svg");

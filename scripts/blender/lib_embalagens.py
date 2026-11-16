@@ -21,6 +21,8 @@ def logo_body(variant, color=None):
     vb, body = lib.logo_inner(variant)
     if color:
         head, sep, tail = body.partition("</defs>")
+        if not sep:
+            head, tail = "", body
         tail = re.sub(r'fill="[^"]*"', f'fill="{lib.PALETTE.get(color, color)}"', tail)
         body = head + sep + tail
     return vb, body

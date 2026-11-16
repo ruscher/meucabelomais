@@ -1,15 +1,15 @@
 // Exporta manual (A4) e apresentação (16:9) a partir das versões de impressão em dist/,
 // garantindo que PDF e web usem exatamente o mesmo conteúdo. Requer `npm run build` antes.
+import { launch } from "./lib/browser.mjs";
 import { execFileSync } from "node:child_process";
 import { mkdir, stat } from "node:fs/promises";
 import { join } from "node:path";
-import { chromium } from "@playwright/test";
 import { serve } from "./lib/serve.mjs";
 
 const root = process.cwd();
 const { base, close } = await serve(join(root, "dist"));
 
-const browser = await chromium.launch();
+const browser = await launch();
 /** @param {string} path @param {string} output @param {import("@playwright/test").Page["pdf"] extends (o: infer O) => any ? O : never} options @param {{width:number,height:number}} viewport */
 async function exportPdf(path, output, options, viewport) {
   const page = await browser.newPage({ viewport });

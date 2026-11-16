@@ -1,252 +1,232 @@
-// Manual de marca: uma fonte de conteúdo para /manual/ (responsivo) e para o PDF A4 (scripts/export-pdfs.mjs).
-// Cada página é uma página do PDF; `soImpressao` marca capa, sumário e contracapa.
+// Manual de marca da nova identidade MCM: uma fonte de conteúdo para /manual/ (responsivo) e para o PDF A4.
+// Cada página é uma página do PDF; `soImpressao` marca capa, ficha/sumário e contracapa.
 import cmyk from "../data/cores-cmyk.json" with { type: "json" };
-import { CORES_APOIO, CORES_ORIGINAIS, DECISOES, ESSENCIA, PERSONALIDADE, POSICIONAMENTO, PROJETO, TAGLINES, TIPOGRAFIA, VOZ, rgb } from "./marca.mjs";
-import { contrast, esc, mockupFigure, status } from "./util.mjs";
+import { CORES, DECISOES, ESSENCIA, INSTITUCIONAL, PERSONALIDADE, POSICIONAMENTO, PROJETO, PROXIMOS_PASSOS, SIMBOLO, TAGLINES, TIPOGRAFIA, UNIVERSOS, VOZ } from "./marca.mjs";
+import { DERIVADOS, ESQUEMAS, METAIS, PALETA, PARES, TEMAS, nomeDaCor } from "./paleta.mjs";
+import { UNIVERSO_ROTULO, escolher, esc, mockupFigure, status } from "./util.mjs";
 
 /** @typedef {import("./util.mjs").Ctx} Ctx */
-/** @typedef {{ id: string, no: string, titulo: string, status?: "conceito"|"pendente"|"validado", html: string, soImpressao?: boolean, tema?: string }} Pagina */
+/** @typedef {{ id: string, no: string, titulo: string, status?: "conceito"|"pendente"|"validado"|"aprovado", html: string, soImpressao?: boolean, tema?: string }} Pagina */
 
-const plate = (/** @type {string} */ src, /** @type {string} */ alt, /** @type {string} */ cap, cls = "") => `<div class="plate ${cls}"><img src="${src}" alt="${esc(alt)}" loading="lazy"><span class="cap">${cap}</span></div>`;
-const cmykText = (/** @type {string} */ hex, /** @type {"fogra39"|"fogra29"} */ k) => {
-  const v = /** @type {Record<string, Record<string, number[]>>} */ (cmyk.cores)[hex.toUpperCase()]?.[k];
-  return v ? v.join(" · ") : "—";
+const MARFIM = DERIVADOS.marfim.hex;
+const plate = (/** @type {string} */ src, /** @type {string} */ alt, /** @type {string} */ cap, fundo = MARFIM, cls = "", imgCls = "") => {
+  const escuro = [PALETA.petroleo.hex, DERIVADOS.petroleoNoite.hex, PALETA.terracota.hex, "#000000", PALETA.taupe.hex].includes(fundo);
+  return `<div class="plate ${cls}" style="--pl:${fundo};--pl-text:${escuro ? PALETA.champagne.hex : PALETA.petroleo.hex}"><img${imgCls ? ` class="${imgCls}"` : ""} src="${src}" alt="${esc(alt)}" loading="lazy"><span class="cap">${cap}</span></div>`;
 };
-const ratio = (/** @type {string} */ a, /** @type {string} */ b) => {
-  const r = contrast(a, b);
-  return `${r.toFixed(1).replace(".", ",")}:1 ${r >= 7 ? "AAA" : r >= 4.5 ? "AA" : r >= 3 ? "AA (texto grande)" : "Somente decorativo"}`;
-};
+const cmykText = (/** @type {string} */ hex, /** @type {"fogra39"|"fogra29"} */ k) => /** @type {Record<string, Record<string, number[]>>} */ (cmyk.cores)[hex.toUpperCase()]?.[k]?.join(" · ") ?? "—";
+const lista = (/** @type {string[]} */ itens) => `<ul class="checklist">${itens.map((t) => `<li>${t}</li>`).join("")}</ul>`;
+const spec = (/** @type {[string, string][]} */ linhas) => `<table class="spec"><tbody>${linhas.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join("")}</tbody></table>`;
+const nada = `<p class="note">Imagem em produção nesta categoria — a página será atualizada com os renders finais.</p>`;
 
 /** @param {Ctx} ctx @returns {Pagina[]} */
 export function manualPages(ctx) {
   const fig = (/** @type {string} */ slug) => mockupFigure(ctx, slug, { sizes: "(min-width: 900px) 40vw, 100vw" });
+  /** Duas figuras da categoria: uma clara e uma azul (ou o que houver). */
+  const dupla = (/** @type {string} */ categoria, preferir = /** @type {string[]} */ ([])) => {
+    const c = escolher(ctx, { universo: "feminino-claro", categoria, preferir });
+    const a = escolher(ctx, { universo: "masculino-azul", categoria, preferir });
+    const itens = [...c, ...a];
+    if (itens.length < 2) itens.push(...escolher(ctx, { categoria, n: 2, excluir: itens.map((i) => i.slug) }));
+    return itens.length ? `<div class="cols-2">${itens.slice(0, 2).map((i) => fig(i.slug)).join("")}</div>` : nada;
+  };
+  const tres = (/** @type {string} */ categoria, excluir = /** @type {string[]} */ ([])) => {
+    const itens = escolher(ctx, { categoria, n: 3, excluir });
+    return itens.length ? `<div class="cols-3">${itens.map((i) => fig(i.slug)).join("")}</div>` : "";
+  };
+
   /** @type {Omit<Pagina, "no">[]} */
   const pages = [
     { id: "capa", titulo: "Capa", soImpressao: true, tema: "capa", html: `
-      <div class="cover"><img class="cover-logo" src="/brand/logo-fundo-escuro.svg" alt="Meu Cabelo Mais">
-      <div><p class="eyebrow">Manual de marca · versão ${PROJETO.versao}</p><h1>Identidade, cuidado e presença.</h1><p>${PROJETO.data} · proposta para aprovação</p></div></div>` },
+      <div class="cover"><img class="cover-logo" src="/brand/mcm-masculino-azul-metalico.svg" alt="MeuCabeloMais">
+      <div><p class="eyebrow">Manual de marca · versão ${PROJETO.versao}</p><h1>Uma marca. Dois universos.</h1><p>${PROJETO.data} · proposta para aprovação</p></div></div>` },
 
-    { id: "ficha", titulo: "Ficha do projeto", soImpressao: true, html: `
-      <div class="cols-2"><div class="stack"><p class="lead">Este manual reúne as regras para usar a identidade Meu Cabelo Mais com consistência — e deixa visível o que ainda é proposta.</p>
-      <table class="spec"><tbody>
-        <tr><th>Marca</th><td>${PROJETO.nome}</td></tr>
-        <tr><th>Razão social</th><td>${PROJETO.razao} (informada pelo proprietário)</td></tr>
-        <tr><th>Versão</th><td>${PROJETO.versao} · ${PROJETO.data}</td></tr>
-        <tr><th>Master</th><td>assets/brand/source/logo-meu-cabelo-mais.svg<br>SHA-256 ${PROJETO.masterSha.slice(0, 16)}…</td></tr>
-        <tr><th>Situação</th><td>Identidade original preservada; aplicações e variantes em aprovação</td></tr>
-      </tbody></table></div>
+    { id: "ficha", titulo: "Ficha do projeto e sumário", soImpressao: true, html: `
+      <div class="cols-2"><div class="stack"><p class="lead">Este manual reúne as regras para usar a nova identidade MeuCabeloMais com consistência — e deixa visível o que ainda é proposta.</p>
+      ${spec([["Marca", `${PROJETO.nome} (grafia do logotipo: ${PROJETO.grafia})`], ["Razão social", `${PROJETO.razao} (informada pelo proprietário)`], ["Versão", `${PROJETO.versao} · ${PROJETO.data}`], ["Referência", `assets/brand/source/nova-logo-mcm-referencia.png<br>SHA-256 ${PROJETO.referenciaSha.slice(0, 16)}…`], ["Identidade anterior", `Arquivada (tag git identidade-v1)`]])}</div>
       <div class="stack"><p class="eyebrow">Legenda de situação</p>
-        <p>${status("validado")} Verificado tecnicamente neste projeto.</p>
-        <p>${status("conceito")} Proposta criativa para avaliação.</p>
-        <p>${status("pendente")} Depende de decisão ou dado da cliente.</p>
+        <p>${status("aprovado")} Aprovado pela cliente.</p><p>${status("validado")} Verificado tecnicamente neste projeto.</p>
+        <p>${status("conceito")} Proposta criativa para avaliação.</p><p>${status("pendente")} Depende de decisão ou dado da cliente.</p>
         <p class="note">Todas as imagens de aplicação são simulações conceituais. Nenhuma representa instalação, produto ou serviço existente.</p></div></div>` },
 
-    { id: "essencia", titulo: "Conceito e essência", status: "conceito", html: `
+    { id: "introducao", titulo: "Introdução e visão", status: "conceito", html: `
       <div class="cols-2"><div class="stack"><p class="quote">${ESSENCIA.frase}</p>${ESSENCIA.manifesto.map((l) => `<p class="lead">${l}</p>`).join("")}</div>
-      <div class="name-grid">${ESSENCIA.nome.map(([w, t]) => `<div><strong>${w}</strong><p>${t}</p></div>`).join("")}</div></div>
-      <figure class="figure strip"><img src="/images/editorial-cachos-1200.webp" alt="Retrato de perfil em luz natural" width="1122" height="1402" loading="lazy" style="object-position:50% 30%"><figcaption>Referência de tom · imagem gerada por IA para estudo de luz.</figcaption></figure>
-      <p class="note">A leitura do nome é uma proposta de narrativa, não uma origem histórica declarada pela empresa.</p>` },
+      <div class="stack">${plate("/brand/mcm-masculino-azul.svg", "Assinatura no universo azul", "Masculino — Azul", PALETA.petroleo.hex)}${plate("/brand/mcm-feminino-claro.svg", "Assinatura no universo claro", "Feminino — Claro")}</div></div>
+      <p class="note">A nova marca substitui a identidade anterior (monograma em crescente, arquivado). Este manual cobre somente a nova marca MCM.</p>` },
 
-    { id: "posicionamento", titulo: "Posicionamento e personalidade", status: "pendente", html: `
-      <div class="cols-2"><div class="stack"><p class="eyebrow">Posicionamento proposto</p><p class="lead">${POSICIONAMENTO.proposta}</p><p class="eyebrow">Proposta de valor</p><p>${POSICIONAMENTO.valor}</p>
-        <p class="eyebrow">A validar no discovery</p><ul class="bullets">${POSICIONAMENTO.aValidar.map((v) => `<li>${v}</li>`).join("")}</ul></div>
-      <div class="stack"><p class="eyebrow">Personalidade</p><ul class="steps">${PERSONALIDADE.map(([a, b]) => `<li><span><strong>${a}</strong><span>${b}</span></span></li>`).join("")}</ul>
-        <p class="eyebrow">Arquétipos de referência</p>${POSICIONAMENTO.arquetipos.map(([a, b]) => `<p><strong>${a}.</strong> ${b}</p>`).join("")}</div></div>
-      ${mockupFigure(ctx, "01-fachada-diurna", { cls: "figure strip", sizes: "100vw" })}` },
+    { id: "posicionamento", titulo: "Conceito, essência e posicionamento", status: "conceito", html: `
+      <div class="cols-2"><div class="stack"><p class="eyebrow">Proposta de posicionamento</p><p class="lead">${POSICIONAMENTO.proposta}</p><p>${POSICIONAMENTO.valor}</p><p><strong>Promessa ética:</strong> ${POSICIONAMENTO.promessa}</p></div>
+      <div class="stack"><p class="eyebrow">O nome</p><div class="name-grid">${ESSENCIA.nome.map(([w, t]) => `<div><strong>${w}</strong><p>${t}</p></div>`).join("")}</div>
+      <p class="eyebrow">A validar com a cliente ${status("pendente")}</p>${lista(POSICIONAMENTO.aValidar)}</div></div>` },
 
-    { id: "monograma", titulo: "Monograma e anatomia", status: "validado", html: `
-      <img class="diagram" src="/brand/diagramas/anatomia.webp" alt="Anatomia do monograma: crescente, M didone, entrelaçamento e cauda" width="2000" height="1145" loading="lazy">
-      <p class="eyebrow">Construção do relevo no master — quatro camadas sobrepostas</p>
-      <div class="layers">${["Sombra", "Meio-tom", "Brilho", "Face", "Resultado"].map((n, i) => `<figure><img src="/brand/diagramas/camada-${i + 1}.svg" alt="Camada ${n} do monograma" loading="lazy"><figcaption>${i + 1 < 5 ? `${i + 1}. ` : "= "}${n}</figcaption></figure>`).join("")}</div>
-      <p class="note">O relevo é parte do desenho original e é mantido nas versões coloridas. Versões de uma cor usam apenas a face (camada 4).</p>` },
+    { id: "personalidade", titulo: "Personalidade e tom de voz", status: "conceito", html: `
+      <div class="cols-2"><div class="stack"><p class="eyebrow">Personalidade</p><ul class="steps">${PERSONALIDADE.map(([a, b]) => `<li><span><strong>${a}</strong><span>${b}</span></span></li>`).join("")}</ul></div>
+      <div class="stack"><p class="eyebrow">Escrever assim / não assim</p>${spec(VOZ.exemplos.map(([a, b]) => [a, `<s>${b}</s>`]))}
+      <p><strong>Palavras de apoio:</strong> ${VOZ.usar.join(", ")}.</p><p><strong>Evitar:</strong> ${VOZ.evitar.join(", ")}.</p>
+      <p class="eyebrow">Taglines propostas ${status("pendente")}</p><p class="serif-italic">${TAGLINES.join(" · ")}</p></div></div>` },
 
-    { id: "assinaturas", titulo: "Assinaturas", status: "pendente", html: `
-      <div class="cols-2">${plate("/brand/logo-principal.svg", "Assinatura principal", "Principal · vertical")}${plate("/brand/monograma-principal.svg", "Monograma", "Monograma isolado")}</div>
-      <div class="cols-2">${plate("/brand/assinatura-horizontal.svg", "Assinatura horizontal", "Horizontal · proposta")}${plate("/brand/wordmark.svg", "Wordmark", "Wordmark · proposta")}</div>
-      <table class="spec"><thead><tr><th>Versão</th><th>Quando usar</th><th>Situação</th></tr></thead><tbody>
-        <tr><td>Principal vertical</td><td>Sempre que houver espaço: capas, recepção, embalagens, perfis.</td><td>${status("validado")}</td></tr>
-        <tr><td>Monograma</td><td>Avatares, ícones, padrões, relevos, bordados e espaços quadrados.</td><td>${status("validado")}</td></tr>
-        <tr><td>Horizontal</td><td>Testeiras, cabeçalhos, assinaturas de e-mail, faixas estreitas.</td><td>${status("pendente")}</td></tr>
-        <tr><td>Wordmark isolado</td><td>Fitas, lombadas, rodapés — quando o monograma já está presente.</td><td>${status("pendente")}</td></tr>
-      </tbody></table>` },
+    { id: "moodboard", titulo: "Referências e moodboard próprio", status: "conceito", html: `
+      <div class="cols-2">${UNIVERSOS.map((u) => { const [m] = escolher(ctx, { universo: /** @type {any} */ (u.esquema) }); return `<div class="stack"><p class="eyebrow">${u.nome}</p>${m ? fig(m.slug) : plate(`/brand/mcm-${u.esquema}.svg`, u.nome, u.nome, u.id === "azul" ? PALETA.petroleo.hex : MARFIM)}<div class="chips" style="display:flex;gap:.4rem">${u.cores.map((c) => `<span style="--c:${c}"></span>`).join("")}</div><p>${u.resumo}</p><p class="note">Materiais: ${u.materiais.join("; ")}.</p></div>`; }).join("")}</div>
+      <p class="note">Moodboard composto só com imagens produzidas neste projeto. Referências de navegação e conteúdo (manual.com.br, forhers.com) foram estudadas como padrões abstratos; nenhum layout, texto ou imagem foi copiado.</p>` },
 
-    { id: "grade", titulo: "Grade construtiva", status: "validado", html: `
-      <div class="cols-2"><img class="diagram" src="/brand/diagramas/grade.webp" alt="Assinatura sobre grade modular de módulo x" width="2000" height="2028" loading="lazy">
-      <div class="stack"><p class="lead">O módulo <strong>x</strong> é a altura das maiúsculas do wordmark. Todas as medidas de proporção, proteção e alinhamento derivam dele.</p>
-        <table class="spec"><tbody><tr><th>Assinatura</th><td>≈ 9,6x de largura × 10x de altura</td></tr><tr><th>Monograma</th><td>≈ 8,7x de altura</td></tr><tr><th>Respiro monograma–nome</th><td>≈ 0,23x (do master; não alterar)</td></tr><tr><th>Horizontal</th><td>Monograma com 2,9× a altura do wordmark; vão de 0,6× essa altura</td></tr></tbody></table>
-        <p class="note">Proporções medidas sobre os vetores; nunca reconstruir a assinatura manualmente — use sempre os arquivos do kit.</p></div></div>` },
+    { id: "referencia-vetor", titulo: "A nova marca: da referência ao vetor", status: "validado", html: `
+      <img class="diagram" src="/images/auditoria/nova-logo-comparacao.webp" alt="Referência PNG, SVG reconstruído, contorno sobreposto e mapa de diferenças" loading="lazy">
+      <div class="cols-2"><div class="stack">${spec([["Método", "Sementes por limiar de luminância, crescimento por vizinhança, potrace por peça; fios da mecha como faixas geométricas; estrelas e filetes por ajuste geométrico."], ["Fidelidade", "IoU de silhueta 0,94 (monograma 0,95; wordmark 0,985). Filetes redesenhados mais finos que o brilho da referência."], ["Motores", "librsvg, Inkscape e Chromium com a mesma cobertura."]])}</div>
+      <div class="stack"><p>A referência é um raster com relevo, brilho e sombra: ela não define cada curva sozinha. O SVG é uma <strong>reconstrução fiel</strong>, não uma cópia literal, e os refinamentos estão declarados.</p><p class="note">Relatório completo: assets/brand/audit/verificacao-svg.md.</p></div></div>` },
 
-    { id: "protecao", titulo: "Área de proteção", status: "pendente", html: `
-      <div class="cols-2"><img class="diagram" src="/brand/diagramas/protecao.webp" alt="Área de proteção da assinatura com margem de 1x" width="2000" height="2000" loading="lazy">
-      <div class="stack"><p class="lead">Nenhum texto, borda, imagem ou elemento gráfico invade a área de proteção.</p>
-        <table class="spec"><tbody><tr><th>Recomendado</th><td>1x em todos os lados</td></tr><tr><th>Mínimo absoluto</th><td>0,5x — somente em formatos muito restritos</td></tr><tr><th>Exemplo medido</th><td>Assinatura com 60 mm de largura → x ≈ 6,3 mm → proteção recomendada de 6,3 mm</td></tr></tbody></table></div></div>` },
+    { id: "anatomia", titulo: "Anatomia da marca", status: "validado", html: `
+      <img class="diagram" src="/brand/diagramas/anatomia.webp" alt="Anatomia: estrela superior, M esquerdo, C central, mecha com dois fios, M direito, wordmark, filetes e estrela" loading="lazy">
+      <div class="cols-4">${SIMBOLO.map(([t, d]) => `<div class="stack" style="--stack:.5rem"><p class="eyebrow">${t}</p><p class="note">${d}</p></div>`).join("")}</div>` },
 
-    { id: "reducao", titulo: "Redução mínima", status: "pendente", html: `
-      <p class="lead">Rasterizações reais na resolução final, exibidas em tamanho natural (1 px de imagem = 1 px CSS). A legibilidade de impressão depende de prova física.</p>
-      <div class="reduction">
-        ${[56, 80, 120, 160].map((px) => `<figure><img src="/brand/testes/logo-principal-${px}.png" alt="Assinatura a ${px} px de altura" style="height:${px}px;width:auto"><figcaption>${px} px${px === 56 ? " · ilegível — evitar" : px === 80 ? " · mínimo digital" : ""}</figcaption></figure>`).join("")}
+    { id: "monograma", titulo: "Monograma, mecha e estrelas", status: "conceito", html: `
+      <div class="cols-3">${plate("/brand/mcm-monograma-masculino-azul.svg", "Monograma azul", "Monograma · azul", PALETA.petroleo.hex)}${plate("/brand/mcm-monograma-feminino-claro.svg", "Monograma claro", "Monograma · claro")}${plate("/brand/mcm-simbolo-reduzido-masculino-azul.svg", "Símbolo reduzido", "Símbolo reduzido (sem estrela)", PALETA.petroleo.hex)}</div>
+      <div class="cols-2"><div class="stack"><p>O monograma é o símbolo autônomo da marca: avatar, selo, hot stamping, bordado e favicon. A estrela superior acompanha o monograma sempre que ele tiver mais de 48 px ou 12 mm; abaixo disso usa-se o <strong>símbolo reduzido</strong>.</p></div>
+      <div class="stack">${lista(["Nunca separar a mecha do C nem redesenhar os fios", "Nunca girar o monograma (a mecha sobe para a direita)", "A ordem de pintura é fixa: Ms e C embaixo, fios por cima", "Os sulcos entre fios e letras fazem parte do desenho"])}</div></div>` },
+
+    { id: "wordmark", titulo: "Wordmark e grafia", status: "pendente", html: `
+      ${plate("/brand/mcm-wordmark-masculino-azul.svg", "Wordmark MeuCabeloMais", "Wordmark · azul", PALETA.petroleo.hex, "", "")}
+      <div class="cols-2"><div class="stack"><p>O wordmark foi traçado da própria referência e entregue em curvas. As três palavras ficam unidas visualmente — “Cabelo” ao centro, em cobre — e o espaçamento é parte do desenho.</p>
+      ${spec([["No logotipo", "MeuCabeloMais (unido, M, C e M maiúsculos)"], ["Em textos corridos", "Meu Cabelo Mais (separado) — proposta"], ["Em URLs e @", "meucabelomais (minúsculas)"]])}</div>
+      <div class="stack"><p class="eyebrow">Regras</p>${lista(["Não redigitar o nome em outra fonte para substituir o logotipo", "Não alterar o espacejamento entre letras ou palavras", "Não colorir “Meu” e “Mais” em cobre: o cobre é de “Cabelo”", "Wordmark isolado só onde o monograma já aparece por perto"])}</div></div>` },
+
+    { id: "grade", titulo: "Grade e proporção", status: "validado", html: `
+      <img class="diagram" src="/brand/diagramas/grade.webp" alt="Assinatura vertical sobre grade de módulo X/2, com eixo das estrelas e linhas de alinhamento" loading="lazy">
+      <div class="cols-2"><p>Módulo de construção: <strong>X/2</strong>, sendo X a altura do “M” de “Meu”. As duas estrelas compartilham o mesmo eixo vertical, que é o eixo ótico da assinatura.</p><p class="note">A grade documenta a geometria reconstruída; ela não força o desenho a coincidir com a grade, que serve para posicionar a marca em layouts.</p></div>` },
+
+    { id: "protecao", titulo: "Área de proteção", status: "conceito", html: `
+      <div class="cols-2"><img class="diagram" src="/brand/diagramas/protecao.webp" alt="Área de proteção de 1 X em volta da assinatura" loading="lazy">
+      <div class="stack"><p class="lead">Nenhum texto, borda ou imagem entra a menos de <strong>1 X</strong> da assinatura.</p>${spec([["Assinatura vertical", "1 X em todos os lados"], ["Assinatura horizontal", "1 X; 0,5 X em testeiras com altura restrita"], ["Monograma", "0,5 X do próprio monograma"], ["Sobre fotografia", "Área calma, sem textura forte atrás do wordmark"]])}</div></div>` },
+
+    { id: "reducao", titulo: "Tamanhos mínimos", status: "validado", html: `
+      <div class="ladder">${[80, 120, 160, 240].map((w) => `<figure><img src="/brand/testes/mcm-masculino-azul-${w}.png" alt="Assinatura a ${w} px" width="${w}" style="width:${w}px;background:${PALETA.petroleo.hex};padding:6px"><figcaption>${w} px</figcaption></figure>`).join("")}</div>
+      <div class="ladder">${[24, 32, 48, 64].map((w) => `<figure><img src="/brand/testes/mcm-monograma-masculino-azul-${w}.png" alt="Monograma a ${w} px" width="${w}" style="width:${w}px;background:${PALETA.petroleo.hex};padding:4px"><figcaption>${w} px</figcaption></figure>`).join("")}${[16, 24, 32].map((w) => `<figure><img src="/brand/testes/mcm-simbolo-reduzido-masculino-azul-${w}.png" alt="Símbolo reduzido a ${w} px" width="${w}" style="width:${w}px;background:${PALETA.petroleo.hex};padding:3px"><figcaption>reduzido ${w} px</figcaption></figure>`).join("")}</div>
+      ${spec([["Assinatura vertical", "≥ 160 px de largura na tela · ≥ 35 mm impressa (abaixo disso o wordmark perde as serifas)"], ["Assinatura horizontal", "≥ 160 px · ≥ 40 mm"], ["Monograma com estrela", "≥ 48 px · ≥ 12 mm"], ["Símbolo reduzido", "16–47 px (favicon, avatar)"], ["Bordado", "monograma ≥ 25 mm de altura, sujeito a teste de ponto"]])}
+      <p class="note">PNGs renderizados no tamanho exato de uso (sem reamostragem pelo navegador).</p>` },
+
+    { id: "assinaturas", titulo: "Assinatura principal e composições", status: "pendente", html: `
+      <div class="cols-2">${plate("/brand/mcm-masculino-azul.svg", "Assinatura vertical", "Vertical · principal", PALETA.petroleo.hex)}${plate("/brand/mcm-horizontal-masculino-azul.svg", "Assinatura horizontal", "Horizontal · derivada", PALETA.petroleo.hex)}</div>
+      <div class="cols-2">${plate("/brand/mcm-monograma-feminino-claro.svg", "Monograma", "Monograma")}${plate("/brand/mcm-wordmark-ornamento.svg", "Wordmark com ornamento", "Wordmark + ornamento", PALETA.petroleo.hex)}</div>
+      <p class="note">A vertical é a assinatura da referência. Horizontal, wordmark isolado e símbolo reduzido são derivações propostas.</p>` },
+
+    { id: "feminino-claro", titulo: "Versão Feminino — Claro", status: "pendente", tema: "claro", html: `
+      <div class="cols-2">${plate("/brand/mcm-feminino-claro.svg", "Assinatura Feminino — Claro", "Sobre marfim")}${plate("/brand/mcm-feminino-claro.svg", "Assinatura Feminino — Claro sobre champagne", "Sobre champagne", PALETA.champagne.hex)}</div>
+      <div class="cols-2"><div class="stack">${spec(Object.entries(ESQUEMAS["feminino-claro"].cores).map(([k, v]) => [k, `${nomeDaCor(v)} <span class="note">${v}</span>`]))}</div>
+      <div class="stack"><p>${ESQUEMAS["feminino-claro"].descricao}</p><p>${UNIVERSOS[0].fotografia}</p><p><strong>Evitar:</strong> ${UNIVERSOS[0].evitar}</p>
+      ${plate("/brand/mcm-feminino-tom-sobre-tom.svg", "Alternativa tom sobre tom", "Alternativa · tom sobre tom (pendente)", PALETA.champagne.hex)}</div></div>` },
+
+    { id: "masculino-azul", titulo: "Versão Masculino — Azul", status: "pendente", tema: "azul", html: `
+      <div class="cols-2">${plate("/brand/mcm-masculino-azul.svg", "Assinatura Masculino — Azul", "Sobre petróleo", PALETA.petroleo.hex)}${plate("/brand/mcm-masculino-azul.svg", "Assinatura Masculino — Azul sobre petróleo-noite", "Sobre petróleo-noite (derivado)", DERIVADOS.petroleoNoite.hex)}</div>
+      <div class="cols-2"><div class="stack">${spec(Object.entries(ESQUEMAS["masculino-azul"].cores).map(([k, v]) => [k, `${nomeDaCor(v)} <span class="note">${v}</span>`]))}</div>
+      <div class="stack"><p>${ESQUEMAS["masculino-azul"].descricao}</p><p>${UNIVERSOS[1].fotografia}</p><p><strong>Evitar:</strong> ${UNIVERSOS[1].evitar}</p></div></div>` },
+
+    { id: "institucional", titulo: "Assinatura institucional e convivência", status: "pendente", html: `
+      <div class="cols-2">${plate("/brand/mcm-institucional.svg", "Institucional sobre champagne", "Sobre champagne", PALETA.champagne.hex)}${plate("/brand/mcm-institucional.svg", "Institucional sobre petróleo", "Sobre petróleo", PALETA.petroleo.hex)}</div>
+      <p class="lead">${INSTITUCIONAL.resumo}</p>
+      ${spec(/** @type {[string, string][]} */ (INSTITUCIONAL.regras))}` },
+
+    { id: "monocromia", titulo: "Monocromia, alto contraste e negativo", status: "conceito", html: `
+      <div class="cols-4">${plate("/brand/mcm-uma-cor-preto.svg", "Uma cor preta", "Preto", "#FFFFFF")}${plate("/brand/mcm-uma-cor-branco.svg", "Uma cor branca", "Branco (negativo)", "#000000")}${plate("/brand/mcm-uma-cor-petroleo.svg", "Uma cor petróleo", "Petróleo", PALETA.champagne.hex)}${plate("/brand/mcm-uma-cor-champagne.svg", "Uma cor champagne", "Champagne", PALETA.petroleo.hex)}</div>
+      <div class="cols-2"><p>As versões de uma cor mantêm todos os elementos; a separação entre fios e letras é feita pelos <strong>sulcos</strong> do desenho, não por cor. Por isso funcionam em hot stamping, gravação, carimbo, recorte de vinil e serigrafia.</p>${plate("/brand/mcm-uma-cor-bronze.svg", "Uma cor bronze", "Bronze (foil)", PALETA.petroleo.hex)}</div>` },
+
+    { id: "metalico", titulo: "Acabamento metálico editorial", status: "conceito", html: `
+      <div class="cols-2">${plate("/brand/mcm-masculino-azul-metalico.svg", "Metálico azul", "Metálico · azul", PALETA.petroleo.hex)}${plate("/brand/mcm-feminino-claro-metalico.svg", "Metálico claro", "Metálico · claro")}</div>
+      <div class="cols-2"><p>O brilho dourado da referência é uma representação de material. Aqui ele é recriado com gradientes derivados da paleta — sem um sétimo HEX de marca — e só é usado em capas, telas e peças de apresentação.</p>${spec(Object.entries(METAIS["masculino-azul-metalico"].paradas).slice(0, 3).map(([k, v]) => [k, v.join(" → ")]))}</div>` },
+
+    { id: "paleta", titulo: "Paleta oficial — seis cores", status: "validado", html: `
+      <div class="swatches" style="grid-template-columns:repeat(3,1fr)">${CORES.map((c) => `<div class="swatch" style="--sw:${c.hex};--sw-text:${c.texto};min-height:9rem"><strong>${c.nome}</strong><span class="code">${c.hex}<br>RGB ${c.rgb}<br>HSL ${c.hsl}</span></div>`).join("")}</div>
+      <div class="table-wrap"><table class="spec"><thead><tr><th>Cor</th><th>Papel</th><th>CMYK FOGRA39 (couché)</th><th>CMYK FOGRA29 (não revestido)</th></tr></thead><tbody>${CORES.map((c) => `<tr><td>${c.nome}<br><span class="note">${c.hex}</span></td><td>${c.papel}</td><td>${cmykText(c.hex, "fogra39")}</td><td>${cmykText(c.hex, "fogra29")}</td></tr>`).join("")}</tbody></table></div>
+      <p class="note">CMYK indicativo por conversão ICC (sRGB → FOGRA, intenção relativa colorimétrica). Depende de prova no papel e processo reais. Pantone: somente após correspondência validada pelo fornecedor — nenhum código é sugerido aqui.</p>` },
+
+    { id: "derivados", titulo: "Tons auxiliares derivados", status: "conceito", html: `
+      <div class="swatches" style="grid-template-columns:repeat(4,1fr)">${Object.values(DERIVADOS).map((d) => `<div class="swatch" style="--sw:${d.hex};--sw-text:${["#F7F1E9", "#F0E4D7", "#CCBAAA", "#C9A486", "#F3EAE0"].includes(d.hex) ? PALETA.petroleo.hex : PALETA.champagne.hex};min-height:7rem"><strong style="font-size:1rem">${d.formula}</strong><span class="code">${d.hex}<br>${d.uso}</span></div>`).join("")}</div>
+      <p>Derivados são misturas lineares em sRGB dos seis HEX com branco, preto ou outro token, sempre com a fórmula registrada. <strong>Não são cores de marca</strong> e não aparecem no logotipo chapado.</p>` },
+
+    { id: "contraste", titulo: "Distribuição cromática e contraste", status: "validado", html: `
+      <div class="cols-2"><div class="stack" style="--stack:.5rem"><p class="eyebrow">Claro</p><div class="proporcao" style="grid-template-columns:55fr 20fr 15fr 6fr 4fr"><span style="background:${MARFIM}"></span><span style="background:${PALETA.champagne.hex}"></span><span style="background:${PALETA.petroleo.hex}"></span><span style="background:${PALETA.terracota.hex}"></span><span style="background:${PALETA.bronze.hex}"></span></div><p class="note">55 marfim · 20 champagne · 15 petróleo · 6 terracota · 4 bronze</p></div>
+      <div class="stack" style="--stack:.5rem"><p class="eyebrow">Azul</p><div class="proporcao" style="grid-template-columns:55fr 15fr 18fr 8fr 4fr"><span style="background:${PALETA.petroleo.hex}"></span><span style="background:${DERIVADOS.petroleoNoite.hex}"></span><span style="background:${PALETA.champagne.hex}"></span><span style="background:${PALETA.bronze.hex}"></span><span style="background:${PALETA.taupe.hex}"></span></div><p class="note">55 petróleo · 15 petróleo-noite · 18 champagne · 8 bronze · 4 taupe</p></div></div>
+      <div class="table-wrap"><table class="spec compact"><thead><tr><th>Amostra</th><th>Texto</th><th>Fundo</th><th>Razão</th><th>Uso</th></tr></thead><tbody>${PARES.map((p) => `<tr><td><span style="color:${p.texto};background:${p.fundo};padding:.1rem .4rem;border-radius:2px;border:1px solid rgb(128 106 98 / .3)">Aa</span></td><td>${nomeDaCor(p.texto)}</td><td>${nomeDaCor(p.fundo)}</td><td>${p.razao.toFixed(2).replace(".", ",")}:1</td><td>${p.nivel}</td></tr>`).join("")}</tbody></table></div>` },
+
+    { id: "tipografia", titulo: "Tipografia, licenças e hierarquia", status: "pendente", html: `
+      <div class="cols-2"><div class="stack"><p style="font:400 3.2rem/1 var(--serif)">Aa Bodoni <span class="serif-italic">Moda</span></p><p style="font:400 1.9rem/1.2 var(--serif)">Cuidado com tempo e atenção.</p><p style="font:300 1.5rem/1.3 var(--sans)">Lato Light · Lato Regular · <strong>Lato Bold</strong></p><p class="eyebrow">Rótulo em caixa alta · Lato Bold · +18%</p></div>
+      <div class="stack">${spec(TIPOGRAFIA.map((t) => [t.familia, `${t.uso}<br><span class="note">${t.licenca}</span>`]))}
+      ${spec([["H1", "Bodoni Moda 400 · 40–96 px · entrelinha 1,05"], ["H2", "Bodoni Moda 400 · 32–60 px"], ["Texto", "Lato 400 · 17 px · entrelinha 1,65"], ["Rótulo", "Lato 700 · 12 px · caixa alta · +0,18 em"], ["Fallback", "Didot/Georgia · Helvetica Neue/Arial"]])}</div></div>` },
+
+    { id: "apoio", titulo: "Elementos de apoio: padrões e grafismos", status: "conceito", html: `
+      <div class="cols-3"><div class="pattern-tile" style="background-image:url(/brand/diagramas/padrao-mecha-azul.svg)" role="img" aria-label="Padrão de mechas em petróleo"></div><div class="pattern-tile" style="background-image:url(/brand/diagramas/padrao-mecha-claro.svg)" role="img" aria-label="Padrão de mechas em areia"></div><div class="pattern-tile" style="background-image:url(/brand/diagramas/padrao-estrelas-claro.svg);background-size:90px" role="img" aria-label="Padrão de estrelas sobre champagne"></div></div>
+      <p>Os grafismos derivam da própria marca: o par de fios da mecha e a estrela de quatro pontas. Use-os em papel de seda, verso de cartões, fundos de embalagem e telas de carregamento — sempre com opacidade baixa e nunca junto do logotipo completo na mesma área.</p>
+      ${lista(["No máximo um grafismo por peça", "Estrelas isoladas como marcadores e separadores", "Filete + estrela como divisor editorial", "Padrões nunca sobre texto corrido"])}
+      <div class="cols-2">${plate("/brand/mcm-wordmark-ornamento.svg", "Wordmark com filete e estrela", "Divisor editorial", PALETA.petroleo.hex)}${plate("/brand/mcm-simbolo-reduzido-feminino-claro.svg", "Símbolo como selo", "Selo / carimbo", PALETA.champagne.hex)}</div>` },
+
+    { id: "incorreto", titulo: "Usos incorretos", status: "conceito", html: `
+      <div class="cols-4">
+        ${plate("/brand/mcm-masculino-azul.svg", "Logo distorcido", "Não distorcer", PALETA.petroleo.hex, "wrong", "distort-x")}
+        ${plate("/brand/mcm-masculino-azul.svg", "Logo girado", "Não girar", PALETA.petroleo.hex, "wrong", "rotate")}
+        ${plate("/brand/mcm-masculino-azul.svg", "Logo com sombra", "Não aplicar sombra", PALETA.petroleo.hex, "wrong", "shadow")}
+        ${plate("/brand/mcm-masculino-azul.svg", "Logo transparente", "Não reduzir opacidade", PALETA.petroleo.hex, "wrong", "thin")}
+        ${plate("/brand/mcm-feminino-claro.svg", "Logo claro sobre petróleo", "Versão errada para o fundo", PALETA.petroleo.hex, "wrong")}
+        ${plate("/brand/mcm-masculino-azul.svg", "Logo azul sobre marfim", "Contraste insuficiente", MARFIM, "wrong")}
+        ${plate("/brand/mcm-uma-cor-bronze.svg", "Bronze sobre nude", "Bronze sobre nude", PALETA.nude.hex, "wrong")}
+        ${plate("/brand/mcm-monograma-masculino-azul.svg", "Monograma pequeno", "Monograma com estrela abaixo de 48 px", PALETA.petroleo.hex, "wrong")}
       </div>
-      <div class="reduction">
-        ${[16, 24, 32, 48].map((px) => `<figure><img src="/brand/testes/monograma-face-${px}.png" alt="Monograma a ${px} px" style="height:${px}px;width:auto"><figcaption>Monograma ${px} px</figcaption></figure>`).join("")}
-        ${[16, 32, 48].map((px) => `<figure><img src="/brand/testes/icone-${px}.png" alt="Ícone a ${px} px" style="height:${px}px;width:auto"><figcaption>Ícone ${px} px</figcaption></figure>`).join("")}
-      </div>
-      <div class="reduction">${[100, 140, 200].map((px) => `<figure><img src="/brand/testes/assinatura-horizontal-${px}.png" alt="Assinatura horizontal a ${px} px de largura" style="width:${px}px;height:auto"><figcaption>Horizontal ${px} px${px === 100 ? " · evitar" : px === 140 ? " · mínimo" : ""}</figcaption></figure>`).join("")}</div>
-      <table class="spec"><thead><tr><th>Versão</th><th>Tela (testado)</th><th>Impressão (a provar)</th></tr></thead><tbody>
-        <tr><td>Assinatura vertical</td><td>80 px de altura</td><td>25 mm de altura</td></tr>
-        <tr><td>Assinatura horizontal</td><td>140 px de largura</td><td>35 mm de largura</td></tr>
-        <tr><td>Monograma (face)</td><td>16 px</td><td>6 mm</td></tr>
-      </tbody></table>` },
+      ${lista(["Não recriar o logotipo com fontes", "Não trocar as cores entre os papéis (ex.: “Meu” em cobre)", "Não colocar sobre fotografia com textura forte", "Não usar gradiente metálico em tamanhos pequenos ou em produção física"])}` },
 
-    { id: "cor-aplicacao", titulo: "Positivo, negativo e uma cor", status: "validado", html: `
-      <div class="cols-3">
-        ${plate("/brand/logo-principal.svg", "Assinatura em cores originais sobre papel", "Original · papel")}
-        ${plate("/brand/logo-fundo-escuro.svg", "Assinatura para fundo escuro", "Fundo escuro · carvão", "dark-plate")}
-        ${plate("/brand/logo-principal.svg", "Assinatura original sobre gelo", "Original · gelo", "mist-plate")}
-        ${plate("/brand/logo-monocromatico-carvao.svg", "Assinatura monocromática carvão", "Monocromática carvão", "pearl-plate")}
-        ${plate("/brand/logo-monocromatico-perola.svg", "Assinatura monocromática pérola", "Monocromática pérola", "dark-plate")}
-        ${plate("/brand/logo-uma-cor-preto.svg", "Assinatura uma cor preta", "Uma cor · preto 100%")}
-      </div>` },
+    { id: "papelaria", titulo: "Papelaria e materiais institucionais", status: "conceito", html: `
+      ${dupla("papelaria")}${tres("papelaria", escolher(ctx, { categoria: "papelaria", n: 2 }).map((i) => i.slug))}
+      ${spec([["Cartão de visita", "90 × 50 mm · 600 g/m² · hot stamping no monograma · dados reais pendentes"], ["Papel timbrado", "A4 · 120 g/m² · margens 20 mm · assinatura horizontal no topo"], ["Envelope", "DL 220 × 110 mm · selo com monograma"], ["Pasta", "230 × 310 mm · bolso interno · vinco a definir com a gráfica"]])}` },
 
-    { id: "fundos", titulo: "Fundos e restrições", status: "conceito", html: `
-      <div class="cols-3">
-        <div class="plate photo-plate" style="background-image:url('/mockups/25-letreiro-aco-escovado-800.webp')"><img src="/brand/logo-monocromatico-carvao.svg" alt="Assinatura carvão sobre foto clara" loading="lazy"><span class="cap">Foto clara e calma · ok</span></div>
-        <div class="plate photo-plate" style="background-image:url('/mockups/02-letreiro-noturno-800.webp')"><img src="/brand/logo-fundo-escuro.svg" alt="Assinatura clara sobre foto escura" loading="lazy"><span class="cap">Foto escura · versão fundo escuro</span></div>
-        <div class="plate photo-plate dont" style="background-image:url('/mockups/01-fachada-diurna-800.webp')"><img src="/brand/logo-principal.svg" alt="Exemplo incorreto: assinatura sobre fundo movimentado" loading="lazy"><span class="cap">Fundo movimentado · evitar</span></div>
-      </div>
-      <ul class="bullets"><li>Prefira superfícies lisas: papel, pérola, gelo, carvão e ardósia.</li><li>Sobre fotografia, use áreas de baixo detalhe e verifique contraste.</li><li>A versão colorida com gradientes é para fundos claros; em fundos escuros use a versão fundo escuro.</li></ul>` },
+    { id: "fachada", titulo: "Fachadas, letreiros e sinalização", status: "conceito", html: `
+      ${dupla("arquitetura", ["fachada"])}
+      ${spec([["Letras-caixa", "Bronze escovado ou champagne pintado, recuo de 30–40 mm, iluminação indireta (backlight) — medidas pendentes"], ["Placa de porta", "Monograma gravado; versão de uma cor"], ["Sinalização interna", "Lato Bold caixa alta, pictogramas lineares; altura de letra conforme distância de leitura"], ["Aprovação", "Depende de projeto executivo, prefeitura e fornecedor"]])}` },
 
-    { id: "cores", titulo: "Cores", status: "validado", html: `
-      <p class="eyebrow">Cores do master (extraídas dos gradientes do SVG)</p>
-      <div class="swatches">${CORES_ORIGINAIS.map((c) => `<div class="swatch small" style="--sw:${c.hex};--sw-text:${parseInt(c.hex.slice(1, 3), 16) > 150 ? "#1d2027" : "#eeeae2"}"><strong>${c.nome}</strong><span>${c.papel}<br>${c.hex} · RGB ${rgb(c.hex)}</span></div>`).join("")}</div>
-      <p class="eyebrow">Paleta de apoio ${status("pendente")}</p>
-      <div class="swatches">${CORES_APOIO.map((c) => `<div class="swatch small" style="--sw:${c.hex};--sw-text:${c.texto}"><strong>${c.nome}</strong><span>${c.papel}<br>${c.hex} · RGB ${rgb(c.hex)}</span></div>`).join("")}</div>
-      <p class="note">Proporção sugerida: 60% papel/pérola · 25% carvão/ardósia · 10% gelo/pervinca · 5% prata ou metal.</p>` },
+    { id: "ambientes", titulo: "Recepção e ambientes internos", status: "conceito", html: `
+      ${tres("arquitetura")}
+      <p>Universo claro: madeira clara, travertino, linho, luz natural. Universo azul: parede petróleo, pedra escura, madeira natural, luz indireta. A marca entra como relevo, metal ou pintura — nunca como impressão adesiva grande.</p>` },
 
-    { id: "cmyk", titulo: "CMYK, Pantone e prova de cor", status: "pendente", html: `
-      <div class="color-bars">${[...CORES_APOIO].map((c) => `<span style="--c:${c.hex}"></span>`).join("")}</div>
-      <p class="lead">Valores CMYK abaixo são referências iniciais calculadas por perfil ICC — não substituem prova no papel e no processo reais.</p>
-      <div class="table-wrap"><table class="spec"><thead><tr><th>Cor</th><th>HEX</th><th>CMYK couché (FOGRA39)</th><th>CMYK não revestido (FOGRA29)</th></tr></thead><tbody>
-        ${[...CORES_ORIGINAIS.slice(0, 4), ...CORES_APOIO].map((c) => `<tr><td><span class="dot" style="--c:${c.hex}"></span>${c.nome}</td><td>${c.hex}</td><td>${cmykText(c.hex, "fogra39")}</td><td>${cmykText(c.hex, "fogra29")}</td></tr>`).join("")}
-      </tbody></table></div>
-      <p class="note">Método: ${esc(cmyk.metodo)} Pantone: nenhuma correspondência é declarada — a gráfica deve propor a referência com guia físico e prova aprovada. Prata metálica (foil, tinta ou metal) é escolhida por amostra, não por número.</p>` },
+    { id: "uniformes", titulo: "Uniformes, bordados e acessórios", status: "conceito", html: `
+      ${dupla("vestuario")}
+      ${spec([["Bordado", "Monograma uma cor, ≥ 25 mm; linha champagne em tecido petróleo ou petróleo em linho cru"], ["Crachá", "Nome e função reais pendentes — usar placeholders"], ["Tecidos", "Sarja, linho, algodão; sem estampas chamativas"]])}` },
 
-    { id: "tipografia", titulo: "Tipografia", status: "pendente", html: `
-      <div class="type-grid">
-        <div><p class="eyebrow">Bodoni Moda · títulos</p><p class="t-display">Mais perto de si.</p><p class="t-display-italic">reconhecer</p></div>
-        <div><p class="eyebrow">Lato · texto e interface</p><p class="t-sans">Cuidado com tempo, atenção e respeito à história de cada pessoa.</p><p class="t-label">RECEPÇÃO · ATENDIMENTO · SALA 01</p></div>
-      </div>
-      <div class="alphabet serif"><p>Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz</p><p class="it">Áá Ãã Çç Éé Êê Íí Óó Õõ Úú · 0123456789 · “ ” – —</p></div>
-      <div class="alphabet sans"><p>Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz</p><p class="light">Áá Ãã Çç Éé Êê Íí Óó Õõ Úú · 0123456789 · Light 300 · Regular 400 · <strong>Bold 700</strong></p></div>
-      <table class="spec"><thead><tr><th>Família</th><th>Uso</th><th>Licença</th></tr></thead><tbody>${TIPOGRAFIA.map((t) => `<tr><td>${t.familia}</td><td>${t.uso}</td><td>${t.licenca}</td></tr>`).join("")}</tbody></table>` },
+    { id: "embalagens", titulo: "Embalagens, sacolas, etiquetas e cartões", status: "conceito", html: `
+      ${dupla("embalagens")}${tres("embalagens", [])}
+      <p class="note">Embalagens conceituais: sem nome de produto, sem claims, sem informação regulatória. Rótulos reais exigem revisão técnica e legal.</p>` },
 
-    { id: "hierarquia", titulo: "Pesos, espaçamento e hierarquia", status: "conceito", html: `
-      <table class="spec"><thead><tr><th>Nível</th><th>Família / peso</th><th>Corpo (tela)</th><th>Entrelinha</th><th>Tracking</th></tr></thead><tbody>
-        <tr><td class="t-row-display">Display</td><td>Bodoni Moda 400</td><td>64–100 px</td><td>1,0</td><td>−1,5%</td></tr>
-        <tr><td class="t-row-h2">Título</td><td>Bodoni Moda 400</td><td>32–60 px</td><td>1,05</td><td>−1,5%</td></tr>
-        <tr><td class="t-row-h3">Subtítulo</td><td>Bodoni Moda 400 itálico</td><td>24–36 px</td><td>1,15</td><td>0</td></tr>
-        <tr><td>Texto</td><td>Lato 400</td><td>16–18 px</td><td>1,6</td><td>0</td></tr>
-        <tr><td class="t-row-label">RÓTULO</td><td>Lato 700 caixa alta</td><td>11–12 px</td><td>1,4</td><td>+16 a 18%</td></tr>
-      </tbody></table>
-      <div class="editorial-sample"><p class="eyebrow">Exemplo editorial</p><h3>Há beleza no que muda e no que permanece.</h3><p>No gesto de cuidar, no tempo de olhar e na liberdade de se reconhecer. Títulos curtos, uma ideia por bloco, muito respiro.</p></div>` },
+    { id: "digital", titulo: "Redes sociais e campanhas", status: "conceito", html: `
+      ${dupla("digital")}
+      ${lista(["Avatar: símbolo reduzido sobre petróleo (ou marfim)", "Posts: um universo por peça; o outro aparece em série", "Texto curto, sem promessa de resultado", "Fotos com autorização de imagem documentada"])}` },
 
-    { id: "grafismos", titulo: "Padrão, filetes e ícones", status: "pendente", html: `
-      <div class="cols-2"><div class="pattern-sample" role="img" aria-label="Padrão do monograma em grade alternada, tom sobre tom"></div>
-      <div class="stack"><p class="lead">Padrão: face do monograma em grade alternada (half-drop), tom sobre tom, com 8–14% de opacidade. Uso em papel de seda, verso de cartões, forros e fundos digitais.</p>
-        <div class="rules-sample"><span></span><span class="double"></span><span class="silver"></span></div>
-        <p class="note">Filetes de 0,5 pt em prata ou carvão; duplo para fechamentos. Ícones lineares de traço 1,5 px, terminais retos, sem preenchimento.</p>
-        <div class="icons" aria-hidden="true">${["M4 12h16M14 6l6 6-6 6", "M5 8h14v11H5zM5 8V6h14v2M9 4v4M15 4v4", "M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z", "M4 6h16v12H4zM4 7l8 6 8-6"].map((d) => `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="${d}"/></svg>`).join("")}</div></div></div>` },
+    { id: "ui", titulo: "Site, landing e componentes de interface", status: "conceito", html: `
+      <div class="cols-2">${["claro", "azul"].map((t) => `<div class="tema-${t}" style="background:var(--surface);color:var(--text-primary);padding:1.25rem;border-radius:8px;display:grid;gap:.8rem"><p class="eyebrow">Tema ${t === "claro" ? "Feminino — Claro" : "Masculino — Azul"}</p><p style="font:400 1.6rem/1.1 var(--serif)">Cuidado com tempo.</p><p style="color:var(--text-secondary)">Texto secundário de apoio.</p><div class="actions"><span class="button fill">Primário</span><span class="button">Secundário</span></div><p><a href="#ui" style="color:var(--accent)">Link de texto</a> · ${status("pendente")}</p></div>`).join("")}</div>
+      <div class="table-wrap"><table class="spec"><thead><tr><th>Token semântico</th><th>Claro</th><th>Azul</th></tr></thead><tbody>${Object.keys(TEMAS.claro).filter((k) => k.startsWith("--")).map((k) => `<tr><td><code>${k}</code></td><td>${/** @type {Record<string,string>} */ (TEMAS.claro)[k]}</td><td>${/** @type {Record<string,string>} */ (TEMAS.azul)[k]}</td></tr>`).join("")}</tbody></table></div>
+      <p class="note">Componentes usam somente tokens semânticos; nenhum HEX direto. Foco visível, alvos ≥ 44 px, movimento reduzido respeitado.</p>` },
 
-    { id: "fotografia", titulo: "Direção fotográfica", status: "conceito", html: `
-      <div class="cols-2"><figure class="figure"><img src="/images/editorial-cachos-1200.webp" alt="Retrato de perfil em luz natural suave" width="1122" height="1402" loading="lazy"><figcaption>Referência de luz e tom · imagem gerada por IA para estudo, não para campanha.</figcaption></figure>
-      <div class="stack"><p class="lead">Luz natural lateral, pele com textura real, cabelos de todas as texturas, enquadramentos íntimos e silenciosos.</p>
-        <table class="spec"><tbody><tr><th>Luz</th><td>Janela lateral, 5000–5600 K, sombras suaves e direcionais</td></tr><tr><th>Cor</th><td>Pretos azulados, brancos quentes, saturação contida</td></tr><tr><th>Pessoas</th><td>Diversidade real de idade, tom de pele e textura; sem retoque plástico</td></tr><tr><th>Evitar</th><td>Antes e depois, poses de banco de imagens, dourado e rosa saturados</td></tr></tbody></table>
-        <p class="note">Campanhas reais exigem fotografia original com autorização de uso de imagem.</p></div></div>` },
+    { id: "fotografia", titulo: "Direção de fotografia", status: "conceito", html: `
+      <div class="cols-2">${UNIVERSOS.map((u) => `<div class="stack"><p class="eyebrow">${u.nome}</p><p>${u.fotografia}</p><p><strong>Evitar:</strong> ${u.evitar}</p></div>`).join("")}</div>
+      ${lista(["Diversidade real de pele, textura de fio, idade adulta e corpo", "Autorização de uso de imagem para toda pessoa fotografada", "Nada de antes/depois, laudos ou imagens que sugiram resultado clínico", "Pessoas sintéticas nunca apresentadas como clientes ou profissionais", "Retoque mínimo: textura de pele e fio preservadas"])}` },
 
-    { id: "linguagem", titulo: "Linguagem e chamadas", status: "conceito", html: `
-      <div class="cols-2"><div class="stack"><p class="eyebrow">Escrevemos assim</p>${VOZ.exemplos.map(([ok]) => `<p class="say ok">${ok}</p>`).join("")}<p class="eyebrow">Palavras que usamos</p><p>${VOZ.usar.join(" · ")}</p></div>
-      <div class="stack"><p class="eyebrow">Nunca assim</p>${VOZ.exemplos.map(([, no]) => `<p class="say no">${no}</p>`).join("")}<p class="eyebrow">Palavras que evitamos</p><p>${VOZ.evitar.join(" · ")}</p></div></div>
-      <p class="eyebrow">Taglines propostas ${status("pendente")}</p><p class="taglines">${TAGLINES.map((t) => `<span>${t}</span>`).join("")}</p>
-      <p class="note">Chamadas para ação descrevem a próxima etapa real (“Conhecer a proposta”, “Falar com a equipe”) e só aparecem quando o destino existe.</p>` },
+    { id: "producao", titulo: "Reprodução gráfica", status: "pendente", html: `
+      ${spec([["Tela (RGB)", "SVG ou PNG do kit; nunca recomprimir o PNG em JPEG com fundo"], ["Offset (CMYK)", "PDF vetorial do kit; CMYK indicativo FOGRA39/29; prova de cor obrigatória"], ["Hot stamping", "mcm-flat-uma-cor.pdf; foil bronze ou champagne; monograma ≥ 12 mm, assinatura ≥ 40 mm"], ["Relevo seco", "Uma cor, sem filetes finos abaixo de 0,3 mm na escala final"], ["Vinil de recorte", "Uma cor; estrelas e pontas da mecha precisam de teste de descolagem"], ["Metal (letra-caixa)", "Contornos do PDF; pontas da mecha podem exigir espessura mínima de chapa"], ["Bordado", "Digitalização profissional a partir do monograma uma cor; teste de ponto antes do lote"], ["Gravação a laser", "Uma cor; validar profundidade e material"]])}
+      <p class="note">Filetes finos e pontas da mecha são os pontos críticos de produção: validar escala mínima com cada fornecedor.</p>` },
 
-    { id: "campanhas", titulo: "Campanhas e redes sociais", status: "conceito", html: `
-      <div class="cols-3">${fig("23-post-instagram")}${fig("24-story-vertical")}${fig("31-carrossel")}</div>
-      <p class="note">Uma imagem protagonista, uma frase, muito respiro. Monograma como assinatura discreta; assinatura completa apenas no último quadro de carrosséis.</p>` },
+    { id: "fornecedores", titulo: "Limitações, segurança e fornecedores", status: "pendente", html: `
+      <div class="cols-2"><div class="stack"><p class="eyebrow">Limitações conhecidas</p>${lista(["A reconstrução não é cópia literal de um PNG com efeitos", "Gradiente metálico não existe em produção física: usar foil ou pintura", "Cores impressas variam com papel, tinta e luz", "Mockups não substituem arte-final com medidas"])}</div>
+      <div class="stack"><p class="eyebrow">Ao contratar fornecedores</p>${lista(["Enviar PDF vetorial + este manual", "Exigir prova física ou virtual antes do lote", "Registrar Pantone/foil escolhidos após a prova", "Arquivar a arte-final aprovada com data"])}</div></div>` },
 
-    { id: "papelaria", titulo: "Papelaria", status: "conceito", html: `
-      <div class="cols-2">${fig("27-conjunto-papelaria")}${fig("08-cartao-de-visita")}</div>
-      <table class="spec"><thead><tr><th>Peça</th><th>Formato</th><th>Acabamento sugerido</th></tr></thead><tbody>
-        <tr><td>Cartão de visita</td><td>90 × 50 mm</td><td>Algodão 600 g/m², hot stamping prata, verso carvão</td></tr>
-        <tr><td>Papel timbrado</td><td>A4</td><td>Offset/algodão 120 g/m²</td></tr>
-        <tr><td>Envelope</td><td>DL 220 × 110 mm</td><td>Texturizado, lacre ou adesivo com relevo</td></tr>
-        <tr><td>Pasta</td><td>230 × 310 mm</td><td>Cartão 350 g/m² carvão, hot stamping prata</td></tr>
-      </tbody></table>` },
+    { id: "arquivos", titulo: "Arquivos finais e handoff", status: "validado", html: `
+      ${spec([["Web e redes", "svg/mcm-masculino-azul.svg · svg/mcm-feminino-claro.svg · png/*-2400.png"], ["Gráfica", "pdf/mcm-flat-uma-cor.pdf · pdf/mcm-master-contornos.pdf · eps/*.eps"], ["Bordado", "svg/mcm-monograma-uma-cor-preto.svg"], ["Hot stamping", "pdf/mcm-flat-uma-cor.pdf (foil) · svg/mcm-uma-cor-bronze.svg (prova)"], ["Fachada", "pdf/mcm-horizontal-uma-cor-preto.pdf · pdf/mcm-master-contornos.pdf"], ["Favicon/avatar", "png/icone-masculino-azul-512.png · png/icone-feminino-claro-512.png"], ["Edição", "svg/mcm-master-editavel.svg (camadas e variáveis de cor)"], ["Pacotes", "kit-institucional · kit-feminino-claro · kit-masculino-azul · apresentação"]])}
+      <p class="note">Kits em /downloads/. Cada pacote inclui um LEIA-ME com o que usar em web, gráfica, bordado, hot stamping, fachada e redes.</p>` },
 
-    { id: "arquitetura", titulo: "Fachada, recepção e sinalização", status: "conceito", html: `
-      <div class="cols-2">${fig("01-fachada-diurna")}${fig("02-letreiro-noturno")}</div>
-      <div class="cols-3">${fig("03-recepcao-principal")}${fig("07-sinalizacao-interna")}${fig("06-vidro-jateado")}</div>
-      <p class="note">Letreiros exigem projeto de fixação, elétrica (retroiluminação), resistência ao tempo e aprovação municipal. Dimensões são indicativas.</p>` },
+    { id: "qualidade", titulo: "Checklist de qualidade e próximos passos", status: "conceito", html: `
+      <div class="cols-2"><div class="stack"><p class="eyebrow">Antes de publicar qualquer peça</p>${lista(["Versão certa para o fundo (claro/azul/institucional)", "Área de proteção de 1 X respeitada", "Tamanho mínimo respeitado", "Grafia MeuCabeloMais conferida", "Sem promessa de resultado nem dado inventado", "Contraste AA em todo texto", "Arquivo do kit — nunca um print de tela"])}</div>
+      <div class="stack"><p class="eyebrow">Próximos passos</p><ol class="steps">${PROXIMOS_PASSOS.map(([a, b]) => `<li><span><strong>${a}</strong><span>${b}</span></span></li>`).join("")}</ol></div></div>` },
 
-    { id: "embalagens", titulo: "Embalagens e kits", status: "conceito", html: `
-      <div class="cols-2">${fig("28-kit-presente-aberto")}${fig("14-sacola-premium")}</div>
-      <div class="cols-3">${fig("15-caixa-rigida")}${fig("16-frasco-cosmetico")}${fig("17-etiqueta-adesivo")}</div>
-      <p class="note">Nenhuma embalagem tem produto, fórmula, volume ou alegação definidos. Rotulagem de cosméticos segue normas sanitárias aplicáveis e exige revisão técnica.</p>` },
-
-    { id: "vestuario", titulo: "Vestuário e identificação", status: "conceito", html: `
-      <div class="cols-2">${fig("19-uniforme")}${fig("30-bordado-macro")}</div>
-      <div class="cols-2">${fig("18-necessaire")}${fig("20-cracha")}</div>
-      <p class="note">Bordado e gravação usam a versão de uma cor (face do monograma). Validar largura mínima de linha e vazados com amostra.</p>` },
-
-    { id: "digital", titulo: "Aplicações digitais", status: "conceito", html: `
-      <div class="cols-2">${fig("22-notebook-landing")}${fig("21-smartphone-landing")}</div>
-      ${fig("32-assinatura-email")}
-      <table class="spec"><tbody><tr><th>Avatar</th><td>Ícone (monograma pérola sobre carvão), 1:1</td></tr><tr><th>Favicon</th><td>icone.svg + favicon.ico 16/32/48</td></tr><tr><th>Imagem de compartilhamento</th><td>1200 × 630 px, kit digital</td></tr></tbody></table>` },
-
-    { id: "incorreto", titulo: "Usos incorretos", status: "validado", html: `
-      <div class="misuse">
-        ${[["transform:scaleX(1.3) scaleY(.85)", "Distorcer"], ["transform:rotate(-14deg)", "Inclinar"], ["filter:hue-rotate(150deg) saturate(2)", "Recolorir"], ["filter:drop-shadow(6px 8px 4px rgb(0 0 0 / .6))", "Sombra casual"], ["opacity:.25", "Baixo contraste"], ["outline:2px solid #1d2027;outline-offset:6px", "Molduras"]].map(([css, label]) => `<figure class="dont"><div class="plate"><img src="/brand/logo-principal.svg" alt="Exemplo incorreto: ${label}" style="${css}" loading="lazy"></div><figcaption>${label}</figcaption></figure>`).join("")}
-        <figure class="dont"><div class="plate"><div class="rearranged"><img src="/brand/wordmark.svg" alt=""><img src="/brand/monograma-principal.svg" alt="Exemplo incorreto: elementos reorganizados"></div></div><figcaption>Reorganizar elementos</figcaption></figure>
-        <figure class="dont"><div class="plate"><div class="resized"><img src="/brand/monograma-principal.svg" alt="Exemplo incorreto: proporção alterada entre monograma e nome"><img src="/brand/wordmark.svg" alt=""></div></div><figcaption>Alterar proporções</figcaption></figure>
-        <figure class="dont"><div class="plate photo-plate" style="background-image:url('/images/editorial-cachos-800.webp')"><img src="/brand/logo-principal.svg" alt="Exemplo incorreto: logo sobre área com detalhe" loading="lazy"></div><figcaption>Sobre detalhe fotográfico</figcaption></figure>
-        <figure class="dont"><div class="plate"><img src="/brand/logo-principal.svg" alt="Exemplo incorreto: contorno adicionado" style="filter:drop-shadow(1px 0 0 #a3352b) drop-shadow(-1px 0 0 #a3352b) drop-shadow(0 1px 0 #a3352b) drop-shadow(0 -1px 0 #a3352b)" loading="lazy"></div><figcaption>Contornos e efeitos</figcaption></figure>
-        <figure class="dont"><div class="plate dark-plate"><img src="/brand/logo-principal.svg" alt="Exemplo incorreto: versão clara em fundo escuro" loading="lazy"></div><figcaption>Versão errada no fundo escuro</figcaption></figure>
-        <figure class="dont"><div class="plate"><img src="/brand/wordmark.svg" alt="Exemplo incorreto: wordmark redesenhado em outra fonte" style="filter:blur(.3px)" loading="lazy"><p class="fake-wordmark">Meu Cabelo Mais</p></div><figcaption>Redigitar o nome em outra fonte</figcaption></figure>
-      </div>` },
-
-    { id: "acessibilidade", titulo: "Acessibilidade e contraste", status: "validado", html: `
-      <div class="table-wrap"><table class="spec"><thead><tr><th>Texto</th><th>Fundo</th><th>Contraste (WCAG 2.2)</th></tr></thead><tbody>
-        ${[["#1D2027", "#EEEAE2"], ["#545B66", "#EEEAE2"], ["#30404E", "#EEEAE2"], ["#EEEAE2", "#1D2027"], ["#C3D4D8", "#1D2027"], ["#7086A2", "#1D2027"], ["#7086A2", "#EEEAE2"], ["#A5A8B2", "#EEEAE2"]].map(([a, b]) => `<tr><td><span class="dot" style="--c:${a}"></span>${a}</td><td><span class="dot" style="--c:${b}"></span>${b}</td><td>${ratio(a, b)}</td></tr>`).join("")}
-      </tbody></table></div>
-      <div class="contrast-samples">${[["#1D2027", "#EEEAE2", "Texto principal"], ["#EEEAE2", "#1D2027", "Texto em carvão"], ["#C3D4D8", "#1D2027", "Destaque em carvão"], ["#A5A8B2", "#EEEAE2", "Prata: só decorativo"]].map(([a, b, l]) => `<div style="color:${a};background:${b}"><strong>Aa</strong><span>${l}</span><em>${contrast(a, b).toFixed(1).replace(".", ",")}:1</em></div>`).join("")}</div>
-      <ul class="bullets"><li>Pervinca e prata não são cores de texto em fundo claro.</li><li>Texto alternativo da marca: “Meu Cabelo Mais”.</li><li>Movimento opcional e desligado com “reduzir movimento”; foco sempre visível.</li><li>Corpo mínimo de 16 px para texto corrido em tela.</li></ul>` },
-
-    { id: "producao", titulo: "Produção e fornecedores", status: "pendente", html: `
-      <table class="spec"><thead><tr><th>Processo</th><th>Arquivo</th><th>Cuidados</th></tr></thead><tbody>
-        <tr><td>Hot stamping / relevo seco</td><td>PDF/EPS uma cor (face)</td><td>Clichê a partir do vetor; prova no substrato; evitar detalhes abaixo de 0,3 mm</td></tr>
-        <tr><td>Letras-caixa e placas</td><td>PDF uma cor + desenho técnico</td><td>Espessura, afastadores, fixação, elétrica, normas locais</td></tr>
-        <tr><td>Bordado</td><td>SVG uma cor</td><td>Digitalização por bordadeira; testar vazados e largura mínima</td></tr>
-        <tr><td>Vinil, jateado, recorte</td><td>SVG/PDF uma cor</td><td>Sem gradientes; conferir menores contraformas</td></tr>
-        <tr><td>Impressão em cores</td><td>PDF da assinatura principal</td><td>Perfil ICC do processo e prova de cor aprovada</td></tr>
-      </tbody></table>
-      <p class="eyebrow">Checklist por peça antes de produzir</p>
-      <ol class="checklist">${["Formato final e tolerâncias", "Sangria de 3 mm e área segura de 5 mm", "Substrato, gramatura e acabamento", "Perfil de cor do processo", "Arquivo em curvas, sem fontes", "Prova física (cor e relevo)", "Quantidade e prazo", "Aprovação assinada da cliente"].map((t) => `<li>${t}</li>`).join("")}</ol>
-      <p class="note">Nenhum arquivo deste kit é arte-final de produção.</p>` },
-
-    { id: "arquivos", titulo: "Arquivos e direitos de uso", status: "validado", html: `
-      <table class="spec"><thead><tr><th>Pasta</th><th>Conteúdo</th></tr></thead><tbody>
-        <tr><td>identidade-vetorial/svg</td><td>20 vetores em curvas + versão editável com texto vivo</td></tr>
-        <tr><td>identidade-vetorial/pdf, eps</td><td>Versões para orçamento com fornecedores</td></tr>
-        <tr><td>identidade-vetorial/png</td><td>Rasterizações transparentes em alta resolução e ícone</td></tr>
-        <tr><td>mockups</td><td>Simulações em JPEG de alta qualidade + inventario.json com origem e situação</td></tr>
-        <tr><td>brand-book, apresentacao-cliente</td><td>Este manual e o deck 16:9</td></tr>
-      </tbody></table>
-      <div class="icon-row"><img src="/brand/icone-512.png" alt="Ícone 512 px" width="96" height="96"><img src="/brand/icone-192.png" alt="Ícone 192 px" width="64" height="64"><img src="/brand/testes/icone-48.png" alt="Favicon 48 px" width="48" height="48"><img src="/brand/testes/icone-32.png" alt="Favicon 32 px" width="32" height="32"><img src="/brand/testes/icone-16.png" alt="Favicon 16 px" width="16" height="16"><span>Ícone de aplicativo e favicons</span></div>
-      <ul class="bullets"><li>Logotipo: propriedade da cliente; master preservado sem alteração.</li><li>Fontes: GFS Didot, Bodoni Moda e Lato — SIL Open Font License 1.1, uso comercial permitido.</li><li>Imagens: renders 3D originais deste projeto; bases fotográficas de fachada, recepção e retrato geradas por IA, sem pessoas reais identificáveis.</li></ul>` },
-
-    { id: "pendencias", titulo: "Pendências de aprovação", status: "pendente", html: `
-      ${DECISOES.filter((g) => g.grupo !== "Já verificado").map((g) => `<p class="eyebrow">${g.grupo}</p><ul class="decision-list">${g.itens.map(([t, s, d]) => `<li><strong>${t}</strong><p>${d}</p>${status(/** @type {"pendente"} */ (s))}</li>`).join("")}</ul>`).join("")}` },
+    { id: "pendencias", titulo: "Pendências e decisões da cliente", status: "pendente", html: `
+      ${DECISOES.slice(0, 3).map((g) => `<p class="eyebrow">${g.grupo}</p><ul class="checklist">${g.itens.map(([t]) => `<li>${t}</li>`).join("")}</ul>`).join("")}
+      <p class="note">Painel atualizado em /decisoes/.</p>` },
 
     { id: "contracapa", titulo: "Contracapa", soImpressao: true, tema: "capa", html: `
-      <div class="cover back"><img class="cover-logo" src="/brand/monograma-perola.svg" alt="Monograma Meu Cabelo Mais"><p>Meu Cabelo Mais · Manual de marca ${PROJETO.versao} · ${PROJETO.data}</p></div>` }
+      <div class="cover back"><img class="cover-logo" src="/brand/mcm-monograma-masculino-azul-metalico.svg" alt="Monograma MCM"><p>${PROJETO.razao} · manual de marca ${PROJETO.versao} · ${PROJETO.data}<br>Documento de proposta — sujeito à aprovação da cliente.</p></div>` }
   ];
-  return pages.map((p, i) => ({ ...p, no: String(i + 1).padStart(2, "0") }));
+  let n = 0;
+  return pages.map((p) => ({ ...p, no: p.soImpressao ? "" : String(++n).padStart(2, "0") }));
 }
+
+void UNIVERSO_ROTULO;
