@@ -135,7 +135,7 @@ def balcao():
     top = lib.box("tampo", (2.3, depth + 0.03, 0.04), location=(cx, front + depth / 2 - 0.015, h + 0.02), bevel=0.002, segments=3, material=trav)
 
     # Monograma em aço inox escovado: 0,72 m de altura, chapa 15 mm, afastado 25 mm da parede.
-    mono = lib.import_logo("monograma-uma-cor-preto", height=0.8, depth=0.015, bevel=0.0012, name="monograma")
+    mono = lib.import_logo("mcm-monograma-uma-cor-preto", height=0.8, depth=0.015, bevel=0.0012, name="monograma")
     mono.rotation_euler = (math.radians(90), 0, 0)
     mono.location = (cx, -(0.025 + 0.0075), 1.93)
     mono.data.materials.append(steel)
@@ -205,10 +205,10 @@ def vidro():
     lib.setup_render(2000, 2500, samples=640)
     # Arte da película: logotipo completo (uma cor) com 42 cm de largura.
     logo_w = 0.42
-    vb, _ = lib.logo_inner("logo-uma-cor-preto")
+    vb, _ = lib.logo_inner("mcm-uma-cor-preto")
     logo_h = logo_w * vb[3] / vb[2]
     mw, mh = logo_w * 1000 + 20, logo_h * 1000 + 20
-    mask = la.art_png("vidro-jateado-logo", mw, mh, la.logo("logo-uma-cor-preto", mw / 2, mh / 2, logo_h * 1000), px_per_mm=8)
+    mask = la.art_png("vidro-jateado-logo", mw, mh, la.logo("mcm-uma-cor-preto", mw / 2, mh / 2, logo_h * 1000), px_per_mm=8)
 
     door_w, door_h, glass_t = 0.9, 2.1, 0.010
     cx_logo, cz_logo = 0.0, 1.5
@@ -298,7 +298,7 @@ INK = "#1d2027"
 
 def arte_direcional(w=400, h=300):
     pad = 34
-    c = [la.logo("monograma-uma-cor-preto", pad + 17, pad + 20, 40, color=INK)]
+    c = [la.logo("mcm-monograma-uma-cor-preto", pad + 17, pad + 20, 40, color=INK)]
     c.append(f'<rect x="{pad}" y="{pad + 58}" width="{w - 2 * pad}" height="0.7" fill="{INK}"/>')
     rows = (("RECEPÇÃO", "left"), ("ATENDIMENTO", "right"), ("SALA 01", "right"))
     y0, step, size = pad + 104, 54, 16
@@ -312,7 +312,7 @@ def arte_direcional(w=400, h=300):
 
 
 def arte_sala(text="SALA 01", w=200, h=70, size=13.5):
-    c = [la.logo("monograma-uma-cor-preto", 33, h / 2, 40, color=INK)]
+    c = [la.logo("mcm-monograma-uma-cor-preto", 33, h / 2, 40, color=INK)]
     c.append(f'<rect x="62" y="{h / 2 - 17}" width="0.6" height="34" fill="{INK}"/>')
     c.append(la.svg_text(text, 78, h / 2 + size * 0.36, size, weight=400, tracking=0.22, anchor="start", fill=INK))
     return la.art_png(f"placa-{text.lower().replace(' ', '-')}", w, h, "".join(c), px_per_mm=14)
@@ -404,7 +404,7 @@ def placa_porta():
     plate = la.rounded_plate("placa", W / 1000, H / 1000, T, 0.003, steel, edge_material=edge, chamfer=0.0005)
     plate.rotation_euler = (math.radians(90), 0, 0)
     plate.location = (cx, -T, cz)
-    mono = lib.import_logo("monograma-uma-cor-preto", height=0.042, depth=0.0016, bevel=0.00025, name="monograma_relevo")
+    mono = lib.import_logo("mcm-monograma-uma-cor-preto", height=0.042, depth=0.0016, bevel=0.00025, name="monograma_relevo")
     mono.rotation_euler = (math.radians(90), 0, 0)
     mono.location = (cx - W / 2000 + 0.032, -T - 0.0006, cz)
     mono.data.materials.append(relief)

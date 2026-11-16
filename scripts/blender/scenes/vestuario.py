@@ -19,10 +19,12 @@ from mathutils import Vector
 import lib
 import lib_ambientes as la
 
-THREAD = "#d8d6d0"
-PEARL = "#cdc8bd"      # fio pérola para fundos azuis (menos branco)     # fio pérola acetinado (rayon/poliéster)
-CHARCOAL = "#212429"
-CHARCOAL_THREAD = "#2c2f35"  # linha de pesponto no tom do tecido   # sarja carvão (levemente mais clara que #1D2027 para ler a trama)
+# Tecido e linha por universo (tokens da paleta): tecido de base, linha do bordado, pesponto no tom do tecido.
+_U = {"azul": (lib.P["petroleo"], lib.P["champagne"], lib.P["petroleoElevado"]),
+      "claro": (lib.P["champagne"], lib.P["terracota"], lib.P["champagneBorda"]),
+      "institucional": (lib.P["taupe"], lib.P["champagne"], lib.P["terracota"])}
+CHARCOAL, THREAD, CHARCOAL_THREAD = _U.get(lib.UNIVERSO, _U["azul"])
+PEARL = THREAD
 
 
 def wrinkle(obj, strength=0.002, size=0.03, name="rugas", seed=0):
@@ -116,7 +118,7 @@ def cracha():
     rug.vertex_group = vg.name
 
     size = 6.2
-    art = (la.logo("monograma-uma-cor-preto", 12.5, 12.5, 16)
+    art = (la.logo("mcm-monograma-uma-cor-preto", 12.5, 12.5, 16)
            + '<rect x="24.6" y="5.5" width="0.25" height="14" fill="#000"/>'
            + la.svg_text("NOME", 30.5, 12.2, size, weight=400, tracking=0.26, anchor="start")
            + la.svg_text("ATENDIMENTO", 30.6, 18.6, 2.6, weight=400, tracking=0.34, anchor="start"))

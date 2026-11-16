@@ -16,8 +16,14 @@ lib.reset()
 lib.setup_render(2880, 1440, samples=384) if hero else lib.setup_render(2400, 1600, samples=512 if night else 384, exposure=0.0)
 
 # Parede em placas de pedra com juntas (1,2 × 0,6 m).
-wall_mat = lib.stone("pedra_fachada", color="#dcd9d2" if not night else "#2b3038", vein="#cbc7bd" if not night else "#22262d", scale=0.9, roughness=0.55 if not night else 0.4, vein_strength=0.35, stretch=(1, 1, 5))
-joint_mat = lib.principled("junta", "#8f8a80" if not night else "#15171b", roughness=0.9)
+# Universo azul: placas em pedra pintada azul-petróleo; claro e institucional: pedra clara quente.
+azul = lib.UNIVERSO == "azul"
+if azul:
+    wall_mat = lib.stone("pedra_fachada", color=lib.P["petroleo"], vein=lib.P["petroleoElevado"], scale=0.9, roughness=0.5 if not night else 0.4, vein_strength=0.25, stretch=(1, 1, 5))
+    joint_mat = lib.principled("junta", lib.P["petroleoNoite"], roughness=0.9)
+else:
+    wall_mat = lib.stone("pedra_fachada", color="#e6dfd4" if not night else "#2b3038", vein="#d6ccbd" if not night else "#22262d", scale=0.9, roughness=0.55 if not night else 0.4, vein_strength=0.35, stretch=(1, 1, 5))
+    joint_mat = lib.principled("junta", "#8f8a80" if not night else "#15171b", roughness=0.9)
 panel_w, panel_h, joint = 1.2, 0.6, 0.006
 for col in range(-3, 4):
     for row in range(-2, 6):
@@ -28,19 +34,20 @@ for col in range(-3, 4):
 backing = lib.box("fundo_juntas", (10, 0.01, 6), location=(0, 0.035, 1.5), material=joint_mat)
 
 # Logotipo: face do monograma + wordmark em curvas, aço inox escovado, afastado 4 cm da parede.
-metal = lib.brushed_metal("inox", color="#dfe2e6" if not night else "#aeb3ba", roughness=0.2 if not night else 0.26, anisotropy=0.8)
-# Monograma com 3 cm de espessura; wordmark com 1 cm e chanfro fino, como letras caixa reais.
-logo = lib.import_logo("logo-uma-cor-preto", height=1.25, depth=0.03, bevel=0.001, name="letreiro", parts=lib.MONOGRAM_PARTS)
-word = lib.import_logo("logo-uma-cor-preto", height=1.25, depth=0.01, bevel=0.0003, name="wordmark", parts=lib.WORDMARK_PARTS)
-for obj, standoff in ((logo, -0.04), (word, -0.012)):
+# Materiais da marca por universo (letras, C/“Cabelo”, mecha) — ver lib.materiais_marca.
+mats = lib.materiais_marca(noite=night)
+# Monograma com 3 cm de espessura; wordmark e ornamento com 1 cm e chanfro fino, como letras caixa reais.
+logos = lib.import_logo_cores("mcm-uma-cor-preto", height=1.25, depth=0.03, bevel=0.001, name="letreiro", parts=lib.MONOGRAM_PARTS, materiais=mats)
+words = lib.import_logo_cores("mcm-uma-cor-preto", height=1.25, depth=0.01, bevel=0.0003, name="wordmark", parts=lib.WORDMARK_PARTS + ("estrela-inferior",), materiais=mats)
+for obj in logos + words:
     obj.rotation_euler = (math.radians(90), 0, 0)
-    obj.location = (0.15, standoff, 1.55)
-    obj.data.materials.append(metal)
+    obj.location = (0.15, -0.04 if obj in logos else -0.012, 1.55)
+logo, word = logos[0], words[0]
 
 if night:
     # Retroiluminação: cópia emissiva recuada 1 cm da parede, levemente menor que as letras.
     halo = lib.emission("halo", "#ffe7c4", strength=38)
-    for source in (logo, word):
+    for source in logos + words:
         glow = source.copy()
         glow.data = source.data.copy()
         bpy.context.collection.objects.link(glow)

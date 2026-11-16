@@ -17,23 +17,109 @@ VECTOR = os.path.join(ROOT, "assets/brand/vector")
 CACHE = os.path.join(ROOT, "assets/renders/.cache")
 os.makedirs(CACHE, exist_ok=True)
 
-PALETTE = {
-    "carvao": "#1d2027",
-    "tinta": "#17191f",
-    "azul_original": "#30404e",
-    "ardosia": "#485462",
-    "mineral": "#688494",
-    "pervinca": "#7086a2",
-    "prata": "#a5a8b2",
-    "gelo": "#c3d4d8",
-    "perola": "#d8d4c9",
-    "papel": "#eeeae2",
-    "branco_quente": "#f6f3ec",
+# ---------------------------------------------------------------- universo e paleta
+# Universo da cena: "claro" (feminino), "azul" (masculino) ou "institucional".
+UNIVERSO = os.environ.get("MCM_UNIVERSO", "azul")
+
+
+def _paleta_oficial():
+    """Lê os HEX oficiais e derivados de src/content/paleta.mjs (fonte única), via Node."""
+    import json
+    cache = os.path.join(CACHE, "paleta.json")
+    fonte = os.path.join(ROOT, "src/content/paleta.mjs")
+    if not os.path.exists(cache) or os.path.getmtime(cache) < os.path.getmtime(fonte):
+        js = ("import('" + fonte + "').then(m=>console.log(JSON.stringify({o:Object.fromEntries(Object.entries(m.PALETA).map(([k,v])=>[k,v.hex])),"
+              "d:Object.fromEntries(Object.entries(m.DERIVADOS).map(([k,v])=>[k,v.hex]))})))")
+        out = subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout
+        with open(cache, "w", encoding="utf-8") as fh:
+            fh.write(out)
+    with open(cache, encoding="utf-8") as fh:
+        dados = json.load(fh)
+    return dados["o"], dados["d"]
+
+
+OFICIAL, DERIVADO = _paleta_oficial()
+P = {**OFICIAL, **DERIVADO}
+
+# Chaves históricas das cenas → papel na nova marca, por universo.
+_PAPEIS = {
+    "azul": {"carvao": P["petroleo"], "tinta": P["petroleoNoite"], "azul_original": P["petroleo"], "ardosia": P["petroleoElevado"],
+             "mineral": P["taupe"], "pervinca": P["bronze"], "prata": P["bronzeLuz"], "gelo": P["areiaClara"],
+             "perola": P["champagne"], "papel": P["areiaClara"], "branco_quente": P["marfim"]},
+    "claro": {"carvao": P["terracota"], "tinta": P["terracotaTexto"], "azul_original": P["petroleo"], "ardosia": P["taupe"],
+              "mineral": P["nude"], "pervinca": P["bronze"], "prata": P["bronzeLuz"], "gelo": P["marfim"],
+              "perola": P["champagne"], "papel": P["marfim"], "branco_quente": P["marfim"]},
+    "institucional": {"carvao": P["petroleo"], "tinta": P["petroleoNoite"], "azul_original": P["petroleo"], "ardosia": P["taupe"],
+                      "mineral": P["nude"], "pervinca": P["bronze"], "prata": P["bronze"], "gelo": P["areiaClara"],
+                      "perola": P["champagne"], "papel": P["areiaClara"], "branco_quente": P["marfim"]},
 }
+PALETTE = {**_PAPEIS.get(UNIVERSO, _PAPEIS["azul"]), **P}
+_ISENTOS = {v.lower() for v in P.values()} | {"#000000", "#ffffff"}
 
 
-def srgb(hex_color, alpha=1.0):
-    hex_color = PALETTE.get(hex_color, hex_color).lstrip("#")
+def _lab(hex_color):
+    h = hex_color.lstrip("#")
+    rgb = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    lin = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+    x = (0.4124 * lin[0] + 0.3576 * lin[1] + 0.1805 * lin[2]) / 0.95047
+    y = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+    z = (0.0193 * lin[0] + 0.1192 * lin[1] + 0.9505 * lin[2]) / 1.08883
+    f = [t ** (1 / 3) if t > 0.008856 else 7.787 * t + 16 / 116 for t in (x, y, z)]
+    return 116 * f[1] - 16, 500 * (f[0] - f[1]), 200 * (f[1] - f[2])
+
+
+def _hex_lab(L, a, b):
+    fy = (L + 16) / 116
+    fx, fz = fy + a / 500, fy - b / 200
+    inv = [t ** 3 if t ** 3 > 0.008856 else (t - 16 / 116) / 7.787 for t in (fx, fy, fz)]
+    x, y, z = inv[0] * 0.95047, inv[1], inv[2] * 1.08883
+    lin = [3.2406 * x - 1.5372 * y - 0.4986 * z, -0.9689 * x + 1.8758 * y + 0.0415 * z, 0.0557 * x - 0.2040 * y + 1.0570 * z]
+    out = [12.92 * c if c <= 0.0031308 else 1.055 * max(c, 0) ** (1 / 2.4) - 0.055 for c in lin]
+    return "#" + "".join(f"{round(min(max(c, 0), 1) * 255):02x}" for c in out)
+
+
+def _matiz(hex_color):
+    _, a, b = _lab(hex_color)
+    c = (a * a + b * b) ** 0.5 or 1
+    return a / c, b / c, c
+
+
+def aquecer(hex_color):
+    """Converte cinzas e azuis frios da cena antiga para a família quente da nova paleta,
+    preservando a luminosidade L*. Madeira, vegetação, cores da paleta, preto e branco ficam."""
+    h = hex_color.lower()
+    if h in _ISENTOS or len(h) != 7:
+        return hex_color
+    L, a, b = _lab(h)
+    c = (a * a + b * b) ** 0.5
+    if a < -3 and b > 3:          # vegetação
+        return hex_color
+    if c >= 14 and b > 0 and a > -2:  # madeiras, couro, bronze: já quentes
+        return hex_color
+    if c >= 12 and b <= 0:        # acentos azuis → bronze
+        ua, ub, _ = _matiz(P["bronze"])
+        return _hex_lab(L, ua * 24, ub * 24)
+    if L >= 70:                   # claros e metais prateados → champagne
+        ua, ub, cc = _matiz(P["champagne"])
+        return _hex_lab(L, ua * cc * 0.85, ub * cc * 0.85)
+    if L >= 38:                   # médios → taupe
+        ua, ub, cc = _matiz(P["taupe"])
+        return _hex_lab(L, ua * cc, ub * cc)
+    if UNIVERSO == "claro":       # escuros: terracota (claro) ou petróleo
+        ua, ub, cc = _matiz(P["terracota"])
+        return _hex_lab(28 + L * 0.55, ua * cc * 0.8, ub * cc * 0.8)
+    ua, ub, cc = _matiz(P["petroleo"])
+    return _hex_lab(max(L, 12), ua * cc, ub * cc)
+
+
+def aquecer_svg(svg_text):
+    import re
+    return re.sub(r"#[0-9a-fA-F]{6}\b", lambda m: aquecer(m.group(0)), svg_text)
+
+
+def srgb(hex_color, alpha=1.0, cru=False):
+    hex_color = PALETTE.get(hex_color, hex_color)
+    hex_color = (hex_color if cru else aquecer(hex_color)).lstrip("#")
     def lin(c):
         c = c / 255
         return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
@@ -122,7 +208,7 @@ def world_hdri(name="interior", strength=0.6, rotation=0.0, tint="#ffffff", back
     mix.blend_type = "MULTIPLY"
     mix.inputs["Factor"].default_value = 1.0
     nt.links.new(env.outputs["Color"], mix.inputs["A"])
-    mix.inputs["B"].default_value = srgb(tint)
+    mix.inputs["B"].default_value = srgb(tint, cru=True)  # luz ambiente: cor física, não de marca
     nt.links.new(mix.outputs["Result"], bg.inputs["Color"])
     bg.inputs["Strength"].default_value = strength
     if background is not None:
@@ -538,17 +624,20 @@ def rsvg(svg_text, name, width_px):
     svg_path = os.path.join(CACHE, f"{name}.svg")
     png_path = os.path.join(CACHE, f"{name}.png")
     with open(svg_path, "w", encoding="utf-8") as fh:
-        fh.write(svg_text)
+        fh.write(aquecer_svg(svg_text))
     subprocess.run(["rsvg-convert", "-w", str(width_px), svg_path, "-o", png_path], check=True)
     return png_path
 
 
 def logo_inner(variant):
-    """Conteúdo interno (defs + corpo) de um SVG do kit para ser embutido em outra arte."""
+    """Conteúdo interno (defs + corpo, sem <title>) de um SVG do kit para ser embutido em outra arte."""
+    import re
     with open(os.path.join(VECTOR, f"{variant}.svg"), encoding="utf-8") as fh:
         src = fh.read()
     vb = [float(v) for v in src.split('viewBox="')[1].split('"')[0].split()]
-    body = src[src.index("<defs>"):src.rindex("</svg>")]
+    abre = re.search(r"<svg\b[^>]*>", src)
+    body = src[abre.end():src.rindex("</svg>")]
+    body = re.sub(r"<title[^>]*>.*?</title>|<!--.*?-->", "", body, flags=re.S)
     return vb, body
 
 
@@ -581,25 +670,34 @@ def blur_mask(png, radius):
 # ---------------------------------------------------------------- geometria
 
 def svg_for_3d(variant):
-    """Cópia da variante com a estrela poligonal (ver generate-brand.mjs) para o importador do Blender."""
+    """Caminho da variante para o importador do Blender (a nova marca não precisa de estrela poligonal)."""
     import json
     import re
     with open(os.path.join(VECTOR, f"{variant}.svg"), encoding="utf-8") as fh:
         svg = fh.read()
-    with open(os.path.join(VECTOR, "estrela-poligono-3d.json"), encoding="utf-8") as fh:
-        star = json.load(fh)["path107"]
-    svg = re.sub(r'(<path id="estrela"[^>]*?\sd=")[^"]+(")', lambda m: m.group(1) + star + m.group(2), svg)
+    poly = os.path.join(VECTOR, "estrela-poligono-3d.json")
+    if os.path.exists(poly):
+        with open(poly, encoding="utf-8") as fh:
+            star = json.load(fh).get("path107")
+        if star:
+            svg = re.sub(r'(<path id="estrela"[^>]*?\sd=")[^"]+(")', lambda m: m.group(1) + star + m.group(2), svg)
     path = os.path.join(CACHE, f"3d-{variant}.svg")
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(svg)
     return path
 
 
-MONOGRAM_PARTS = ("path103", "path100", "path101", "path102")
-WORDMARK_PARTS = ("meu", "mais", "cabelo", "estrela")
+# Ids das peças nos SVGs da nova marca (ver scripts/generate-brand.mjs). Itens terminados em "-" são prefixos.
+MONOGRAM_PARTS = ("m-esquerdo", "m-direito", "m-direito-haste", "c", "mecha-1", "mecha-2", "estrela-superior")
+WORDMARK_PARTS = ("meu-", "cabelo-", "mais-")
+ORNAMENT_PARTS = ("filete-esquerdo", "estrela-inferior", "filete-direito")
 
 
-def import_logo(variant="logo-uma-cor-preto", height=1.0, depth=0.02, bevel=0.0015, name="logo", parts=None):
+def _parte_ok(nome, parts):
+    return any(nome.startswith(p) if p.endswith("-") else nome == p for p in parts)
+
+
+def import_logo(variant="mcm-uma-cor-preto", height=1.0, depth=0.02, bevel=0.0015, name="logo", parts=None):
     """Importa a variante em curvas do kit e escala o conjunto para a altura desejada (m).
 
     parts filtra objetos (ex.: MONOGRAM_PARTS) sem perder o registro: a escala e a origem
@@ -617,7 +715,7 @@ def import_logo(variant="logo-uma-cor-preto", height=1.0, depth=0.02, bevel=0.00
     scale = height / (hi.y - lo.y)
     if parts:
         for o in list(objs):
-            if not o.name.split(".")[0] in parts:
+            if not _parte_ok(o.name.split(".")[0], parts):
                 bpy.data.objects.remove(o)
                 objs.remove(o)
     # Cada parte vira malha isoladamente: unir curvas antes aplicaria par-ímpar entre formas
@@ -835,7 +933,7 @@ SERIF_TEXT = "'Bodoni Moda 9pt'"
 SANS = "Lato"
 
 
-def pattern(width_mm, height_mm, cell=18.0, color="#7086a2", opacity=0.12, variant="monograma-uma-cor-preto"):
+def pattern(width_mm, height_mm, cell=18.0, color="pervinca", opacity=0.12, variant="mcm-monograma-uma-cor-preto"):
     """Padrão oficial proposto: face do monograma em grade alternada (half-drop), tom sobre tom.
 
     Retorna conteúdo SVG (sem <svg> externo) para ser usado dentro de art_svg().
@@ -854,3 +952,50 @@ def pattern(width_mm, height_mm, cell=18.0, color="#7086a2", opacity=0.12, varia
             y = r * cell
             out.append(f'<svg x="{x - w / 2:.2f}" y="{y - h / 2:.2f}" width="{w:.2f}" height="{h:.2f}" viewBox="{" ".join(map(str, vb))}">{body}</svg>')
     return f'<g opacity="{opacity}">{"".join(out)}</g>'
+
+
+# ---------------------------------------------------------------- marca em 3D por universo
+
+GRUPOS_LOGO = {
+    "letra": ("m-esquerdo", "m-direito", "m-direito-haste", "meu-", "mais-"),
+    "cobre": ("c", "estrela-superior", "cabelo-", "filete-esquerdo", "estrela-inferior", "filete-direito"),
+    "mecha": ("mecha-1", "mecha-2"),
+}
+
+
+def materiais_marca(noite=False):
+    """Materiais da marca por universo, sempre a partir dos HEX da paleta.
+    azul: letras champagne metálico, C/“Cabelo” bronze, mecha nude metálico.
+    claro: letras petróleo laqueado acetinado, C bronze, mecha nude.
+    institucional: tudo em bronze (o metal comum aos dois universos)."""
+    r = 0.26 if noite else 0.2
+    bronze = brushed_metal("bronze_marca", color=P["bronze"], roughness=r, anisotropy=0.7)
+    if UNIVERSO == "claro":
+        letra = principled("petroleo_laca", P["petroleo"], roughness=0.32, coat=0.6)
+        mecha = brushed_metal("nude_marca", color=P["nude"], roughness=0.24, anisotropy=0.6)
+    elif UNIVERSO == "institucional":
+        letra = bronze
+        mecha = brushed_metal("bronze_mecha", color=P["bronzeLuz"], roughness=0.22, anisotropy=0.7)
+    else:
+        letra = brushed_metal("champagne_marca", color=P["champagne"], roughness=r, anisotropy=0.75)
+        mecha = brushed_metal("nude_marca", color=P["nude"], roughness=0.22, anisotropy=0.6)
+    return {"letra": letra, "cobre": bronze, "mecha": mecha}
+
+
+def import_logo_cores(variant="mcm-uma-cor-preto", height=1.0, depth=0.02, bevel=0.0015, name="logo", parts=None, materiais=None):
+    """Importa a marca em três objetos (letras, cobre, mecha), cada um com o material do universo.
+    `parts` limita o conjunto (ex.: MONOGRAM_PARTS). Registro e escala iguais aos de import_logo."""
+    materiais = materiais or materiais_marca()
+    objs = []
+    for grupo, prefixos in GRUPOS_LOGO.items():
+        sel = [p for p in prefixos if not parts or any((p.startswith(q) if q.endswith("-") else p == q) or (p.endswith("-") and p == q) for q in parts)]
+        if not sel:
+            continue
+        try:
+            o = import_logo(variant, height=height, depth=depth, bevel=bevel, name=f"{name}_{grupo}", parts=tuple(sel))
+        except (IndexError, RuntimeError):
+            continue
+        o.data.materials.clear()
+        o.data.materials.append(materiais[grupo])
+        objs.append(o)
+    return objs

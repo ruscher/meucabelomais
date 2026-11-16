@@ -91,7 +91,7 @@ PASTA = (230, 310)
 def cartao_frente():
     """Frente: papel pérola, logotipo completo em hot stamping prata (máscara = versão uma cor)."""
     w, h = CARTAO
-    foil = arte("cartao-frente-foil", w, h, logo("logo-uma-cor-preto", w / 2, h / 2, height=30))
+    foil = arte("cartao-frente-foil", w, h, logo("mcm-uma-cor-preto", w / 2, h / 2, height=30))
     return dict(foil=foil, sink=borrar(foil, 3))
 
 
@@ -113,7 +113,7 @@ def cartao_verso(espelhado=True):
 
 def cartao_agendamento():
     w, h = CARTAO
-    foil = arte("agenda-foil", w, h, logo("monograma-uma-cor-preto", w / 2, 9.5, height=8.5))
+    foil = arte("agenda-foil", w, h, logo("mcm-monograma-uma-cor-preto", w / 2, 9.5, height=8.5))
     conteudo = (txt(w / 2, 22.5, "Próximo encontro", 4.3, fill="carvao", anchor="middle")
                 + txt(14, 33.5, "DATA", 2.0, family=lib.SANS, fill="#3f444d", spacing=0.45, weight=400)
                 + linha(30, 33.8, 76, 33.8, cor="#6f747d", w=0.16)
@@ -126,7 +126,7 @@ def cartao_agendamento():
 def timbrado():
     w, h = A4
     m = 24
-    c = logo("assinatura-horizontal", m, 16, width=50, anchor="topleft")
+    c = logo("mcm-horizontal-uma-cor-preto", m, 16, width=50, anchor="topleft")
     c += txt(m, 66, "Carta", 8.0, fill="carvao")
     c += linha(m + 0.3, 71.5, m + 14, 71.5, cor="prata", w=0.22)
     y = 86
@@ -138,19 +138,19 @@ def timbrado():
     c += txt(m, y + 15.5, "Nome Completo", 3.3, fill="carvao")
     c += txt(m, y + 20.5, "FUNÇÃO", 1.7, family=lib.SANS, fill="#6b707a", spacing=0.4)
     c += linha(m, 276, w - m, 276, cor="prata", w=0.25)
-    c += logo("monograma-carvao", w / 2, 285, height=7)
+    c += logo("mcm-monograma-uma-cor-preto", w / 2, 285, height=7)
     return arte("timbrado", w, h, c, ppmm=12)
 
 
 def envelope_frente(cor="gelo"):
     w, h = DL
-    c = logo("assinatura-horizontal-carvao", 12, 10, width=44, anchor="topleft")
+    c = logo("mcm-horizontal-uma-cor-preto", 12, 10, width=44, anchor="topleft")
     return arte(f"envelope-frente-{cor}", w, h, c, fundo=cor, ppmm=12)
 
 
 def pasta_capa():
     w, h = PASTA
-    foil = arte("pasta-capa-foil", w, h, logo("monograma-uma-cor-preto", w / 2, h * 0.44, height=74), ppmm=10)
+    foil = arte("pasta-capa-foil", w, h, logo("mcm-monograma-uma-cor-preto", w / 2, h * 0.44, height=74), ppmm=10)
     return dict(foil=foil, sink=borrar(foil, 3))
 
 
@@ -165,7 +165,7 @@ def pasta_interna():
 
 def pasta_bolso(w=230, h=105, h_esq=85):
     """Bolso: corte inclinado, encaixe para cartão (4 cantos) e monograma pequeno em foil."""
-    foil = arte("pasta-bolso-foil", w, h, logo("monograma-uma-cor-preto", 26, h - 38, height=17), ppmm=12)
+    foil = arte("pasta-bolso-foil", w, h, logo("mcm-monograma-uma-cor-preto", 26, h - 38, height=17), ppmm=12)
     return dict(foil=foil, sink=borrar(foil, 3))
 
 
@@ -175,7 +175,7 @@ def tenda_frente(nome, frase, w, h, mono_h=13, frase_size=6.2, foil=False, sub=N
     Monograma em relevo seco (deboss) ou foil + frase em Bodoni Moda 28pt.
     """
     cy = h + h * 0.40
-    mono = logo("monograma-uma-cor-preto", w / 2, cy - mono_h * 0.15, height=mono_h)
+    mono = logo("mcm-monograma-uma-cor-preto", w / 2, cy - mono_h * 0.15, height=mono_h)
     ty = cy + mono_h / 2 + frase_size * 1.9
     art_c = txt(w / 2, ty, frase, frase_size, family=familia or lib.SERIF, fill="carvao", anchor="middle", weight=peso)
     art_c += linha(w / 2 - 5, ty + frase_size * 1.25, w / 2 + 5, ty + frase_size * 1.25, cor="prata", w=0.22)
@@ -538,10 +538,10 @@ def lacre(nome="lacre", raio=0.0135, altura=0.0026, mat=None, seed=3, x=0, y=0, 
     sub.levels = 2
     sub.render_levels = 2
     alvo_d = rm * 2 * 0.80
-    prova = lib.import_logo("monograma-uma-cor-preto", height=1.0, depth=0.01, bevel=0.0, name=nome + "_prova")
+    prova = lib.import_logo("mcm-monograma-uma-cor-preto", height=1.0, depth=0.01, bevel=0.0, name=nome + "_prova")
     ratio = max(prova.dimensions.x, prova.dimensions.y)
     bpy.data.objects.remove(prova)
-    mono = lib.import_logo("monograma-uma-cor-preto", height=alvo_d / ratio, depth=0.0007, bevel=0.00015, name=nome + "_mono")
+    mono = lib.import_logo("mcm-monograma-uma-cor-preto", height=alvo_d / ratio, depth=0.0007, bevel=0.00015, name=nome + "_mono")
     mono.location = (0, 0, altura - 0.00045 + 0.00012)
     mono.parent = base
     if mat:
