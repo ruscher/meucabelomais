@@ -146,3 +146,15 @@ export const PARES = [
 /** Nome legível de um HEX (oficial ou derivado). @param {string} hex */
 export const nomeDaCor = (hex) => Object.values(PALETA).find((t) => t.hex === hex)?.nome
   ?? Object.entries(DERIVADOS).find(([, v]) => v.hex === hex)?.[1].formula ?? hex;
+
+/** CSS dos tokens semânticos: :root = azul (referência), [data-universo] e classes .tema-* forçam um universo. */
+export const temaCss = () => {
+  const bloco = (/** @type {Record<string, string>} */ t) => Object.entries(t).filter(([k]) => k.startsWith("--")).map(([k, v]) => `${k}:${v}`).join(";");
+  const oficiais = Object.entries(PALETA).map(([k, v]) => `--mcm-${k}:${v.hex}`).join(";");
+  const deriv = Object.entries(DERIVADOS).map(([k, v]) => `--mcm-${k.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`)}:${v.hex}`).join(";");
+  return `/* Gerado de src/content/paleta.mjs — não editar. */
+:root{${oficiais};${deriv};color-scheme:dark;${bloco(TEMAS.azul)}}
+:root[data-universo="claro"],.tema-claro{color-scheme:light;${bloco(TEMAS.claro)}}
+:root[data-universo="azul"],.tema-azul{color-scheme:dark;${bloco(TEMAS.azul)}}
+`;
+};

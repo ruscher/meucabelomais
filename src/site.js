@@ -74,20 +74,43 @@ if (dialog) {
   });
 }
 
-/* Filtros do catálogo */
+/* Filtros do catálogo: universo × suporte (combinados) */
 const filterStatus = $("[data-filter-status]");
+/** @type {Record<string, string>} */
+const activeFilters = { universo: "todos", categoria: "todos" };
 $$("[data-filter]").forEach((button) => button.addEventListener("click", () => {
-  const selected = button.dataset.filter;
-  $$("[data-filter]").forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+  const kind = button.dataset.filterKind ?? "categoria";
+  activeFilters[kind] = button.dataset.filter ?? "todos";
+  $$("[data-filter]").filter((b) => (b.dataset.filterKind ?? "categoria") === kind).forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
   let visible = 0;
-  $$("[data-category]").forEach((card) => {
-    card.hidden = selected !== "todos" && card.dataset.category !== selected;
-    if (!card.hidden) visible++;
+  $$("[data-gallery]").forEach((card) => {
+    const ok = (activeFilters.universo === "todos" || card.dataset.universo === activeFilters.universo)
+      && (activeFilters.categoria === "todos" || card.dataset.category === activeFilters.categoria);
+    card.hidden = !ok;
+    if (ok) visible++;
   });
-  if (filterStatus) filterStatus.textContent = `${visible} aplicações exibidas.`;
+  if (filterStatus) filterStatus.textContent = visible + " aplicações exibidas.";
 }));
 
-/* Abas das atmosferas (padrão WAI-ARIA, setas movem o foco) */
+/* Universo visual (Claro / Azul): troca tokens via <html data-universo>, lembra a escolha. */
+const universeLive = document.createElement("p");
+universeLive.className = "sr-only";
+universeLive.setAttribute("aria-live", "polite");
+document.body.append(universeLive);
+const syncUniverse = () => {
+  const u = document.documentElement.dataset.universo;
+  $$(".universe-switch [data-set-universo]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setUniverso === u)));
+};
+$$("[data-set-universo]").forEach((button) => button.addEventListener("click", () => {
+  const u = button.dataset.setUniverso === "claro" ? "claro" : "azul";
+  document.documentElement.dataset.universo = u;
+  try { localStorage.setItem("mcm-universo", u); } catch { /* navegação privada */ }
+  syncUniverse();
+  universeLive.textContent = u === "claro" ? "Universo Feminino — Claro ativado." : "Universo Masculino — Azul ativado.";
+}));
+syncUniverse();
+
+/* Abas (padrão WAI-ARIA, setas movem o foco) */
 const tabs = $$('[role="tab"]');
 const selectTab = (/** @type {HTMLElement} */ tab) => {
   tabs.forEach((t) => {

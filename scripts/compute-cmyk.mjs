@@ -2,13 +2,13 @@
 // Ponto de partida para a gráfica — não substitui prova de cor no papel e processo reais.
 import { execFileSync } from "node:child_process";
 import { writeFile } from "node:fs/promises";
-import { CORES_APOIO, CORES_ORIGINAIS } from "../src/content/marca.mjs";
+import { DERIVADOS, PALETA } from "../src/content/paleta.mjs";
 
-const ICC = "/usr/share/color/icc/colord";
+const ICC = process.env.MCM_ICC_DIR || "/usr/share/color/icc/colord"; // perfis do pacote colord
 const profiles = { fogra39: `${ICC}/FOGRA39L_coated.icc`, fogra29: `${ICC}/FOGRA29L_uncoated.icc` };
 /** @type {Record<string, Record<string, number[]>>} */
 const result = {};
-for (const { hex } of [...CORES_ORIGINAIS, ...CORES_APOIO]) {
+for (const { hex } of [...Object.values(PALETA), ...Object.values(DERIVADOS)]) {
   result[hex] = {};
   for (const [key, profile] of Object.entries(profiles)) {
     const out = execFileSync("magick", ["-size", "1x1", `xc:${hex}`, "-profile", `${ICC}/sRGB.icc`, "-intent", "Relative", "-black-point-compensation", "-profile", profile, "-format", "%[fx:round(100*u.c)] %[fx:round(100*u.m)] %[fx:round(100*u.y)] %[fx:round(100*u.k)]", "info:"]).toString().trim();

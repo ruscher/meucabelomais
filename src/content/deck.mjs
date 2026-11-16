@@ -1,72 +1,97 @@
 // Apresentação 16:9 (1920 × 1080 px). A mesma marcação alimenta /apresentacao/ e o PDF.
-import { ATMOSFERAS, CORES_APOIO, CORES_ORIGINAIS, CRITERIOS, ENTREGAVEIS, ESSENCIA, PROJETO, PROXIMOS_PASSOS, TAGLINES } from "./marca.mjs";
-import { esc, item } from "./util.mjs";
+import { CORES, ENTREGAVEIS, ESSENCIA, INSTITUCIONAL, PROJETO, PROXIMOS_PASSOS, SIMBOLO, UNIVERSOS } from "./marca.mjs";
+import { DERIVADOS, PALETA } from "./paleta.mjs";
+import { UNIVERSO_ROTULO, escolher, esc, item, universo } from "./util.mjs";
 
 /** @typedef {import("./util.mjs").Ctx} Ctx */
+/** @typedef {import("./util.mjs").Mockup} Mockup */
 /** @typedef {{ titulo: string, html: string, cls?: string, thumb?: string }} Slide */
-
-const pic = (/** @type {Ctx} */ ctx, /** @type {string} */ slug, cls = "bg") => ctx.sizes[slug]
-  ? `<img class="${cls}" src="/mockups/${slug}-1600.webp" alt="${esc(item(ctx, slug)?.alt ?? "")}" width="${ctx.sizes[slug][0]}" height="${ctx.sizes[slug][1]}" decoding="async">`
-  : `<div class="${cls} missing" role="img" aria-label="Imagem em produção"></div>`;
-const cap = (/** @type {Ctx} */ ctx, /** @type {string} */ slug) => `<p class="s-cap">${esc(item(ctx, slug)?.titulo ?? "")} · simulação conceitual</p>`;
-const foot = (/** @type {string} */ label) => `<footer class="s-foot"><span>Meu Cabelo Mais · proposta de identidade</span><span>${label}</span></footer>`;
 
 /** @param {Ctx} ctx @returns {Slide[]} */
 export function slides(ctx) {
+  const pic = (/** @type {string|undefined} */ slug, cls = "bg") => slug && ctx.sizes[slug]
+    ? `<img class="${cls}" src="/mockups/${slug}-1600.webp" alt="${esc(item(ctx, slug)?.alt ?? "")}" width="${ctx.sizes[slug][0]}" height="${ctx.sizes[slug][1]}" decoding="async">`
+    : `<div class="${cls} missing" role="img" aria-label="Imagem em produção"></div>`;
+  const cap = (/** @type {string|undefined} */ slug) => slug && item(ctx, slug) ? `<p class="s-cap">${esc(/** @type {Mockup} */ (item(ctx, slug)).titulo)} · ${UNIVERSO_ROTULO[universo(/** @type {Mockup} */ (item(ctx, slug)))]} · simulação conceitual</p>` : "";
+  const foot = (/** @type {number} */ n) => `<footer class="s-foot"><span>MeuCabeloMais · nova identidade</span><span>${String(n).padStart(2, "0")}</span></footer>`;
+  /** Primeiro mockup disponível por universo/categoria (com fallback para qualquer categoria do universo). */
+  const um = (/** @type {import("./util.mjs").Universo} */ u, /** @type {string|undefined} */ categoria, preferir = /** @type {string[]} */ ([]), excluir = /** @type {string[]} */ ([])) =>
+    (escolher(ctx, { universo: u, categoria, preferir, excluir })[0] ?? escolher(ctx, { universo: u, excluir })[0])?.slug;
+  const usados = /** @type {string[]} */ ([]);
+  const pega = (/** @type {import("./util.mjs").Universo} */ u, /** @type {string|undefined} */ categoria, preferir = /** @type {string[]} */ ([])) => { const s = um(u, categoria, preferir, usados); if (s) usados.push(s); return s; };
+
+  const fachadaC = pega("feminino-claro", "arquitetura", ["fachada"]);
+  const fachadaA = pega("masculino-azul", "arquitetura", ["fachada", "letreiro"]);
+  const recepC = pega("feminino-claro", "arquitetura");
+  const recepA = pega("masculino-azul", "arquitetura");
+  const papC = pega("feminino-claro", "papelaria");
+  const papA = pega("masculino-azul", "papelaria");
+  const vest = pega("institucional", "vestuario") ?? pega("masculino-azul", "vestuario") ?? pega("feminino-claro", "vestuario");
+  const embC = pega("feminino-claro", "embalagens");
+  const embA = pega("masculino-azul", "embalagens");
+  const digi = pega("feminino-claro", "digital") ?? pega("masculino-azul", "digital");
+  const digi2 = pega("masculino-azul", "digital") ?? pega("institucional", "digital");
+  const landD = pega("institucional", "digital") ?? pega("masculino-azul", "digital");
+  const final = pega("masculino-azul", "arquitetura") ?? fachadaA;
+
+  /** Slide de imagem cheia com título. */
+  const cheio = (/** @type {string} */ titulo, /** @type {string|undefined} */ slug, /** @type {string} */ eyebrow, /** @type {string} */ texto, n = 0) =>
+    ({ titulo, cls: "s-full", thumb: slug, html: `${pic(slug)}<div class="shade"></div><div class="s-over"><p class="s-eyebrow">${eyebrow}</p><h2 class="s-h2">${titulo}</h2><p class="s-lead">${texto}</p></div>${cap(slug)}${n ? "" : ""}` });
+
   /** @type {Slide[]} */
   const list = [
-    { titulo: "Capa", cls: "s-cover", thumb: "25-letreiro-aco-escovado", html: `<div class="cover-panel"><img class="cover-mark" src="/brand/assinatura-horizontal-fundo-escuro.svg" alt="Meu Cabelo Mais"><div><p class="s-eyebrow">Proposta de identidade · ${PROJETO.data}</p><h2 class="s-h1">Do símbolo<br>ao mundo.</h2></div></div><div class="cover-image">${pic(ctx, "25-letreiro-aco-escovado")}</div>${cap(ctx, "25-letreiro-aco-escovado")}` },
+    { titulo: "A nova era de MeuCabeloMais", cls: "s-azul s-cover", thumb: fachadaA, html: `<div class="cover-left"><img class="cover-mark" src="/brand/mcm-masculino-azul-metalico.svg" alt="MeuCabeloMais"><div><p class="s-eyebrow">Nova identidade · ${PROJETO.data}</p><h1 class="s-h1">A nova era de<br>MeuCabeloMais.</h1></div></div><div class="cover-right">${pic(fachadaA)}</div>${cap(fachadaA)}` },
 
-    { titulo: "A visão", cls: "s-paper", html: `<div class="s-grid two"><div><p class="s-eyebrow">A visão</p><h2 class="s-h1">Uma marca para se reconhecer.</h2></div>
-      <div class="s-stack"><p class="s-lead">Uma marca brasileira de beleza e cuidado capilar que traduz sofisticação em uma experiência humana, clara e coerente.</p><p class="s-note">Posicionamento proposto. O modelo de operação, o público e os diferenciais serão confirmados no discovery.</p></div></div>${foot("02")}` },
+    { titulo: "Problema e oportunidade", cls: "s-claro", html: `<div class="s-grid two"><div><p class="s-eyebrow">Por que evoluir</p><h2 class="s-h2">Uma marca nova pede um sistema à altura.</h2></div>
+      <div class="s-stack"><p class="s-lead">A nova arte chegou como imagem. Para virar marca, ela precisa de vetor real, cores exatas, regras e aplicações — e de espaço para dois públicos sem dividir a empresa em duas.</p>
+      <ul class="s-list"><li>Uma referência PNG → um kit vetorial completo</li><li>Seis cores oficiais → um sistema de tokens</li><li>Duas atmosferas → uma única marca</li></ul></div></div>${foot(2)}` },
 
-    { titulo: "O Mais", cls: "s-split", html: `<div class="s-half"><img class="bg" src="/images/editorial-cachos-1200.webp" alt="Retrato de perfil em luz natural" width="1122" height="1402"></div>
-      <div class="s-half s-pad s-dark"><p class="s-eyebrow">O nome</p><p class="s-quote">${ESSENCIA.frase}</p>
-      <dl class="s-name">${ESSENCIA.nome.map(([w, t]) => `<div><dt>${w}</dt><dd>${t}</dd></div>`).join("")}</dl>
-      <p class="s-note">Retrato de referência gerado por IA, para estudo de luz.</p></div>` },
+    { titulo: "Da referência ao vetor", cls: "s-claro", html: `<div class="s-grid wide"><img class="s-figure" src="/images/auditoria/nova-logo-comparacao.webp" alt="Referência, vetor, sobreposição e diferenças" width="2030" height="1500">
+      <div class="s-stack"><p class="s-eyebrow">Reconstrução vetorial</p><h2 class="s-h2">94% de coincidência com a referência.</h2><p class="s-lead">Curvas Bézier reais, sem imagem embutida e sem fonte. O mesmo desenho em três motores de renderização.</p><p class="s-note">Fiel, não literal: refinamentos óticos declarados e sujeitos à sua aprovação.</p></div></div>${foot(3)}` },
 
-    { titulo: "O símbolo", cls: "s-paper", html: `<div class="s-grid two center"><img class="s-logo" src="/brand/monograma-principal.svg" alt="Monograma Meu Cabelo Mais">
-      <div class="s-stack"><p class="s-eyebrow">O símbolo</p><h2 class="s-h1">Um M didone atravessado por um C em crescente.</h2><p class="s-lead">Desenho original preservado sem alteração. O relevo em quatro camadas dá ao monograma o brilho de metal escovado.</p></div></div>${foot("04")}` },
+    { titulo: "O monograma e a mecha", cls: "s-azul", html: `<div class="s-grid two center"><img class="s-logo" src="/brand/mcm-monograma-masculino-azul-metalico.svg" alt="Monograma MCM metálico">
+      <div class="s-stack"><p class="s-eyebrow">O símbolo</p><h2 class="s-h2">M · C · M, atravessados por um fio.</h2>${SIMBOLO.slice(0, 3).map(([t, d]) => `<p class="s-body"><strong>${t}.</strong> ${d}</p>`).join("")}<p class="s-note">Leitura criativa proposta, não fato histórico.</p></div></div>${foot(4)}` },
 
-    { titulo: "Claro e escuro", cls: "s-duo", html: `<div class="s-half s-center s-paper-bg"><img class="s-logo-md" src="/brand/logo-principal.svg" alt="Assinatura em cores originais"></div>
-      <div class="s-half s-center s-dark"><img class="s-logo-md" src="/brand/logo-fundo-escuro.svg" alt="Assinatura para fundo escuro"></div>
-      <p class="s-cap light">Assinatura principal · wordmark convertido em curvas e conferido pixel a pixel com o master</p>` },
+    { titulo: "Princípios visuais", cls: "s-claro", html: `<p class="s-eyebrow">Princípios</p><h2 class="s-h2">Um vetor. Duas luzes. Nenhuma promessa vazia.</h2>
+      <div class="s-cards">${[["Mesmo símbolo", "Geometria idêntica em todas as versões."], ["Cor por contexto", "Universo muda cor e material, nunca a forma."], ["Bronze em comum", "O metal que une os dois universos."], ["Honestidade", "Simulações rotuladas; nada inventado."]].map(([a, b], i) => `<div><span>0${i + 1}</span><strong>${a}</strong><p>${b}</p></div>`).join("")}</div>${foot(5)}` },
 
-    { titulo: "Paleta", cls: "s-paper", html: `<div class="s-head"><p class="s-eyebrow">Cor</p><h2 class="s-h2">Frieza mineral, calor de papel.</h2></div>
-      <div class="s-palette">${CORES_APOIO.map((c) => `<div style="--c:${c.hex};--t:${c.texto}"><strong>${c.nome}</strong><span>${c.hex}</span></div>`).join("")}</div>
-      <div class="s-palette mini">${CORES_ORIGINAIS.map((c) => `<div style="--c:${c.hex}" title="${c.nome}"></div>`).join("")}<span>Cores do master</span></div>${foot("06")}` },
+    { titulo: "A paleta oficial", cls: "s-claro", html: `<p class="s-eyebrow">Paleta oficial</p><h2 class="s-h2">Seis cores. Grafia exata.</h2>
+      <div class="s-palette">${CORES.map((c) => `<div style="background:${c.hex};color:${c.texto}"><strong>${c.nome}</strong><span>${c.hex}</span></div>`).join("")}</div>${foot(6)}` },
 
-    { titulo: "Tipografia", cls: "s-dark", html: `<div class="s-grid two"><div><p class="s-eyebrow">Tipografia</p><p class="s-type">Aa <em>Mais</em></p><p class="s-lead">Bodoni Moda para títulos. Lato para texto e interface. GFS Didot reservada ao wordmark.</p></div>
-      <div class="s-stack s-type-list"><p class="t1">Há beleza no que muda</p><p class="t2">e no que permanece.</p><p class="t3">CUIDADO · PRESENÇA · ESCOLHA</p><p class="t4">Textos claros, frases curtas e muito respiro.</p></div></div>${foot("07")}` },
+    { titulo: "Feminino — Claro", cls: "s-claro s-split", thumb: papC, html: `<div class="s-half s-pad"><p class="s-eyebrow">Universo 1</p><h2 class="s-h2">Feminino — Claro</h2><img class="s-sig" src="/brand/mcm-feminino-claro.svg" alt="Assinatura clara"><p class="s-body">${UNIVERSOS[0].resumo}</p><div class="s-chips">${UNIVERSOS[0].cores.map((c) => `<span style="background:${c}"></span>`).join("")}</div></div><div class="s-half">${pic(papC)}</div>${cap(papC)}` },
 
-    { titulo: "Três atmosferas", cls: "s-paper", html: `<div class="s-head"><p class="s-eyebrow">Três atmosferas · um único logotipo</p><h2 class="s-h2">Escolha o clima, não a marca.</h2></div>
-      <div class="s-routes">${ATMOSFERAS.map((a) => `<article>${pic(ctx, a.imagem, "r-img")}<div class="r-sw">${a.cores.map((c) => `<i style="--c:${c}"></i>`).join("")}</div><h3>${a.nome}</h3><p>${a.resumo}</p><span class="tag ${a.status === "Recomendada" ? "rec" : ""}">${a.status}</span></article>`).join("")}</div>${foot("08")}` },
+    { titulo: "Masculino — Azul", cls: "s-azul s-split", thumb: papA, html: `<div class="s-half">${pic(papA)}</div><div class="s-half s-pad"><p class="s-eyebrow">Universo 2</p><h2 class="s-h2">Masculino — Azul</h2><img class="s-sig" src="/brand/mcm-masculino-azul.svg" alt="Assinatura azul"><p class="s-body">${UNIVERSOS[1].resumo}</p><div class="s-chips">${UNIVERSOS[1].cores.map((c) => `<span style="background:${c}"></span>`).join("")}</div></div>${cap(papA)}` },
 
-    { titulo: "Recomendação", cls: "s-dark", html: `<div class="s-grid two"><div><p class="s-eyebrow">Recomendação</p><h2 class="s-h1">Editorial Silver.</h2><p class="s-lead">É a atmosfera mais fiel às cores do master e a que melhor se reproduz em metal, papel, bordado e tela.</p></div>
-      <table class="s-table"><thead><tr><th></th>${ATMOSFERAS.map((a) => `<th>${a.nome}</th>`).join("")}</tr></thead><tbody>${Object.entries(CRITERIOS).map(([k, v]) => `<tr><th>${v}</th>${ATMOSFERAS.map((a) => `<td>${"●".repeat(a.notas[/** @type {keyof typeof a.notas} */ (k)])}<span class="off">${"●".repeat(5 - a.notas[/** @type {keyof typeof a.notas} */ (k)])}</span></td>`).join("")}</tr>`).join("")}</tbody></table></div>
-      <p class="s-note abs">Notas comparativas da direção criativa — não substituem teste com público.</p>${foot("09")}` },
+    { titulo: "As duas versões lado a lado", cls: "s-duo", html: `<div class="s-duo-half" style="background:${DERIVADOS.marfim.hex}"><img src="/brand/mcm-feminino-claro.svg" alt="Versão clara"><p>Feminino — Claro</p></div><div class="s-duo-half" style="background:${PALETA.petroleo.hex};color:${PALETA.champagne.hex}"><img src="/brand/mcm-masculino-azul.svg" alt="Versão azul"><p>Masculino — Azul</p></div><p class="s-duo-note">Mesmo vetor, mesmas proporções. Muda a luz.</p>` },
 
-    { titulo: "Fachada", cls: "s-full", thumb: "01-fachada-diurna", html: `${pic(ctx, "01-fachada-diurna")}<div class="shade strong"></div><div class="s-copy bottom-left"><p class="s-eyebrow">Presença na rua</p><h2 class="s-h2">A primeira impressão, em aço escovado.</h2></div>${cap(ctx, "01-fachada-diurna")}` },
-    { titulo: "Letreiro noturno", cls: "s-full", thumb: "02-letreiro-noturno", html: `${pic(ctx, "02-letreiro-noturno", "bg pos-bottom")}<div class="s-copy top-right"><p class="s-eyebrow">À noite</p><h2 class="s-h2">Luz que desenha o nome.</h2></div>${cap(ctx, "02-letreiro-noturno")}` },
-    { titulo: "Recepção", cls: "s-full", thumb: "03-recepcao-principal", html: `${pic(ctx, "03-recepcao-principal")}<div class="shade strong"></div><div class="s-copy bottom-left"><p class="s-eyebrow">Recepção</p><h2 class="s-h2">O símbolo recebe.</h2></div>${cap(ctx, "03-recepcao-principal")}` },
-    { titulo: "Experiência física", cls: "s-trio", thumb: "07-sinalizacao-interna", html: `${["04-balcao-recepcao", "07-sinalizacao-interna", "06-vidro-jateado"].map((s) => `<figure>${pic(ctx, s, "t-img")}<figcaption>${esc(item(ctx, s)?.titulo ?? "")}</figcaption></figure>`).join("")}<div class="s-copy over"><p class="s-eyebrow">Ambiente</p><h2 class="s-h3">Detalhes que orientam e acolhem.</h2></div>` },
-    { titulo: "Papelaria", cls: "s-full", thumb: "27-conjunto-papelaria", html: `${pic(ctx, "27-conjunto-papelaria")}<div class="shade soft"></div><div class="s-copy top-right"><p class="s-eyebrow">Papelaria</p><h2 class="s-h2">Um sistema, do cartão à pasta.</h2></div>${cap(ctx, "27-conjunto-papelaria")}` },
-    { titulo: "Acabamentos", cls: "s-split", thumb: "08-cartao-de-visita", html: `<div class="s-half wide">${pic(ctx, "08-cartao-de-visita")}</div><div class="s-half s-pad s-paper-bg"><p class="s-eyebrow">Acabamentos</p><h2 class="s-h3">Hot stamping prata, relevo seco e papel algodão.</h2><p class="s-lead">Acabamentos táteis comunicam cuidado antes de qualquer palavra.</p>${pic(ctx, "12-cartao-agradecimento", "inset")}</div>` },
-    { titulo: "Embalagem", cls: "s-full", thumb: "28-kit-presente-aberto", html: `${pic(ctx, "28-kit-presente-aberto")}<div class="s-copy top-left dark-text"><p class="s-eyebrow">Embalagem</p><h2 class="s-h2">Abrir também é experiência.</h2></div>${cap(ctx, "28-kit-presente-aberto")}` },
-    { titulo: "Linha de embalagens", cls: "s-trio", thumb: "14-sacola-premium", html: `${["14-sacola-premium", "16-frasco-cosmetico", "29-fita-personalizada"].map((s) => `<figure>${pic(ctx, s, "t-img")}<figcaption>${esc(item(ctx, s)?.titulo ?? "")}</figcaption></figure>`).join("")}<p class="s-note abs light">Sem produto, fórmula ou alegação definidos.</p>` },
-    { titulo: "Vestuário e textura", cls: "s-split", thumb: "30-bordado-macro", html: `<div class="s-half wide">${pic(ctx, "30-bordado-macro")}</div><div class="s-half s-pad s-dark"><p class="s-eyebrow">Vestuário</p><h2 class="s-h3">Bordado tom sobre tom, discreto como uma assinatura.</h2>${pic(ctx, "19-uniforme", "inset tall pos-garment")}</div>` },
-    { titulo: "Campanha", cls: "s-campaign", thumb: "24-story-vertical", html: `<div class="s-copy left-center"><p class="s-eyebrow">Campanha e redes</p><h2 class="s-h2">Uma imagem, uma frase, muito respiro.</h2><p class="s-lead">${TAGLINES[0]}</p></div><div class="phones">${pic(ctx, "23-post-instagram", "p1")}${pic(ctx, "24-story-vertical", "p2")}</div>` },
-    { titulo: "Digital no desktop", cls: "s-split", thumb: "22-notebook-landing", html: `<div class="s-half s-pad s-paper-bg"><p class="s-eyebrow">Presença digital</p><h2 class="s-h3">O showroom, como você o vê agora.</h2><p class="s-lead">Capturas reais da página construída neste projeto, em notebook e smartphone.</p></div><div class="s-half wide">${pic(ctx, "22-notebook-landing")}</div>` },
-    { titulo: "Digital no smartphone", cls: "s-split", thumb: "21-smartphone-landing", html: `<div class="s-half s-pad s-mist"><p class="s-eyebrow">No bolso</p><h2 class="s-h3">Leitura confortável, navegação clara, foco visível.</h2><p class="s-lead">Desenhado primeiro para telas pequenas, com contraste AA e movimento opcional.</p></div><div class="s-half wide">${pic(ctx, "21-smartphone-landing")}</div>` },
-    { titulo: "Galeria", cls: "s-paper s-gallery", html: `<div class="s-head"><p class="s-eyebrow">Mais aplicações</p><h2 class="s-h3">${ctx.manifest.itens.length} simulações no catálogo completo.</h2></div><div class="mosaic">${["05-mesa-de-boas-vindas", "10-envelope", "15-caixa-rigida", "17-etiqueta-adesivo", "18-necessaire", "20-cracha", "26-placa-de-porta", "11-pasta-institucional"].map((s) => pic(ctx, s, "m-img")).join("")}</div>${foot("22")}` },
-    { titulo: "Consistência", cls: "s-paper", html: `<div class="s-grid two"><div><p class="s-eyebrow">Manual de marca</p><h2 class="s-h2">Regras que protegem a assinatura.</h2><p class="s-lead">Grade de módulo x, área de proteção de 1x, reduções testadas, contraste verificado e usos incorretos ilustrados.</p></div>
-      <img class="s-diagram" src="/brand/diagramas/protecao.webp" alt="Área de proteção da assinatura" width="2000" height="2000"></div>${foot("23")}` },
-    { titulo: "Entregáveis", cls: "s-dark", html: `<div class="s-head"><p class="s-eyebrow">O que você recebe</p><h2 class="s-h2">Arquivos prontos para avaliar e orçar.</h2></div>
-      <div class="s-cards">${ENTREGAVEIS.map(([t, d]) => `<div><h3>${t}</h3><p>${d}</p></div>`).join("")}</div><p class="s-note abs light">Artes-finais de produção são fechadas peça a peça, após medidas e provas aprovadas.</p>${foot("24")}` },
-    { titulo: "Decisões", cls: "s-paper", html: `<div class="s-grid two"><div><p class="s-eyebrow">Para decidir</p><h2 class="s-h1">Quatro decisões simples.</h2></div>
-      <ol class="s-list">${[["Aprovar a direção visual", "Editorial Silver ou outra atmosfera."], ["Escolher variantes", "Assinatura horizontal, padrão e tagline."], ["Validar o briefing", "Operação, público e diferenciais."], ["Informar dados reais", "Contatos, equipe, endereço e medidas."]].map(([a, b]) => `<li><strong>${a}</strong><span>${b}</span></li>`).join("")}</ol></div>${foot("25")}` },
-    { titulo: "Próximos passos", cls: "s-mist", html: `<div class="s-head"><p class="s-eyebrow">Implantação</p><h2 class="s-h2">Da aprovação à produção.</h2></div><ol class="s-timeline">${PROXIMOS_PASSOS.map(([a, b]) => `<li><strong>${a}</strong><span>${b}</span></li>`).join("")}</ol>${foot("26")}` },
-    { titulo: "Encerramento", cls: "s-dark s-pattern", html: `<div class="s-copy center"><img class="s-logo-close" src="/brand/monograma-perola.svg" alt="Monograma Meu Cabelo Mais"><p class="s-lead">Agradecemos a atenção.</p><p class="s-note light">Todas as aplicações são simulações conceituais, sujeitas à aprovação e à validação técnica.</p></div>` }
+    { titulo: "Institucional e acabamentos", cls: "s-claro", html: `<div class="s-grid two center"><div class="s-plates"><div style="background:${PALETA.champagne.hex}"><img src="/brand/mcm-institucional.svg" alt="Institucional sobre champagne"></div><div style="background:${PALETA.petroleo.hex}"><img src="/brand/mcm-institucional.svg" alt="Institucional sobre petróleo"></div><div style="background:#fff"><img src="/brand/mcm-uma-cor-preto.svg" alt="Uma cor"></div><div style="background:${PALETA.petroleo.hex}"><img src="/brand/mcm-masculino-azul-metalico.svg" alt="Metálico"></div></div>
+      <div class="s-stack"><p class="s-eyebrow">Sistema de formas</p><h2 class="s-h2">Bronze institucional, metálico editorial, uma cor para produção.</h2><p class="s-body">${INSTITUCIONAL.resumo}</p><p class="s-note">Tipografia de apoio: Bodoni Moda (títulos) e Lato (texto), ambas OFL.</p></div></div>${foot(10)}` },
+
+    cheio("Fachada — Claro", fachadaC, "Arquitetura · Feminino — Claro", "Letras em relevo sobre fachada clara, com luz natural."),
+    cheio("Fachada — Azul", fachadaA === final ? fachadaA : fachadaA, "Arquitetura · Masculino — Azul", "Bronze e champagne sobre azul-petróleo."),
+    cheio("Recepção — Claro", recepC, "Ambiente · Feminino — Claro", "Madeira clara, pedra e a marca em relevo."),
+    cheio("Recepção — Azul", recepA, "Ambiente · Masculino — Azul", "Parede petróleo, metal bronze, luz indireta."),
+    cheio("Papelaria — Claro", papC === undefined ? undefined : pega("feminino-claro", "papelaria") ?? papC, "Papelaria · Feminino — Claro", "Papel marfim, hot stamping bronze."),
+    cheio("Papelaria — Azul", pega("masculino-azul", "papelaria") ?? papA, "Papelaria · Masculino — Azul", "Cartão petróleo, foil champagne."),
+    cheio("Uniformes e acessórios", vest, "Vestuário e objetos", "Bordado do monograma, crachá e acessórios."),
+    { titulo: "Embalagens conceituais", cls: "s-claro s-two-pics", thumb: embC, html: `<div>${pic(embC, "inset")}${cap(embC)}</div><div>${pic(embA, "inset")}${cap(embA)}</div><div class="s-over-top"><p class="s-eyebrow">Embalagens · conceito, sem claims</p><h2 class="s-h3">Uma linha clara, uma linha azul.</h2></div>` },
+    cheio("Digital e redes sociais", digi, "Digital", "Posts, stories e avatar com o símbolo reduzido."),
+    cheio("Landing page — desktop", landD, "Landing conceitual", "Hero dividido em dois universos; a escolha é do visitante."),
+    cheio("Landing page — mobile", digi2, "Landing conceitual · mobile", "Mobile-first, contraste AA, movimento reduzido respeitado."),
+
+    { titulo: "Manual e governança", cls: "s-claro", html: `<div class="s-grid two center"><img class="s-figure" src="/brand/diagramas/protecao.webp" alt="Área de proteção" width="2000" height="1400">
+      <div class="s-stack"><p class="s-eyebrow">Manual de marca</p><h2 class="s-h2">Regras claras para usar sem medo de errar.</h2><ul class="s-list"><li>Área de proteção de 1 X</li><li>Tamanhos mínimos testados</li><li>Contraste WCAG calculado</li><li>Usos incorretos e produção gráfica</li></ul></div></div>${foot(22)}` },
+
+    { titulo: "Kit vetorial e entregáveis", cls: "s-azul", html: `<p class="s-eyebrow">Entregáveis</p><h2 class="s-h2">Tudo pronto para avaliar e orçar.</h2>
+      <div class="s-cards">${ENTREGAVEIS.slice(0, 4).map(([t, d]) => `<div><strong>${t}</strong><p>${d}</p></div>`).join("")}</div>${foot(23)}` },
+
+    { titulo: "Decisões para a cliente", cls: "s-claro", html: `<div class="s-grid two"><div><p class="s-eyebrow">Para aprovar</p><h2 class="s-h2">O que precisamos de você.</h2></div>
+      <ul class="s-list">${["A reconstrução vetorial representa a nova marca", "Versão Feminino — Claro (ou tom sobre tom)", "Versão Masculino — Azul", "Assinatura institucional em bronze", "Grafia: MeuCabeloMais / Meu Cabelo Mais", "Segmento, oferta e dados reais de contato"].map((t) => `<li>${t}</li>`).join("")}</ul></div>${foot(24)}` },
+
+    { titulo: "Próximas etapas", cls: "s-claro", html: `<p class="s-eyebrow">Próximas etapas</p><h2 class="s-h2">Da aprovação à produção.</h2>
+      <ol class="s-steps">${PROXIMOS_PASSOS.map(([a, b]) => `<li><strong>${a}</strong><span>${b}</span></li>`).join("")}</ol>${foot(25)}` },
+
+    { titulo: "Encerramento", cls: "s-full s-end", thumb: final, html: `${pic(final)}<div class="shade strong"></div><div class="s-over center"><img class="s-end-mark" src="/brand/mcm-masculino-azul-metalico.svg" alt="MeuCabeloMais"><p class="s-quote">${ESSENCIA.frase}</p></div>${cap(final)}` }
   ];
   return list;
 }
