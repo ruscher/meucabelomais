@@ -1,10 +1,10 @@
 // Peças gráficas digitais (redes sociais, e-mail, Open Graph) compostas em HTML com os vetores,
 // fontes OFL e imagens do projeto, capturadas em PNG pelo Chromium.
 // Uso: node scripts/render-pieces.mjs <post|story|carrossel|email|og> <saida.png>
+import { launch } from "./lib/browser.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { chromium } from "@playwright/test";
 
 const root = process.cwd();
 const [piece, output] = process.argv.slice(2);
@@ -106,7 +106,7 @@ if (!spec) throw new Error(`Peça desconhecida: ${piece}`);
 const file = join(root, "assets/renders/.cache", `peca-${piece}.html`);
 await mkdir(dirname(file), { recursive: true });
 await writeFile(file, `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>${base}:root{--w:${spec.w}px;--h:${spec.h}px}</style></head><body>${spec.html}</body></html>`);
-const browser = await chromium.launch();
+const browser = await launch();
 const page = await browser.newPage({ viewport: { width: spec.w, height: spec.h }, deviceScaleFactor: piece === "og" ? 1 : piece === "carrossel" ? 1 : 2 });
 await page.goto(pathToFileURL(file).href, { waitUntil: "networkidle" });
 await page.evaluate(() => document.fonts.ready);

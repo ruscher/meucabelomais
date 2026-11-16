@@ -1,11 +1,11 @@
 // Medição local de desempenho (Chromium/Playwright): LCP, CLS e bytes transferidos por rota.
 // Rede local, sem throttling: os números indicam peso e estabilidade, não experiência em 4G real.
+import { launch } from "./lib/browser.mjs";
 import { join } from "node:path";
-import { chromium } from "@playwright/test";
 import { serve } from "./lib/serve.mjs";
 
 const { base, close } = await serve(join(process.cwd(), "dist"));
-const browser = await chromium.launch();
+const browser = await launch();
 for (const [label, viewport] of /** @type {[string, {width:number,height:number}][]} */ ([["móvel 390×844", { width: 390, height: 844 }], ["desktop 1440×900", { width: 1440, height: 900 }]])) {
   for (const route of ["/", "/aplicacoes/", "/manual/", "/apresentacao/"]) {
     const page = await browser.newPage({ viewport });

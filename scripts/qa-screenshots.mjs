@@ -1,8 +1,8 @@
 // QA visual: captura todas as rotas em 6 viewports e verifica erros de console, recursos 404,
 // imagens quebradas e rolagem horizontal. Saída: assets/screenshots/qa/ (não versionada).
+import { launch } from "./lib/browser.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { chromium } from "@playwright/test";
 import { serve } from "./lib/serve.mjs";
 
 const root = process.cwd();
@@ -12,7 +12,7 @@ const { base, close } = await serve(join(root, "dist"));
 const routes = ["/", "/aplicacoes/", "/manual/", "/apresentacao/", "/decisoes/", "/landing-conceito/"];
 const viewports = [[360, 800], [390, 844], [768, 1024], [1366, 768], [1440, 900], [1920, 1080]];
 const only = process.argv[2];
-const browser = await chromium.launch();
+const browser = await launch();
 const report = [];
 for (const [width, height] of viewports) {
   const context = await browser.newContext({ viewport: { width, height }, reducedMotion: "reduce" });
