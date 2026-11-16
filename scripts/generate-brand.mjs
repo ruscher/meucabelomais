@@ -173,7 +173,7 @@ const papeis = ["letra", "cobre", "mecha1", "mecha2", "estrela", "filete"];
 const classe = Object.fromEntries(papeis.map((p) => [p, `var(--mcm-${p})`]));
 const estilo = `<style>
   /* Troque as cores aqui (ou sobrescreva as variáveis no CSS do site). Padrão: universo masculino azul. */
-  svg { ${papeis.map((p) => `--mcm-${p}: ${ESQUEMAS["masculino-azul"].cores[p]};`).join(" ")} }
+  svg { ${papeis.map((p) => `--mcm-${p}: ${/** @type {Record<string, string>} */ (ESQUEMAS["masculino-azul"].cores)[p]};`).join(" ")} }
 </style>`;
 const camada = (/** @type {string} */ id, /** @type {string} */ rotulo, /** @type {string} */ c) => `<g id="camada-${id}" inkscape:groupmode="layer" inkscape:label="${rotulo}">${c}</g>`;
 const ed = (/** @type {Peca[]} */ pecas) => pecas.map((p) => `<path id="${p.id}" class="${p.papel}" style="fill:${classe[p.papel]}" d="${p.d}"/>`).join("");
@@ -192,8 +192,8 @@ saidas.push(["mcm-master-editavel", "Master editável", editavel]);
 // Ícones de aplicativo: símbolo reduzido em quadrado com margem ótica.
 const lado = Math.max(caixa.monograma.width, caixa.monograma.height) * 1.36;
 const icVb = [caixa.monograma.x + caixa.monograma.width / 2 - lado / 2, caixa.monograma.y + caixa.monograma.height / 2 - lado / 2, lado, lado].map(r3);
-for (const [chave, esq] of [["masculino-azul", ESQUEMAS["masculino-azul"]], ["feminino-claro", ESQUEMAS["feminino-claro"]]]) {
-  const e = /** @type {typeof ESQUEMAS[string]} */ (esq);
+for (const chave of /** @type {const} */ (["masculino-azul", "feminino-claro"])) {
+  const e = ESQUEMAS[chave];
   add(`mcm-icone-${chave}`, `Ícone MCM — ${e.nome}`, icVb, arte(e.cores, { estrela: false, wordmark: false, ornamento: false }), { fundo: e.fundo });
 }
 

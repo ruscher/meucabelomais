@@ -121,7 +121,7 @@ export function manualPages(ctx) {
     { id: "institucional", titulo: "Assinatura institucional e convivência", status: "pendente", html: `
       <div class="cols-2">${plate("/brand/mcm-institucional.svg", "Institucional sobre champagne", "Sobre champagne", PALETA.champagne.hex)}${plate("/brand/mcm-institucional.svg", "Institucional sobre petróleo", "Sobre petróleo", PALETA.petroleo.hex)}</div>
       <p class="lead">${INSTITUCIONAL.resumo}</p>
-      ${spec(INSTITUCIONAL.regras)}` },
+      ${spec(/** @type {[string, string][]} */ (INSTITUCIONAL.regras))}` },
 
     { id: "monocromia", titulo: "Monocromia, alto contraste e negativo", status: "conceito", html: `
       <div class="cols-4">${plate("/brand/mcm-uma-cor-preto.svg", "Uma cor preta", "Preto", "#FFFFFF")}${plate("/brand/mcm-uma-cor-branco.svg", "Uma cor branca", "Branco (negativo)", "#000000")}${plate("/brand/mcm-uma-cor-petroleo.svg", "Uma cor petróleo", "Petróleo", PALETA.champagne.hex)}${plate("/brand/mcm-uma-cor-champagne.svg", "Uma cor champagne", "Champagne", PALETA.petroleo.hex)}</div>

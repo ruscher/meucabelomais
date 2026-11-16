@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { aplicacoes, apresentacao, decisoes, landing, landingConceito, manual } from "../src/pages.mjs";
 import { manualPages } from "../src/content/manual.mjs";
 import { slides } from "../src/content/deck.mjs";
-import { PROJETO } from "../src/content/marca.mjs";
+import { PROJETO, STATUS } from "../src/content/marca.mjs";
 import { temaCss } from "../src/content/paleta.mjs";
 
 const root = process.cwd();
@@ -63,7 +63,7 @@ const pages = manualPages(printCtx);
 await write("manual/impressao/index.html", `${printHead("Manual de marca — Meu Cabelo Mais", "")}<body class="print-manual">${pages.map((p, i) => `
 <section class="sheet ${p.tema === "capa" ? "capa" : p.tema ? `tema-${p.tema}` : ""}" id="${p.id}">
   ${p.tema === "capa" ? "" : `<header class="sheet-head"><span>Meu Cabelo Mais · Manual de marca ${PROJETO.versao}</span><span>${p.titulo}</span></header>
-  <div class="sheet-title"><span class="no">${p.no}</span><h2>${p.titulo}</h2>${p.status ? `<span class="status ${p.status}">${{ conceito: "Conceito", pendente: "Pendente de aprovação", validado: "Validado" }[p.status]}</span>` : ""}</div>`}
+  <div class="sheet-title"><span class="no">${p.no}</span><h2>${p.titulo}</h2>${p.status ? `<span class="status ${p.status}">${STATUS[p.status]?.rotulo ?? p.status}</span>` : ""}</div>`}
   <div class="sheet-body">${p.id === "ficha" ? `${p.html}<div class="sheet-toc"><p class="eyebrow">Sumário</p><ol>${pages.filter((x) => !x.soImpressao).map((x) => `<li><span>${x.no}</span>${x.titulo}</li>`).join("")}</ol></div>` : p.html}</div>
   ${p.tema === "capa" ? "" : `<footer class="sheet-foot"><span>${PROJETO.data}</span><span>${String(i + 1).padStart(2, "0")} / ${pages.length}</span></footer>`}
 </section>`).join("")}</body></html>`);

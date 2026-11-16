@@ -10,7 +10,7 @@ const out = join(root, "assets/screenshots/qa");
 await mkdir(out, { recursive: true });
 const { base, close } = await serve(join(root, "dist"));
 const routes = ["/", "/aplicacoes/", "/manual/", "/apresentacao/", "/decisoes/", "/landing-conceito/"];
-const viewports = [[360, 800], [390, 844], [768, 1024], [1366, 768], [1440, 900], [1920, 1080]];
+const viewports = [[320, 640], [375, 812], [390, 844], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]];
 const only = process.argv[2];
 const browser = await launch();
 const report = [];
