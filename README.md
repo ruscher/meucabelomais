@@ -1,77 +1,61 @@
-# Meu Cabelo Mais
+# MeuCabeloMais — nova identidade MCM
 
-Proposta de identidade da marca **Meu Cabelo Mais**: kit vetorial, manual, apresentação e 32 simulações de aplicação, reunidos em um showroom privado.
+Rebranding da marca **Meu Cabelo Mais**: a nova logomarca (monograma M–C–M atravessado por uma mecha), recebida em PNG, reconstruída como **vetor real** e aplicada em **dois universos da mesma marca** — **Feminino — Claro** e **Masculino — Azul** — além de uma assinatura institucional em bronze. Showroom privado, manual, apresentação, landing conceitual e simulações de aplicação.
 
-![Showroom — página inicial](assets/screenshots/showroom-desktop.png)
+![Showroom — universo azul](assets/screenshots/showroom-desktop.png)
 
-| | |
-| --- | --- |
-| ![Fachada com letras-caixa em aço escovado](deliverables/mockups/01-fachada-diurna.jpg) | ![Letreiro noturno retroiluminado](deliverables/mockups/02-letreiro-noturno.jpg) |
-| ![Conjunto de papelaria](deliverables/mockups/27-conjunto-papelaria.jpg) | ![Bordado do monograma em macro](deliverables/mockups/30-bordado-macro.jpg) |
-
-> Todas as aplicações são **simulações conceituais**. Nenhuma representa instalação, produto ou serviço existente. Medidas, materiais e textos legais dependem de validação com a cliente e com fornecedores.
+> Todas as aplicações são **simulações conceituais**. Nenhuma representa instalação, produto ou serviço existente. Medidas, materiais, textos e dados de contato dependem de validação com a cliente e com fornecedores.
 
 ## O que está aqui
 
 | Entrega | Onde |
 | --- | --- |
-| Showroom (início, aplicações, manual, apresentação, decisões, landing conceito) | `npm run dev` → <http://127.0.0.1:4173> |
-| Kit de identidade — 20 SVGs em curvas, PDF/EPS, PNG, ícone e favicons | `deliverables/identidade-vetorial/` |
-| Manual de marca A4 (30 p.) + versão leve | `deliverables/brand-book/` |
-| Apresentação 16:9 (27 slides) | `deliverables/apresentacao-cliente/` |
-| 32 mockups em alta resolução + `inventario.json` (origem, situação, SHA-256) | `deliverables/mockups/` |
-| Imagem Open Graph | `deliverables/kit-digital/` |
-| Estratégia, especificações e pendências | `docs/` |
+| Referência original (sem edição) e paleta | `assets/brand/source/` |
+| Geometria reconstruída (paths por peça) | `assets/brand/vector/mcm-partes.json` |
+| Kit vetorial — 56 SVGs, PDF/EPS, PNG, ícones | `assets/brand/vector/`, `deliverables/identidade-vetorial/` |
+| Evidência de fidelidade (IoU, três motores) | `assets/brand/audit/` |
+| Showroom, manual e apresentação web | `npm run dev` → <http://127.0.0.1:4173> |
+| Manual A4 e apresentação 16:9 | `deliverables/brand-book/`, `deliverables/apresentacao-cliente/` |
+| Aplicações + inventário (universo, origem, SHA-256) | `deliverables/mockups/` |
+| Kits por universo (ZIP) | `dist/downloads/` após o build |
+| Documentação | `docs/01` a `docs/06` |
+| Identidade anterior | tag git `identidade-v1` e `archive/identidade-v1/` |
 
-Rotas do showroom: `/`, `/aplicacoes/`, `/manual/`, `/apresentacao/`, `/decisoes/`, `/landing-conceito/`. O site não é indexável (`noindex` e `robots.txt`) e não coleta dados.
+Rotas: `/`, `/aplicacoes/`, `/manual/`, `/apresentacao/`, `/decisoes/` (aprovação e pendências), `/landing-conceito/`. O seletor **Claro / Azul** no topo troca o universo e fica lembrado no navegador. O site não é indexável e não coleta dados.
 
-## Decisões de marca
+## Decisões
 
-- **Master preservado**: `assets/brand/source/logo-meu-cabelo-mais.svg`, SHA-256 `329ddae7…11fb`, verificado nos testes.
-- **Wordmark em curvas**: contornos do GFS Didot posicionados com o kerning medido no Chromium e conferidos pixel a pixel com o master.
-- **Editorial Silver** é a atmosfera recomendada; Deep Signature e Soft Ritual são alternativas com o mesmo logotipo.
-- Tipografia: GFS Didot (só wordmark), Bodoni Moda (títulos), Lato (texto) — todas SIL OFL.
-
-## Como as imagens foram feitas
-
-| Origem | Peças |
-| --- | --- |
-| Render 3D original (Blender/Cycles), logotipo importado dos vetores | letreiros, ambientes, papelaria, embalagens, vestuário, dispositivos |
-| Base gerada por IA, sem marca + letras 3D compostas | fachada diurna, recepção |
-| Peça gráfica em HTML com os vetores e fontes do projeto | post, story, carrossel, assinatura de e-mail |
-
-Nenhum modelo gerativo desenhou o logotipo. O manifesto `src/data/mockups.json` é a fonte única do catálogo, das legendas, do inventário e dos testes.
+- **Paleta oficial**: `#244050` `#AE7851` `#AC8265` `#806A62` `#8A5E4B` `#EAD9C6`. Tons de fundo, borda e brilho são derivados com fórmula registrada (`src/content/paleta.mjs`). Componentes usam só tokens semânticos.
+- **Mesmo vetor em todas as versões** (verificado por teste): os universos mudam cor, material e ambiente.
+- **Reconstrução fiel, não literal**: fios da mecha lisos, sulcos entre fios e letras, estrelas e filetes geométricos — ver `docs/01-auditoria-nova-identidade.md`.
+- Tipografia de apoio: Bodoni Moda (títulos) e Lato (texto), SIL OFL, servidas localmente. O wordmark é desenho próprio em curvas.
 
 ## Reproduzir
 
 ```bash
 npm install
-npx playwright install chromium
-npm run generate      # kit, mockups (a partir dos renders), site, capturas e PDFs
-npm run dev           # showroom em http://127.0.0.1:4173
+npx playwright install chromium        # opcional: sem ele, os scripts usam o Google Chrome instalado
+npm run generate:vector                # referência PNG → mcm-partes.json (Python: opencv, numpy, scipy; potrace)
+npm run generate:brand                 # kit vetorial + auditoria
+npm run render                         # cenas 3D (Blender 5.2 no PATH ou MCM_BLENDER=/caminho/blender)
+npm run generate                       # mockups, site, capturas, PDFs e docs
+npm run dev
 ```
 
-Renderizar novamente as cenas 3D (Blender 5.2; GPU opcional):
-
-```bash
-npm run render                                   # todas
-node scripts/generate-mockups.mjs --render --only 08-cartao-de-visita
-MCM_PERCENT=40 MCM_SAMPLES=64 scripts/render-scene.sh papelaria /tmp/previa.png 08-cartao-de-visita
-```
-
-Regenerar as curvas do wordmark (Python 3 + fontTools): `npm run generate:curves`.
+Blender usado neste projeto: 5.2.4 oficial em `~/.local/opt/blender-5.2.4-linux-x64/` (fora do repositório).
 
 ## Verificação
 
 ```bash
-npm run lint
-npm run typecheck
-npm test              # integridade do master, kit, manifesto, inventário, PDFs, licenças, conteúdo
-npm run test:e2e      # rotas, menu, lightbox, filtros, abas, slides, downloads (desktop e móvel)
-npm run qa            # capturas em 6 viewports + overflow, console e recursos quebrados
-node scripts/perf.mjs # LCP, CLS e peso por rota (rede local)
+npm run lint && npm run typecheck
+npm test              # hashes, SVG vetorial, mesma geometria, HEX, contraste, manifesto, PDFs, kits, legado
+npm run test:e2e      # rotas, seletor de universo, menu, lightbox, filtros, slides, downloads, landing
+npm run qa            # capturas em 7 viewports (320–1920) + overflow, console e recursos quebrados
+python3 scripts/auditar_vetor.py
 ```
+
+Resultados da última execução: `docs/06-validacao-qa.md`.
 
 ## Pendências
 
-O que depende da cliente — direção, variantes, tagline, operação, contatos, medidas e revisão jurídica — está em `docs/05-validacao-e-pendencias.md` e na rota `/decisoes/`.
+O que depende da cliente — aprovação da reconstrução e das versões, grafia, segmento, contatos, medidas e revisão jurídica — está em `docs/05-aprovacao-cliente-e-pendencias.md` e na rota `/decisoes/`.
