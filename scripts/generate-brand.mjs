@@ -31,7 +31,8 @@ const MONOGRAMA = [
   { id: "m-direito-haste", papel: "letra", d: P["m2-haste"] },
   { id: "c", papel: "cobre", d: P.c },
   { id: "mecha-2", papel: "mecha2", d: P["mecha-2"] },
-  { id: "mecha-1", papel: "mecha1", d: P["mecha-1"] }
+  { id: "mecha-1", papel: "mecha1", d: P["mecha-1"] },
+  ...(P["fio-cobre"] ? [{ id: "fio-cobre", papel: "cobre", d: P["fio-cobre"] }] : [])
 ];
 const ESTRELA_SUP = { id: "estrela-superior", papel: "estrela", d: partes.estrelas.superior.d };
 const letras = Object.keys(P).filter((k) => k.startsWith("wm-")).sort((a, b) => Number(a.split("-")[2]) - Number(b.split("-")[2]));

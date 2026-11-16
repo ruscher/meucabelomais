@@ -371,3 +371,20 @@ dialog.lightbox::backdrop { background: rgb(10 18 23 / .8); }
   .js .reveal.in { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+
+/* Cabeçalho estreito: marca, seletor e menu cabem sem rolagem horizontal (≥ 320 px). */
+@media (max-width: 520px) {
+  .site-header { gap: .5rem; }
+  .brand-link { width: clamp(104px, 32vw, 150px); flex-shrink: 1; min-width: 0; }
+  .header-tools { gap: .25rem; }
+  .menu-toggle { width: 44px; }
+  .universe-switch button { padding: .45rem .6rem; letter-spacing: .08em; }
+}
+@media (max-width: 420px) {
+  .universe-switch button { padding: .45rem .5rem; font-size: .625rem; letter-spacing: .05em; }
+  .universe-switch button::before { display: none; }
+}
+.swatches.fixas { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+.swatches.fixas .swatch { min-width: 0; overflow-wrap: anywhere; }
+@media screen and (max-width: 640px) { .swatches.fixas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media screen and (max-width: 360px) { .swatches.fixas { grid-template-columns: 1fr; } }

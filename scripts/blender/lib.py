@@ -694,7 +694,7 @@ def svg_for_3d(variant):
 
 
 # Ids das peças nos SVGs da nova marca (ver scripts/generate-brand.mjs). Itens terminados em "-" são prefixos.
-MONOGRAM_PARTS = ("m-esquerdo", "m-direito", "m-direito-haste", "c", "mecha-1", "mecha-2", "estrela-superior")
+MONOGRAM_PARTS = ("m-esquerdo", "m-direito", "m-direito-haste", "c", "mecha-1", "mecha-2", "fio-cobre", "estrela-superior")
 WORDMARK_PARTS = ("meu-", "cabelo-", "mais-")
 ORNAMENT_PARTS = ("filete-esquerdo", "estrela-inferior", "filete-direito")
 
@@ -966,6 +966,8 @@ GRUPOS_LOGO = {
     "letra": ("m-esquerdo", "m-direito", "m-direito-haste", "meu-", "mais-"),
     "cobre": ("c", "estrela-superior", "cabelo-", "filete-esquerdo", "estrela-inferior", "filete-direito"),
     "mecha": ("mecha-1", "mecha-2"),
+    # Fio acobreado: pintado sobre a mecha no SVG; em 3D fica um pouco à frente (sem z-fighting).
+    "fio": ("fio-cobre",),
 }
 
 
@@ -985,7 +987,7 @@ def materiais_marca(noite=False):
     else:
         letra = brushed_metal("champagne_marca", color=P["champagne"], roughness=r, anisotropy=0.75)
         mecha = brushed_metal("nude_marca", color=P["nude"], roughness=0.22, anisotropy=0.6)
-    return {"letra": letra, "cobre": bronze, "mecha": mecha}
+    return {"letra": letra, "cobre": bronze, "mecha": mecha, "fio": bronze}
 
 
 def import_logo_cores(variant="mcm-uma-cor-preto", height=1.0, depth=0.02, bevel=0.0015, name="logo", parts=None, materiais=None):
@@ -1002,6 +1004,11 @@ def import_logo_cores(variant="mcm-uma-cor-preto", height=1.0, depth=0.02, bevel
         except (IndexError, RuntimeError):
             continue
         o.data.materials.clear()
-        o.data.materials.append(materiais[grupo])
+        o.data.materials.append(materiais.get(grupo, materiais["cobre"]))
+        if grupo == "fio":
+            # +z local = em direção ao observador (as cenas giram o logotipo para a câmera)
+            for v in o.data.vertices:
+                v.co.z += max(depth * 0.35, 0.0004)
+            o.data.update()
         objs.append(o)
     return objs

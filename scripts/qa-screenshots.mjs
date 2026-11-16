@@ -1,4 +1,4 @@
-// QA visual: captura todas as rotas em 6 viewports e verifica erros de console, recursos 404,
+// QA visual: captura todas as rotas em 7 viewports (320 a 1920 px) e verifica erros de console, recursos 404,
 // imagens quebradas e rolagem horizontal. Saída: assets/screenshots/qa/ (não versionada).
 import { launch } from "./lib/browser.mjs";
 import { mkdir, writeFile } from "node:fs/promises";

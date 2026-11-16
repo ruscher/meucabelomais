@@ -70,7 +70,7 @@ export function manualPages(ctx) {
 
     { id: "referencia-vetor", titulo: "A nova marca: da referência ao vetor", status: "validado", html: `
       <img class="diagram" src="/images/auditoria/nova-logo-comparacao.webp" alt="Referência PNG, SVG reconstruído, contorno sobreposto e mapa de diferenças" loading="lazy">
-      <div class="cols-2"><div class="stack">${spec([["Método", "Sementes por limiar de luminância, crescimento por vizinhança, potrace por peça; fios da mecha como faixas geométricas; estrelas e filetes por ajuste geométrico."], ["Fidelidade", "IoU de silhueta 0,94 (monograma 0,95; wordmark 0,985). Filetes redesenhados mais finos que o brilho da referência."], ["Motores", "librsvg, Inkscape e Chromium com a mesma cobertura."]])}</div>
+      <div class="cols-2"><div class="stack">${spec([["Método", "Sementes por limiar de luminância, crescimento por vizinhança, potrace por peça; bojo do C por duas elipses ajustadas; fios da mecha (incluindo o fio acobreado) como faixas geométricas; estrelas e filetes por ajuste geométrico."], ["Fidelidade", "IoU de silhueta 0,93 (monograma 0,94; wordmark 0,985). Filetes redesenhados mais finos que o brilho da referência."], ["Motores", "librsvg, Inkscape e Chromium com a mesma cobertura."]])}</div>
       <div class="stack"><p>A referência é um raster com relevo, brilho e sombra: ela não define cada curva sozinha. O SVG é uma <strong>reconstrução fiel</strong>, não uma cópia literal, e os refinamentos estão declarados.</p><p class="note">Relatório completo: assets/brand/audit/verificacao-svg.md.</p></div></div>` },
 
     { id: "anatomia", titulo: "Anatomia da marca", status: "validado", html: `
@@ -132,12 +132,12 @@ export function manualPages(ctx) {
       <div class="cols-2"><p>O brilho dourado da referência é uma representação de material. Aqui ele é recriado com gradientes derivados da paleta — sem um sétimo HEX de marca — e só é usado em capas, telas e peças de apresentação.</p>${spec(Object.entries(METAIS["masculino-azul-metalico"].paradas).slice(0, 3).map(([k, v]) => [k, v.join(" → ")]))}</div>` },
 
     { id: "paleta", titulo: "Paleta oficial — seis cores", status: "validado", html: `
-      <div class="swatches" style="grid-template-columns:repeat(3,1fr)">${CORES.map((c) => `<div class="swatch" style="--sw:${c.hex};--sw-text:${c.texto};min-height:9rem"><strong>${c.nome}</strong><span class="code">${c.hex}<br>RGB ${c.rgb}<br>HSL ${c.hsl}</span></div>`).join("")}</div>
+      <div class="swatches fixas" style="--cols:3">${CORES.map((c) => `<div class="swatch" style="--sw:${c.hex};--sw-text:${c.texto};min-height:9rem"><strong>${c.nome}</strong><span class="code">${c.hex}<br>RGB ${c.rgb}<br>HSL ${c.hsl}</span></div>`).join("")}</div>
       <div class="table-wrap"><table class="spec"><thead><tr><th>Cor</th><th>Papel</th><th>CMYK FOGRA39 (couché)</th><th>CMYK FOGRA29 (não revestido)</th></tr></thead><tbody>${CORES.map((c) => `<tr><td>${c.nome}<br><span class="note">${c.hex}</span></td><td>${c.papel}</td><td>${cmykText(c.hex, "fogra39")}</td><td>${cmykText(c.hex, "fogra29")}</td></tr>`).join("")}</tbody></table></div>
       <p class="note">CMYK indicativo por conversão ICC (sRGB → FOGRA, intenção relativa colorimétrica). Depende de prova no papel e processo reais. Pantone: somente após correspondência validada pelo fornecedor — nenhum código é sugerido aqui.</p>` },
 
     { id: "derivados", titulo: "Tons auxiliares derivados", status: "conceito", html: `
-      <div class="swatches" style="grid-template-columns:repeat(4,1fr)">${Object.values(DERIVADOS).map((d) => `<div class="swatch" style="--sw:${d.hex};--sw-text:${["#F7F1E9", "#F0E4D7", "#CCBAAA", "#C9A486", "#F3EAE0"].includes(d.hex) ? PALETA.petroleo.hex : PALETA.champagne.hex};min-height:7rem"><strong style="font-size:1rem">${d.formula}</strong><span class="code">${d.hex}<br>${d.uso}</span></div>`).join("")}</div>
+      <div class="swatches fixas" style="--cols:4">${Object.values(DERIVADOS).map((d) => `<div class="swatch" style="--sw:${d.hex};--sw-text:${["#F7F1E9", "#F0E4D7", "#CCBAAA", "#C9A486", "#F3EAE0"].includes(d.hex) ? PALETA.petroleo.hex : PALETA.champagne.hex};min-height:7rem"><strong style="font-size:1rem">${d.formula}</strong><span class="code">${d.hex}<br>${d.uso}</span></div>`).join("")}</div>
       <p>Derivados são misturas lineares em sRGB dos seis HEX com branco, preto ou outro token, sempre com a fórmula registrada. <strong>Não são cores de marca</strong> e não aparecem no logotipo chapado.</p>` },
 
     { id: "contraste", titulo: "Distribuição cromática e contraste", status: "validado", html: `

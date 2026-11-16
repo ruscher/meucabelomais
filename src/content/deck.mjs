@@ -20,19 +20,19 @@ export function slides(ctx) {
   const usados = /** @type {string[]} */ ([]);
   const pega = (/** @type {import("./util.mjs").Universo} */ u, /** @type {string|undefined} */ categoria, preferir = /** @type {string[]} */ ([])) => { const s = um(u, categoria, preferir, usados); if (s) usados.push(s); return s; };
 
-  const fachadaC = pega("feminino-claro", "arquitetura", ["fachada"]);
-  const fachadaA = pega("masculino-azul", "arquitetura", ["fachada", "letreiro"]);
-  const recepC = pega("feminino-claro", "arquitetura");
-  const recepA = pega("masculino-azul", "arquitetura");
+  const fachadaC = pega("feminino-claro", "arquitetura", ["a01-fachada-diurna-clara"]);
+  const fachadaA = pega("masculino-azul", "arquitetura", ["b01-fachada-azul"]);
+  const recepC = pega("feminino-claro", "arquitetura", ["a03-recepcao-clara", "a04-balcao-recepcao-claro"]);
+  const recepA = pega("masculino-azul", "arquitetura", ["b04-recepcao-azul", "b05-balcao-recepcao-azul"]);
   const papC = pega("feminino-claro", "papelaria");
   const papA = pega("masculino-azul", "papelaria");
   const vest = pega("institucional", "vestuario") ?? pega("masculino-azul", "vestuario") ?? pega("feminino-claro", "vestuario");
   const embC = pega("feminino-claro", "embalagens");
   const embA = pega("masculino-azul", "embalagens");
-  const digi = pega("feminino-claro", "digital") ?? pega("masculino-azul", "digital");
-  const digi2 = pega("masculino-azul", "digital") ?? pega("institucional", "digital");
-  const landD = pega("institucional", "digital") ?? pega("masculino-azul", "digital");
-  const final = pega("masculino-azul", "arquitetura") ?? fachadaA;
+  const digi = pega("feminino-claro", "digital", ["a14-post-claro"]) ?? pega("masculino-azul", "digital");
+  const digi2 = pega("feminino-claro", "digital", ["a16-smartphone-claro"]) ?? pega("masculino-azul", "digital");
+  const landD = pega("institucional", "digital", ["c16-landing-dispositivos"]) ?? pega("masculino-azul", "digital", ["b15-notebook-azul"]);
+  const final = pega("masculino-azul", "arquitetura", ["b03-letreiro-noturno"]) ?? fachadaA;
 
   /** Slide de imagem cheia com título. */
   const cheio = (/** @type {string} */ titulo, /** @type {string|undefined} */ slug, /** @type {string} */ eyebrow, /** @type {string} */ texto, n = 0) =>
@@ -40,14 +40,14 @@ export function slides(ctx) {
 
   /** @type {Slide[]} */
   const list = [
-    { titulo: "A nova era de MeuCabeloMais", cls: "s-azul s-cover", thumb: fachadaA, html: `<div class="cover-left"><img class="cover-mark" src="/brand/mcm-masculino-azul-metalico.svg" alt="MeuCabeloMais"><div><p class="s-eyebrow">Nova identidade · ${PROJETO.data}</p><h1 class="s-h1">A nova era de<br>MeuCabeloMais.</h1></div></div><div class="cover-right">${pic(fachadaA)}</div>${cap(fachadaA)}` },
+    { titulo: "A nova era de MeuCabeloMais", cls: "s-azul s-cover", thumb: fachadaA, html: `<div class="cover-left"><img class="cover-mark" src="/brand/mcm-masculino-azul-metalico.svg" alt="MeuCabeloMais"><div><p class="s-eyebrow">Nova identidade · ${PROJETO.data}</p><p class="s-h1">A nova era de<br>MeuCabeloMais.</p></div></div><div class="cover-right">${pic(fachadaA)}</div>${cap(fachadaA)}` },
 
     { titulo: "Problema e oportunidade", cls: "s-claro", html: `<div class="s-grid two"><div><p class="s-eyebrow">Por que evoluir</p><h2 class="s-h2">Uma marca nova pede um sistema à altura.</h2></div>
       <div class="s-stack"><p class="s-lead">A nova arte chegou como imagem. Para virar marca, ela precisa de vetor real, cores exatas, regras e aplicações — e de espaço para dois públicos sem dividir a empresa em duas.</p>
       <ul class="s-list"><li>Uma referência PNG → um kit vetorial completo</li><li>Seis cores oficiais → um sistema de tokens</li><li>Duas atmosferas → uma única marca</li></ul></div></div>${foot(2)}` },
 
     { titulo: "Da referência ao vetor", cls: "s-claro", html: `<div class="s-grid wide"><img class="s-figure" src="/images/auditoria/nova-logo-comparacao.webp" alt="Referência, vetor, sobreposição e diferenças" width="2030" height="1500">
-      <div class="s-stack"><p class="s-eyebrow">Reconstrução vetorial</p><h2 class="s-h2">94% de coincidência com a referência.</h2><p class="s-lead">Curvas Bézier reais, sem imagem embutida e sem fonte. O mesmo desenho em três motores de renderização.</p><p class="s-note">Fiel, não literal: refinamentos óticos declarados e sujeitos à sua aprovação.</p></div></div>${foot(3)}` },
+      <div class="s-stack"><p class="s-eyebrow">Reconstrução vetorial</p><h2 class="s-h2">93% de coincidência com a referência.</h2><p class="s-lead">Curvas Bézier reais, sem imagem embutida e sem fonte. O mesmo desenho em três motores de renderização.</p><p class="s-note">Fiel, não literal: refinamentos óticos declarados e sujeitos à sua aprovação.</p></div></div>${foot(3)}` },
 
     { titulo: "O monograma e a mecha", cls: "s-azul", html: `<div class="s-grid two center"><img class="s-logo" src="/brand/mcm-monograma-masculino-azul-metalico.svg" alt="Monograma MCM metálico">
       <div class="s-stack"><p class="s-eyebrow">O símbolo</p><h2 class="s-h2">M · C · M, atravessados por um fio.</h2>${SIMBOLO.slice(0, 3).map(([t, d]) => `<p class="s-body"><strong>${t}.</strong> ${d}</p>`).join("")}<p class="s-note">Leitura criativa proposta, não fato histórico.</p></div></div>${foot(4)}` },

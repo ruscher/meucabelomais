@@ -13,9 +13,39 @@ const dist = join(root, "dist");
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
 
+/** @type {Map<string, string>} */
+const dimCache = new Map();
+/** Dimensões intrínsecas de um arquivo local (SVG: width/height da raiz; raster: identify). */
+const dimensoes = async (/** @type {string} */ src) => {
+  if (dimCache.has(src)) return dimCache.get(src) ?? "";
+  let attrs = "";
+  try {
+    const file = join(root, "public", src);
+    if (src.endsWith(".svg")) {
+      const tag = (await readFile(file, "utf8")).match(/<svg[^>]*>/)?.[0] ?? "";
+      const [w, h] = [tag.match(/\swidth="([\d.]+)"/)?.[1], tag.match(/\sheight="([\d.]+)"/)?.[1]];
+      if (w && h) attrs = `width="${Math.round(Number(w))}" height="${Math.round(Number(h))}"`;
+    } else if (/\.(webp|png|jpe?g)$/.test(src)) {
+      const [w, h] = execFileSync("magick", ["identify", "-format", "%w %h", `${file}[0]`]).toString().split(" ");
+      attrs = `width="${w}" height="${h}"`;
+    }
+  } catch { /* arquivo gerado depois ou externo: fica sem atributos */ }
+  dimCache.set(src, attrs);
+  return attrs;
+};
+/** Acrescenta width/height às imagens locais que não os têm (sem salto de layout ao carregar sob demanda). */
+const dimensionar = async (/** @type {string} */ html) => {
+  const tags = [...new Set(html.match(/<img\b[^>]*>/g) ?? [])].filter((t) => !/\swidth=/.test(t) && /\ssrc="\/[^"]+"/.test(t));
+  for (const tag of tags) {
+    const attrs = await dimensoes(/** @type {string} */ (tag.match(/\ssrc="\/([^"?#]+)"/)?.[1]));
+    if (attrs) html = html.split(tag).join(tag.replace(/^<img\b/, `<img ${attrs}`));
+  }
+  return html;
+};
+
 const write = async (/** @type {string} */ path, /** @type {string} */ content) => {
   await mkdir(dirname(join(dist, path)), { recursive: true });
-  await writeFile(join(dist, path), content);
+  await writeFile(join(dist, path), path.endsWith(".html") ? await dimensionar(content) : content);
 };
 const copyIfPresent = async (/** @type {string} */ from, /** @type {string} */ to) => {
   try { await mkdir(dirname(to), { recursive: true }); await cp(from, to, { recursive: true }); }
