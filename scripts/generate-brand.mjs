@@ -242,7 +242,7 @@ for (const chave of ["masculino-azul", "feminino-claro"]) {
 execFileSync("magick", [join(icons, "icone-masculino-azul-48.png"), join(icons, "icone-masculino-azul-32.png"), join(icons, "icone-masculino-azul-16.png"), join(icons, "favicon.ico")]);
 
 // Site: vetores usados nas páginas + ícones.
-const noSite = saidas.map(([n]) => n).filter((n) => !n.includes("-uma-cor-") || /preto|branco/.test(n));
+const noSite = saidas.map(([n]) => n);
 for (const nome of noSite) await cp(join(vector, `${nome}.svg`), join(publicBrand, `${nome}.svg`));
 await cp(join(icons, "icone-masculino-azul-180.png"), join(publicBrand, "apple-touch-icon.png"));
 await cp(join(icons, "icone-masculino-azul-192.png"), join(publicBrand, "icone-192.png"));

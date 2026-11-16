@@ -85,3 +85,4 @@
 .s-steps li::before { content: counter(s, decimal-leading-zero); font: italic 400 48px/1 var(--serif); color: var(--mcm-bronze); }
 .s-steps strong { font: 400 36px/1.15 var(--serif); }
 .s-steps span { font-size: 23px; opacity: .78; }
+.s-cover .s-h1 { font-size: 84px; }

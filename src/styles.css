@@ -315,6 +315,8 @@ dialog.lightbox::backdrop { background: rgb(10 18 23 / .8); }
 .diagram { width: 100%; border-radius: var(--radius-lg); background: var(--surface-raised); border: 1px solid var(--border); }
 .ladder { display: flex; flex-wrap: wrap; align-items: end; gap: 1.5rem 2.5rem; padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius-lg); }
 .ladder figure { margin: 0; display: grid; gap: .5rem; justify-items: center; font-size: var(--fs-xs); color: var(--text-secondary); }
+.proporcao { display: grid; height: 2.75rem; border-radius: 6px; overflow: hidden; border: 1px solid var(--border); }
+.spec.compact td, .spec.compact th { padding: .35rem .4rem; width: auto; }
 .pattern-tile { aspect-ratio: 3 / 2; border-radius: var(--radius-lg); border: 1px solid var(--border); background-size: 120px; }
 
 /* ---------- Apresentação (visualizador) ---------- */
