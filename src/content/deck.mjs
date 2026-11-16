@@ -47,7 +47,7 @@ export function slides(ctx) {
       <ul class="s-list"><li>Uma referência PNG → um kit vetorial completo</li><li>Seis cores oficiais → um sistema de tokens</li><li>Duas atmosferas → uma única marca</li></ul></div></div>${foot(2)}` },
 
     { titulo: "Da referência ao vetor", cls: "s-claro", html: `<div class="s-grid wide"><img class="s-figure" src="/images/auditoria/nova-logo-comparacao.webp" alt="Referência, vetor, sobreposição e diferenças" width="2030" height="1500">
-      <div class="s-stack"><p class="s-eyebrow">Reconstrução vetorial</p><h2 class="s-h2">94% de coincidência com a referência.</h2><p class="s-lead">Curvas Bézier reais, sem imagem embutida e sem fonte. O mesmo desenho em três motores de renderização.</p><p class="s-note">Fiel, não literal: refinamentos óticos declarados e sujeitos à sua aprovação.</p></div></div>${foot(3)}` },
+      <div class="s-stack"><p class="s-eyebrow">Reconstrução vetorial</p><h2 class="s-h2">93% de coincidência com a referência.</h2><p class="s-lead">Curvas Bézier reais, sem imagem embutida e sem fonte. O mesmo desenho em três motores de renderização.</p><p class="s-note">Fiel, não literal: refinamentos óticos declarados e sujeitos à sua aprovação.</p></div></div>${foot(3)}` },
 
     { titulo: "O monograma e a mecha", cls: "s-azul", html: `<div class="s-grid two center"><img class="s-logo" src="/brand/mcm-monograma-masculino-azul-metalico.svg" alt="Monograma MCM metálico">
       <div class="s-stack"><p class="s-eyebrow">O símbolo</p><h2 class="s-h2">M · C · M, atravessados por um fio.</h2>${SIMBOLO.slice(0, 3).map(([t, d]) => `<p class="s-body"><strong>${t}.</strong> ${d}</p>`).join("")}<p class="s-note">Leitura criativa proposta, não fato histórico.</p></div></div>${foot(4)}` },

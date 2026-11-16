@@ -12,10 +12,10 @@ Gerado por `python3 scripts/auditar_vetor.py` (não editar à mão).
 
 | Região | IoU | Distância mediana do contorno (px) | Distância P95 (px) |
 | --- | --- | --- | --- |
-| monograma + mecha + estrela | 0.950 | 0.00 | 1.40 |
+| monograma + mecha + estrela | 0.937 | 0.00 | 1.40 |
 | wordmark | 0.985 | 0.00 | 0.00 |
 | filetes + estrela inferior | 0.551 | 1.00 | 2.00 |
-| **Total** | **0.940** | | |
+| **Total** | **0.932** | | |
 
 Leitura: IoU 1,0 seria coincidência pixel a pixel. As diferenças remanescentes vêm de decisões documentadas —
 sulcos de ~1,6 px entre a mecha e as letras (na referência são sombras), fios da mecha reconstruídos como faixas lisas
@@ -42,16 +42,16 @@ Diferenças residuais concentram-se no antisserrilhado das bordas; nenhum motor 
 
 | Arquivo | Paths | Segmentos Bézier/retos | Tamanho |
 | --- | --- | --- | --- |
-| `mcm-feminino-claro.svg` | 24 | 1066 | 46 KB |
-| `mcm-flat-uma-cor.svg` | 24 | 1066 | 46 KB |
-| `mcm-horizontal-masculino-azul.svg` | 21 | 1054 | 45 KB |
-| `mcm-icone-masculino-azul.svg` | 6 | 573 | 24 KB |
-| `mcm-institucional.svg` | 24 | 1066 | 46 KB |
-| `mcm-masculino-azul-metalico.svg` | 24 | 1066 | 48 KB |
-| `mcm-masculino-azul.svg` | 24 | 1066 | 46 KB |
-| `mcm-master-contornos.svg` | 24 | 1066 | 46 KB |
-| `mcm-master-editavel.svg` | 24 | 1066 | 48 KB |
-| `mcm-monograma.svg` | 7 | 577 | 25 KB |
+| `mcm-feminino-claro.svg` | 25 | 998 | 43 KB |
+| `mcm-flat-uma-cor.svg` | 25 | 998 | 43 KB |
+| `mcm-horizontal-masculino-azul.svg` | 22 | 986 | 43 KB |
+| `mcm-icone-masculino-azul.svg` | 7 | 505 | 22 KB |
+| `mcm-institucional.svg` | 25 | 998 | 43 KB |
+| `mcm-masculino-azul-metalico.svg` | 25 | 998 | 45 KB |
+| `mcm-masculino-azul.svg` | 25 | 998 | 43 KB |
+| `mcm-master-contornos.svg` | 25 | 998 | 43 KB |
+| `mcm-master-editavel.svg` | 25 | 998 | 45 KB |
+| `mcm-monograma.svg` | 8 | 509 | 22 KB |
 | `mcm-wordmark.svg` | 14 | 477 | 21 KB |
 
 ## Limitações declaradas

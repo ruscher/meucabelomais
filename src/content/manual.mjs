@@ -70,7 +70,7 @@ export function manualPages(ctx) {
 
     { id: "referencia-vetor", titulo: "A nova marca: da referência ao vetor", status: "validado", html: `
       <img class="diagram" src="/images/auditoria/nova-logo-comparacao.webp" alt="Referência PNG, SVG reconstruído, contorno sobreposto e mapa de diferenças" loading="lazy">
-      <div class="cols-2"><div class="stack">${spec([["Método", "Sementes por limiar de luminância, crescimento por vizinhança, potrace por peça; fios da mecha como faixas geométricas; estrelas e filetes por ajuste geométrico."], ["Fidelidade", "IoU de silhueta 0,94 (monograma 0,95; wordmark 0,985). Filetes redesenhados mais finos que o brilho da referência."], ["Motores", "librsvg, Inkscape e Chromium com a mesma cobertura."]])}</div>
+      <div class="cols-2"><div class="stack">${spec([["Método", "Sementes por limiar de luminância, crescimento por vizinhança, potrace por peça; bojo do C por duas elipses ajustadas; fios da mecha (incluindo o fio acobreado) como faixas geométricas; estrelas e filetes por ajuste geométrico."], ["Fidelidade", "IoU de silhueta 0,93 (monograma 0,94; wordmark 0,985). Filetes redesenhados mais finos que o brilho da referência."], ["Motores", "librsvg, Inkscape e Chromium com a mesma cobertura."]])}</div>
       <div class="stack"><p>A referência é um raster com relevo, brilho e sombra: ela não define cada curva sozinha. O SVG é uma <strong>reconstrução fiel</strong>, não uma cópia literal, e os refinamentos estão declarados.</p><p class="note">Relatório completo: assets/brand/audit/verificacao-svg.md.</p></div></div>` },
 
     { id: "anatomia", titulo: "Anatomia da marca", status: "validado", html: `

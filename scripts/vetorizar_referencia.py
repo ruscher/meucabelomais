@@ -309,9 +309,10 @@ def faixa_geometrica(m: np.ndarray) -> np.ndarray:
     s = np.linspace(0, seg[-1], max(int(seg[-1] / (2 * K)), 40))
     c = np.c_[np.interp(s, seg, c[:, 0]), np.interp(s, seg, c[:, 1])]
     w = np.interp(s, seg, w)
-    janela = max(7, (len(s) // 5) | 1)
+    janela = max(7, (len(s) // 4) | 1)
+    janela_w = max(7, (len(s) // 3) | 1)
     c = savgol_filter(c, janela, 3, axis=0)
-    w = savgol_filter(w, janela, 2)
+    w = savgol_filter(w, janela_w, 2)
     # prolonga as pontas além do esqueleto (o afinamento recua ~meia largura) e afina até zero
     def prolongar(c, w, inicio):
         p, q = (c[0], c[3]) if inicio else (c[-1], c[-4])
@@ -323,7 +324,7 @@ def faixa_geometrica(m: np.ndarray) -> np.ndarray:
     c, w = prolongar(c, w, True)
     c, w = prolongar(c, w, False)
     # perfil: suaviza novamente e força pontas afinadas (cosseno nos 12% finais)
-    w = np.clip(savgol_filter(w, janela, 2), 0, None)
+    w = np.clip(savgol_filter(w, janela_w, 2), 0, None)
     n = len(w)
     rampa = max(int(n * 0.12), 4)
     afina = np.ones(n)
@@ -340,48 +341,66 @@ def faixa_geometrica(m: np.ndarray) -> np.ndarray:
     return out & cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * K + 1, 2 * K + 1)))
 
 
-def completar_c(c_mask: np.ndarray, fios: np.ndarray, disco) -> np.ndarray:
-    """Completa o anel do C onde a sombra da mecha o corroeu, interpolando os raios interno e
-    externo (perfil polar) a partir dos trechos íntegros vizinhos."""
+def reconstruir_c(c_mask: np.ndarray, fios: np.ndarray) -> np.ndarray:
+    """Reconstrói o C de forma geométrica:
+    - bojo (40°→280°, ângulos na imagem: 0° = direita, 90° = baixo) = coroa entre duas elipses
+      ajustadas aos trechos limpos do traçado; passa contínuo por baixo da mecha, que depois o recorta;
+    - fio acobreado (a ponta que sobe e a tira que desce junto à mecha) = faixa lisa, como os fios champagne;
+    - terminal inferior direito (< 40°) = traçado original (já é limpo e afilado)."""
     ys, xs = np.nonzero(c_mask)
-    # centro: ajuste de círculo (Kåsa) aos pixels de borda externa do bojo (exclui a ponta que sobe)
     bojo = ys > np.percentile(ys, 18)
     A = np.c_[2 * xs[bojo], 2 * ys[bojo], np.ones(bojo.sum())]
-    bb = xs[bojo] ** 2 + ys[bojo] ** 2
-    cx, cy, _ = np.linalg.lstsq(A, bb, rcond=None)[0]
+    cx, cy, _ = np.linalg.lstsq(A, xs[bojo] ** 2 + ys[bojo] ** 2, rcond=None)[0]
     ang = np.degrees(np.arctan2(ys - cy, xs - cx)) % 360
     r = np.hypot(xs - cx, ys - cy)
-    bins = np.arange(0, 361, 2)
-    perto = cv2.dilate(fios, disco(30)).astype(bool)
-    r_in = np.full(180, np.nan)
-    r_out = np.full(180, np.nan)
-    afetado = np.zeros(180, bool)
-    for k in range(180):
-        sel = (ang >= bins[k]) & (ang < bins[k + 1])
-        if sel.sum() < 4 * K:
+    perto = cv2.dilate(fios, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (24 * K + 1, 24 * K + 1))).astype(bool)
+    # pontos de borda interna/externa por setor de 2°, só nos trechos limpos
+    p_in, p_out = [], []
+    for a0 in np.arange(40, 272, 2):
+        limpo = (40 <= a0 < 128) or (192 <= a0 < 270)
+        sel = (ang >= a0) & (ang < a0 + 2)
+        if not limpo or sel.sum() < 6 * K or perto[ys[sel], xs[sel]].mean() > 0.01:
             continue
         rr = r[sel]
-        if perto[ys[sel], xs[sel]].mean() > 0.02:
-            afetado[k] = True
-            continue
-        r_in[k], r_out[k] = np.percentile(rr, 2), np.percentile(rr, 98)
-    ok = ~np.isnan(r_in)
-    if ok.sum() < 10:
-        return c_mask
-    kk = np.arange(180)
-    ri = np.interp(kk, kk[ok], r_in[ok], period=180)
-    ro = np.interp(kk, kk[ok], r_out[ok], period=180)
+        t = np.radians(a0 + 1)
+        for lst, rad in ((p_in, np.percentile(rr, 1.5)), (p_out, np.percentile(rr, 98.5))):
+            lst.append((cx + rad * np.cos(t), cy + rad * np.sin(t)))
+    e_in = cv2.fitEllipse(np.array(p_in, np.float32))
+    e_out = cv2.fitEllipse(np.array(p_out, np.float32))
     H, W = c_mask.shape
+    anel_ext = np.zeros((H, W), np.uint8)
+    anel_int = np.zeros((H, W), np.uint8)
+    cv2.ellipse(anel_ext, e_out, 1, -1)
+    cv2.ellipse(anel_int, e_in, 1, -1)
+    coroa = anel_ext & (1 - anel_int)
     yy, xx = np.mgrid[0:H, 0:W]
-    aa = (np.degrees(np.arctan2(yy - cy, xx - cx)) % 360 // 2).astype(int).clip(0, 179)
-    rr = np.hypot(xx - cx, yy - cy)
-    anel = (rr >= ri[aa]) & (rr <= ro[aa]) & afetado[aa]
-    novo = (c_mask.astype(bool) | (anel & perto)).astype(np.uint8)
-    # perto da mecha, fecha entalhes e remove farpas (longe dela, a ponta fina é preservada)
-    # (só na metade esquerda: a ponta que sobe à direita é fina e não pode ser aberta)
-    liso = cv2.morphologyEx(cv2.morphologyEx(novo, cv2.MORPH_CLOSE, disco(6)), cv2.MORPH_OPEN, disco(2.5))
-    zona = perto & (xx < cx)
-    return np.where(zona, liso, novo).astype(np.uint8)
+    aa = np.degrees(np.arctan2(yy - cy, xx - cx)) % 360
+    # Bojo geométrico de 60° a 275° (inclusive sob a mecha, que o recorta depois). Fora dessa zona — terminal
+    # inferior afilado e a junção em “Y” entre o braço do C, a ponta que sobe e a tira acobreada — o traçado
+    # original já é limpo e fiel. A tira que corre junto aos fios champagne (dentro do miolo do C) vira faixa lisa.
+    zona_bojo = (aa >= 62) & (aa < 286)
+    bruto = c_mask.astype(bool)
+    miolo = (anel_int > 0) & (aa >= 292) & (aa < 350)
+    tira = (bruto & miolo).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(tira, 8)
+    tira_lisa = np.zeros_like(tira)
+    if n > 1:
+        j = 1 + int(np.argmax(st[1:, 4]))
+        if st[j, 4] > 150 * K * K:
+            tira_lisa = faixa_geometrica((lab == j).astype(np.uint8))
+    # no fim do bojo (268–286°) o anel não pode passar do contorno traçado (+2 px): evita degrau na costura
+    limite = cv2.dilate(c_mask, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (4 * K + 1, 4 * K + 1))).astype(bool)
+    anel_ok = coroa.astype(bool) & zona_bojo & ((aa < 268) | limite)
+    fora_do_anel = ~cv2.dilate(coroa, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (6 * K + 1, 6 * K + 1))).astype(bool)
+    ponta = bruto & (aa >= 268) & fora_do_anel & (np.hypot(xx - cx, yy - cy) > 150 * K)  # só a ponta que sobe, longe do anel
+    novo = (anel_ok | (bruto & ~zona_bojo & ~miolo) | ponta).astype(np.uint8)
+    # costuras entre o anel geométrico e o traçado (60° e 275°): suavização só nessas janelas
+    perto_anel = cv2.dilate(coroa, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (12 * K + 1, 12 * K + 1))).astype(bool)
+    costura = (((aa >= 50) & (aa < 74)) | ((aa >= 256) & (aa < 292))) & perto_anel & (np.hypot(xx - cx, yy - cy) < 150 * K)
+    disco = lambda r: cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * int(r * K) + 1, 2 * int(r * K) + 1))  # noqa: E731
+    liso = cv2.morphologyEx(cv2.morphologyEx(novo, cv2.MORPH_CLOSE, disco(6)), cv2.MORPH_OPEN, disco(2))
+    novo = np.where(costura, liso, novo).astype(np.uint8)
+    return novo, tira_lisa.astype(np.uint8)
 
 
 # ---------------------------------------------------------------- principal
@@ -445,8 +464,15 @@ def main() -> None:
         brutas[nome] = m
     pecas = sorted(brutas)
 
-    # --- C: completa o anel sob a mecha (perfil polar de raios interno/externo) e recorta com sulco.
-    brutas["c"] = completar_c(brutas["c"], uniao_fios, disco)
+    # --- C: bojo geométrico sob a mecha + junção original; a tira acobreada vira o fio mais externo da mecha,
+    #     à frente dos fios champagne (que recebem o sulco).
+    brutas["c"], tira = reconstruir_c(brutas["c"], uniao_fios)
+    if tira.any():
+        brutas["fio-cobre"] = tira
+        recorte_tira = cv2.dilate(tira, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (4 * sulco + 1, 4 * sulco + 1)))
+        for nome, _ in fio_masks:
+            brutas[nome] &= 1 - recorte_tira
+    pecas = sorted(brutas)
     # --- M direito e haste: fecha entalhes deixados pela sombra da mecha, só perto dela.
     perto = cv2.dilate(uniao_fios, disco(10))
     for p in ("m2", "m2-haste"):
@@ -461,10 +487,11 @@ def main() -> None:
     rng = np.random.default_rng(7)
     for p in pecas:
         m = brutas[p].astype(np.uint8)
-        if not p.startswith("wm-") and not p.startswith("mecha"):
+        frente = ("mecha", "fio-cobre")
+        if not p.startswith("wm-") and not p.startswith(frente):
             outras = np.zeros_like(m)
             for q in pecas:
-                if q != p and not q.startswith("wm-") and not q.startswith("mecha"):
+                if q != p and not q.startswith("wm-") and not q.startswith(frente):
                     outras |= brutas[q]
             m &= 1 - cv2.dilate(outras, ker)
         # suavização: gaussiana + limiar 0,5 (remove serrilhado sem engordar)

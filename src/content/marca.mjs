@@ -126,7 +126,7 @@ export const TIPOGRAFIA = [
 /** Itens de decisão: o que a cliente aprova, valida ou informa. [título, status, descrição] */
 export const DECISOES = [
   { grupo: "Aprovar", itens: [
-    ["Reconstrução vetorial da nova marca", "pendente", "Conferir a comparação com a referência (IoU 0,94) e os refinamentos: mecha lisa, sulcos entre fios, estrelas e filetes geométricos."],
+    ["Reconstrução vetorial da nova marca", "pendente", "Conferir a comparação com a referência (IoU 0,93) e os refinamentos: mecha lisa, sulcos entre fios, estrelas e filetes geométricos."],
     ["Versão Feminino — Claro", "pendente", "Petróleo + terracota sobre marfim, a partir da versão clara enviada. Alternativa: tom sobre tom (terracota e bronze)."],
     ["Versão Masculino — Azul", "pendente", "Champagne + bronze sobre azul-petróleo."],
     ["Assinatura institucional em bronze", "pendente", "Mesma peça sobre champagne e sobre petróleo."],
