@@ -14,6 +14,13 @@ output, variant = lib.args()[:2]
 SHOTS = os.path.join(lib.ROOT, "assets/screenshots")
 
 
+def tela(nome):
+    """Captura da landing conceitual no tema do universo (assets/renders/.cache/telas/<nome>-<universo>.png,
+    gerada por scripts/blender/capturar_telas.mjs); sem ela, a captura padrão do showroom."""
+    propria = os.path.join(lib.CACHE, "telas", f"{nome}-{lib.UNIVERSO}.png")
+    return propria if os.path.exists(propria) else os.path.join(SHOTS, f"{nome}.png")
+
+
 def rounded_slab(name, w, d, h, radius, material, location=(0, 0, 0)):
     """Placa de cantos arredondados (corpo de aparelho)."""
     bpy.ops.mesh.primitive_plane_add(size=1, location=location)
@@ -99,7 +106,7 @@ def phone(location, rotation_z, lean=0.0):
     W, H = 0.0715, 0.1475
     body = rounded_slab("corpo", W, H, 0.0078, 0.0105, lib.principled("titanio", "#8d939b", roughness=0.28, metallic=1.0), location=location)
     glass = screen_plane("moldura", W - 0.0016, H - 0.0016, dark, (location[0], location[1], location[2] + 0.00785), (0, 0, 0))
-    screen = screen_plane("tela", W - 0.0048, (W - 0.0048) * 844 / 390, screen_material("tela_movel", os.path.join(SHOTS, "showroom-mobile.png")), (location[0], location[1], location[2] + 0.0079), (0, 0, 0))
+    screen = screen_plane("tela", W - 0.0048, (W - 0.0048) * 844 / 390, screen_material("tela_movel", tela("showroom-mobile")), (location[0], location[1], location[2] + 0.0079), (0, 0, 0))
     for m in (glass, screen):
         bev = m.modifiers.new("cantos", "BEVEL")
         bev.affect = "VERTICES"
@@ -124,7 +131,7 @@ if variant == "22-notebook-landing":
     lid = rounded_slab("tampa", W, D, 0.006, 0.012, aluminium, location=(0, -D / 2, 0.0004))
     bezel = screen_plane("moldura", W - 0.004, D - 0.004, dark, (0, -D / 2, 0.0003), (math.pi, 0, 0))
     sw = W - 0.02
-    screen = screen_plane("tela", sw, sw * 900 / 1440, screen_material("tela", os.path.join(SHOTS, "showroom-desktop.png")), (0, -D / 2 - 0.004, 0.0002), (math.pi, 0, 0))
+    screen = screen_plane("tela", sw, sw * 900 / 1440, screen_material("tela", tela("showroom-desktop")), (0, -D / 2 - 0.004, 0.0002), (math.pi, 0, 0))
     for o in (lid, bezel, screen):
         o.parent = hinge
     hinge.rotation_euler = (math.radians(-112), 0, 0)

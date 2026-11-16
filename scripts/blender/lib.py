@@ -53,6 +53,9 @@ _PAPEIS = {
                       "mineral": P["nude"], "pervinca": P["bronze"], "prata": P["bronze"], "gelo": P["areiaClara"],
                       "perola": P["champagne"], "papel": P["areiaClara"], "branco_quente": P["marfim"]},
 }
+# Parede/fundo de marca (ambientes): petróleo no azul, champagne no claro, terracota no institucional.
+for _u, _c in (("azul", P["petroleo"]), ("claro", P["champagne"]), ("institucional", P["terracota"])):
+    _PAPEIS[_u]["parede_marca"] = _c
 PALETTE = {**_PAPEIS.get(UNIVERSO, _PAPEIS["azul"]), **P}
 _ISENTOS = {v.lower() for v in P.values()} | {"#000000", "#ffffff"}
 
@@ -102,7 +105,10 @@ def aquecer(hex_color):
     if L >= 70:                   # claros e metais prateados → champagne
         ua, ub, cc = _matiz(P["champagne"])
         return _hex_lab(L, ua * cc * 0.85, ub * cc * 0.85)
-    if L >= 38:                   # médios → taupe
+    if L >= 38:                   # médios → azul-petróleo acinzentado (azul) ou taupe (claro, institucional)
+        if UNIVERSO == "azul":
+            ua, ub, cc = _matiz(P["petroleo"])
+            return _hex_lab(L, ua * cc * 0.8, ub * cc * 0.8)
         ua, ub, cc = _matiz(P["taupe"])
         return _hex_lab(L, ua * cc, ub * cc)
     if UNIVERSO == "claro":       # escuros: terracota (claro) ou petróleo

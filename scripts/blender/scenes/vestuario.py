@@ -256,7 +256,7 @@ def necessaire():
     Wm, Hm = maps["size_mm"]
     lc = (0.0, 0.074)  # centro do monograma na face frontal (x, z em metros)
     rect = (lc[0] - Wm / 2000, lc[1] - Hm / 2000, Wm / 1000, Hm / 1000)
-    mat = la.embroidered_textile("linho_azul", "azul_original", PEARL, maps, rect, pitch=0.0006, kind="plain",
+    mat = la.embroidered_textile("linho_marca", CHARCOAL, PEARL, maps, rect, pitch=0.0006, kind="plain",
                                  thread_bump=0.6, thread_depth=0.0003, fabric_bump=0.8, thread_roughness=0.26, sheen=0.3,
                                  fabric_roughness=0.95, heather=0.1, slub=0.4)
     pouch.data.materials.append(mat)

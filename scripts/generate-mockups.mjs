@@ -23,7 +23,7 @@ const only = onlyArg ? (onlyArg.includes("=") ? onlyArg.split("=")[1] : argv[arg
 const exists = async (/** @type {string} */ p) => access(p).then(() => true, () => false);
 const magick = (/** @type {string[]} */ ...args) => execFileSync("magick", args, { stdio: ["ignore", "pipe", "inherit"] }).toString().trim();
 // Blender: MCM_BLENDER aponta para o executável (padrão: "blender" no PATH). O universo da peça vira MCM_UNIVERSO.
-const UNIVERSOS = { "feminino-claro": "claro", "masculino-azul": "azul", institucional: "institucional" };
+const UNIVERSOS = /** @type {Record<string, string>} */ ({ "feminino-claro": "claro", "masculino-azul": "azul", institucional: "institucional" });
 const blender = (/** @type {string} */ scene, /** @type {string} */ out, /** @type {string[]} */ args, /** @type {string} */ universo = "masculino-azul") =>
   execFileSync(process.env.MCM_BLENDER || "blender", ["-b", "--factory-startup", "-P", join(root, "scripts/blender/scenes", `${scene}.py`), "--", out, ...args],
     { env: { ...process.env, MCM_ROOT: root, MCM_UNIVERSO: UNIVERSOS[universo] ?? universo }, stdio: ["ignore", "ignore", "inherit"] });
@@ -51,13 +51,13 @@ async function produce(item) {
   } else if (fonte.tipo === "comparativo") {
     // Painel comparativo montado a partir de renders já prontos (mesma peça nos dois universos).
     const tiles = fonte.pecas.map((/** @type {string} */ s) => join(renders, `${s}.png`));
-    for (const t of tiles) if (!(await exists(t))) throw new Error(`comparativo ${item.slug}: falta ${t}`);
+    for (const /** @type {string} */ t of tiles) if (!(await exists(t))) throw new Error(`comparativo ${item.slug}: falta ${t}`);
     const [cols, tileW] = [fonte.colunas ?? tiles.length, fonte.largura ?? 1400];
     const gap = Math.round(tileW * 0.02);
     const rows = [];
     for (let r = 0; r < tiles.length; r += cols) {
       const row = join(cache, `${item.slug}-linha-${r}.png`);
-      const parts = tiles.slice(r, r + cols).flatMap((t) => ["(", t, "-resize", `${tileW}x${fonte.altura ?? tileW}^`, "-gravity", "center", "-extent", `${tileW}x${fonte.altura ?? tileW}`, ")"]);
+      const parts = tiles.slice(r, r + cols).flatMap((/** @type {string} */ t) => ["(", t, "-resize", `${tileW}x${fonte.altura ?? tileW}^`, "-gravity", "center", "-extent", `${tileW}x${fonte.altura ?? tileW}`, ")"]);
       magick(...parts, "-background", fonte.fundo ?? "#EAD9C6", "-splice", `${gap}x0`, "+append", "-chop", `${gap}x0`, row);
       rows.push(row);
     }

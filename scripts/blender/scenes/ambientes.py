@@ -102,7 +102,7 @@ def ceramic(name="ceramica", color="#e4e0d6", roughness=0.62):
 
 def balcao():
     lib.setup_render(2000, 2500, samples=512)
-    wall_mat = lib.plaster("microcimento_azul", "azul_original", scale=2.6, variation=0.1, bump=0.22, roughness=0.78, fine=900)
+    wall_mat = lib.plaster("microcimento_marca", "parede_marca", scale=2.6, variation=0.1, bump=0.22, roughness=0.78, fine=900)
     floor_mat = lib.stone("piso_pedra", color="#cfc9be", vein="#bdb5a7", scale=0.7, roughness=0.42, vein_strength=0.25, stretch=(1, 3, 1))
     ceil_mat = lib.principled("forro", "#ece9e3", roughness=0.9)
     trav = la.travertine("travertino", base="#c6bcaa", band="#a29179", pore="#7d705d", band_scale=30, pores=0.85)
@@ -134,11 +134,10 @@ def balcao():
         lib.box(f"ripa_lat_{i}", (0.03, slat_w, h - 0.085), location=(cx + 1.1 + 0.015, front + 0.03 + slat_w / 2 + i * (slat_w + gap), 0.08 + (h - 0.085) / 2), bevel=0.0015, segments=2, material=wood)
     top = lib.box("tampo", (2.3, depth + 0.03, 0.04), location=(cx, front + depth / 2 - 0.015, h + 0.02), bevel=0.002, segments=3, material=trav)
 
-    # Monograma em aço inox escovado: 0,72 m de altura, chapa 15 mm, afastado 25 mm da parede.
-    mono = lib.import_logo("mcm-monograma-uma-cor-preto", height=0.8, depth=0.015, bevel=0.0012, name="monograma")
-    mono.rotation_euler = (math.radians(90), 0, 0)
-    mono.location = (cx, -(0.025 + 0.0075), 1.93)
-    mono.data.materials.append(steel)
+    # Monograma em letras-caixa nas cores do universo: 0,72 m de altura, chapa 15 mm, afastado 25 mm da parede.
+    for mono in lib.import_logo_cores("mcm-monograma-uma-cor-preto", height=0.8, depth=0.015, bevel=0.0012, name="monograma"):
+        mono.rotation_euler = (math.radians(90), 0, 0)
+        mono.location = (cx, -(0.025 + 0.0075), 1.93)
 
     # Objetos sobre o tampo: vaso cerâmico fosco com galho, porta-cartões em travertino.
     top_z = h + 0.04
@@ -253,7 +252,7 @@ def vidro():
     lib.box("piso", (8, 10, 0.02), location=(0, 0, -0.01), material=floor_mat)
     # Sala de lá (desfocada): parede em microcimento azul atrás do logo, reboco pérola nas laterais,
     # aparador de madeira, planta, arandela quente e janela clara à direita.
-    back_blue = lib.plaster("parede_azul", "azul_original", scale=2, variation=0.08)
+    back_blue = lib.plaster("parede_marca", "parede_marca", scale=2, variation=0.08)
     back_perola = lib.plaster("parede_perola", "perola", scale=2, variation=0.05)
     lib.box("parede_fundo", (2.6, 0.1, 3.0), location=(-0.75, 4.05, 1.5), material=back_blue)
     lib.box("parede_fundo_e", (3, 0.1, 3.0), location=(-3.55, 4.05, 1.5), material=back_perola)
