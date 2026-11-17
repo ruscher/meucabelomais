@@ -62,7 +62,8 @@
 .s-duo-half { display: grid; place-items: center; align-content: center; gap: 36px; }
 .s-duo-half img { width: 720px; }
 .s-duo-half p { margin: 0; font: 700 22px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
-.s-duo-note { position: absolute; left: 0; right: 0; bottom: 56px; text-align: center; margin: 0; font: italic 400 34px/1 var(--serif); color: var(--mcm-taupe); mix-blend-mode: normal; }
+/* Legenda sobre a divisa das metades: selo marfim para manter contraste nos dois fundos. */
+.s-duo-note { position: absolute; left: 50%; bottom: 56px; transform: translateX(-50%); width: max-content; margin: 0; padding: 14px 32px; border-radius: 999px; background: var(--mcm-marfim); border: 1px solid var(--mcm-champagne-borda); font: italic 400 30px/1 var(--serif); color: var(--mcm-petroleo); }
 .s-plates { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .s-plates div { aspect-ratio: 4 / 3; display: grid; place-items: center; border-radius: 12px; padding: 40px; border: 1px solid rgb(128 106 98 / .25); }
 .s-plates img { width: 100%; }

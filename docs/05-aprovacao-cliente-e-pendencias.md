@@ -4,7 +4,7 @@ Fonte viva: `src/content/marca.mjs → DECISOES` (também na rota `/decisoes/`).
 
 ## Para aprovar
 
-- [ ] Reconstrução vetorial representa a nova marca (ver `docs/01` e `assets/brand/audit/`).
+- [ ] Master vetorial ajustado (C, dois fios, “Meu Cabelo Mais” em três palavras) representa a nova marca (ver `docs/01` e `assets/brand/audit/`).
 - [ ] Refinamentos: fios da mecha lisos, sulcos entre fios e letras, estrelas e filetes geométricos.
 - [ ] Feminino — Claro (petróleo + terracota sobre marfim) — ou alternativa tom sobre tom.
 - [ ] Masculino — Azul (champagne + bronze sobre petróleo).

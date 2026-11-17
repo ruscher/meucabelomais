@@ -115,20 +115,20 @@ export function landing(/** @type {Ctx} */ ctx) {
   <div class="inner opening-copy">
     <p class="eyebrow">Nova identidade · ${PROJETO.data} ${status("conceito")}</p>
     <h1 id="titulo-abertura">Uma marca. <em>Dois universos.</em></h1>
-    <p class="lead">O monograma M–C–M atravessado pela mecha, reconstruído em vetor e vestido em duas atmosferas igualmente premium: <strong>Feminino — Claro</strong> e <strong>Masculino — Azul</strong>. Troque o universo no topo da página a qualquer momento.</p>
+    <p class="lead">O monograma M–C–M atravessado pela mecha, desenhado em vetor e vestido em duas atmosferas igualmente premium: <strong>Feminino — Claro</strong> e <strong>Masculino — Azul</strong>. Troque o universo no topo da página a qualquer momento.</p>
     <div class="actions"><a class="button fill" href="/apresentacao/">Ver a apresentação <span class="arrow" aria-hidden="true">→</span></a><a class="button" href="#universos">Comparar universos</a></div>
   </div>
 </section>
 
 <section class="section" id="nova-marca">
   <div class="inner">
-    <div class="section-head reveal"><div><p class="eyebrow">A nova marca ${status("validado")}</p><h2 class="h2">Da imagem de referência ao vetor real.</h2></div><p class="lead">A arte recebida em PNG foi reconstruída em curvas Bézier: monograma, mecha, estrelas, filetes e o nome. Nenhuma imagem embutida, nenhuma fonte — o mesmo desenho em qualquer escala.</p></div>
-    <figure class="figure reveal"><img src="/images/auditoria/nova-logo-comparacao.webp" alt="Painel com a referência PNG, o SVG reconstruído, o contorno do SVG sobre a referência e o mapa de diferenças" width="2030" height="1500" loading="lazy"><figcaption>Referência original (sem alteração) · SVG reconstruído na paleta oficial · contorno sobreposto · mapa de diferenças. Relatório completo em assets/brand/audit/verificacao-svg.md.</figcaption></figure>
+    <div class="section-head reveal"><div><p class="eyebrow">A nova marca ${status("validado")}</p><h2 class="h2">Um master vetorial, ajustado à mão.</h2></div><p class="lead">O conceito em PNG virou curvas Bézier e foi refinado à mão: o C, os dois fios da mecha e o nome “Meu Cabelo Mais”. Nenhuma imagem embutida, nenhuma fonte — o mesmo desenho em qualquer escala.</p></div>
+    <figure class="figure reveal"><img src="/images/auditoria/nova-logo-comparacao.webp" alt="Painel com o master ajustado, o kit gerado na paleta oficial, o contorno do kit sobre o master e o mapa de diferenças" width="2030" height="1500" loading="lazy"><figcaption>Master ajustado (sem alteração) · kit gerado na paleta oficial · contorno sobreposto · mapa de diferenças. Relatório completo em assets/brand/audit/verificacao-svg.md.</figcaption></figure>
     <div class="facts" style="margin-top:1.5rem">
-      <div class="fact">${status("validado")}<h3>Fidelidade medida</h3><p>Silhueta coincide 93% com a referência (IoU); o wordmark, 98%. As diferenças são refinamentos declarados.</p></div>
+      <div class="fact">${status("validado")}<h3>Fidelidade medida</h3><p>Todas as versões reproduzem o master ponto a ponto (IoU 1,000). Só a cor muda.</p></div>
       <div class="fact">${status("validado")}<h3>Três motores</h3><p>librsvg, Inkscape e Chromium renderizam o mesmo desenho, sem perda de traço.</p></div>
       <div class="fact">${status("validado")}<h3>Kit completo</h3><p>56 SVGs, PDF e EPS para fornecedores, PNG transparente, ícones e favicons.</p></div>
-      <div class="fact">${status("pendente")}<h3>Aprovação da cliente</h3><p>A reconstrução é fiel, não literal: um PNG com luz e relevo não define cada curva sozinho.</p></div>
+      <div class="fact">${status("pendente")}<h3>Aprovação da cliente</h3><p>Desenho final do master, versões de cor e grafia do nome aguardam o aceite da cliente.</p></div>
     </div>
   </div>
 </section>
@@ -223,7 +223,7 @@ ${pares.length ? `<section class="section raised" id="comparativo">
     <div class="downloads">${ENTREGAVEIS.map(([t, d, href]) => `<a class="download" href="${href}"><h3>${t}</h3><p>${d}</p><span class="link">${href.endsWith("/") ? "Abrir" : "Baixar"}</span></a>`).join("")}</div>
   </div>
 </section>`;
-  return layout({ page: "inicio", path: "/", title: "MeuCabeloMais — nova identidade", description: "Showroom da nova identidade MeuCabeloMais: monograma MCM reconstruído em vetor, universos Feminino — Claro e Masculino — Azul, paleta, aplicações e aprovação.", body });
+  return layout({ page: "inicio", path: "/", title: "MeuCabeloMais — nova identidade", description: "Showroom da nova identidade MeuCabeloMais: monograma MCM em vetor, universos Feminino — Claro e Masculino — Azul, paleta, aplicações e aprovação.", body });
 }
 
 /* ------------------------------------------------------------------ Aplicações */
@@ -314,7 +314,7 @@ export function decisoes(/** @type {Ctx} */ _ctx) {
 <section class="section raised">
   <div class="inner split">
     <div class="stack"><p class="eyebrow">O que a cliente está aprovando</p><h2 class="h2">Checklist simples.</h2><p class="lead">Marque mentalmente cada item na reunião; o que ficar em aberto vira pendência registrada.</p></div>
-    <ul class="checklist">${["A reconstrução vetorial representa a nova marca", "Feminino — Claro: cores e atmosfera", "Masculino — Azul: cores e atmosfera", "Assinatura institucional em bronze", "Grafia: MeuCabeloMais (logo) / Meu Cabelo Mais (texto)", "Tipografia de apoio (Bodoni Moda + Lato)", "Paleta oficial e tons derivados", "Uso dos universos sem restrição por gênero", "Seguir para discovery e dados reais", "Autorizar provas físicas com fornecedores"].map((t) => `<li>${t}</li>`).join("")}</ul>
+    <ul class="checklist">${["O master vetorial representa a nova marca", "Feminino — Claro: cores e atmosfera", "Masculino — Azul: cores e atmosfera", "Assinatura institucional em bronze", "Grafia: MeuCabeloMais (logo) / Meu Cabelo Mais (texto)", "Tipografia de apoio (Bodoni Moda + Lato)", "Paleta oficial e tons derivados", "Uso dos universos sem restrição por gênero", "Seguir para discovery e dados reais", "Autorizar provas físicas com fornecedores"].map((t) => `<li>${t}</li>`).join("")}</ul>
   </div>
 </section>
 <section class="section">

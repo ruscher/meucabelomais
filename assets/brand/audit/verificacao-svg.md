@@ -2,35 +2,34 @@
 
 Gerado por `python3 scripts/auditar_vetor.py` (não editar à mão).
 
-## Referência
+## Master
 
-- Arquivo: `assets/brand/source/nova-logo-mcm-referencia.png` — SHA-256 `4571d56cd3b5081b4b9e6e9a61feccf597b5d12c5988eb7970483c2657b49486`.
-- A referência é um raster 1254 × 1254 px com relevo, brilho, sombra projetada e textura de fundo.
-- A silhueta de comparação usa o mesmo limiar da vetorização (L* > 36 após desfoque de 0,6 px).
+- Arquivo: `assets/brand/source/mcm-master-ajustado.svg` — SHA-256 `d90a45d7258901f9766a9ea67e3d40d29f84c2dc8e21c5131d69f9e5a0278361`.
+- SVG ajustado à mão no Inkscape (curvas do C, dos fios e do wordmark aprovadas). É a fonte única da geometria:
+  `python3 scripts/importar_master_svg.py` grava `assets/brand/vector/mcm-partes.json`, de onde sai todo o kit.
+- Cores e gradientes do arquivo de origem não são copiados: o kit aplica a paleta oficial por papel.
 
-## Fidelidade de silhueta (SVG × referência)
+## Fidelidade de silhueta (kit × master)
 
 | Região | IoU | Distância mediana do contorno (px) | Distância P95 (px) |
 | --- | --- | --- | --- |
-| monograma + mecha + estrela | 0.937 | 0.00 | 1.40 |
-| wordmark | 0.985 | 0.00 | 0.00 |
-| filetes + estrela inferior | 0.551 | 1.00 | 2.00 |
-| **Total** | **0.932** | | |
+| monograma + mecha + estrela | 1.000 | 0.00 | 0.00 |
+| wordmark | 0.999 | 0.00 | 0.00 |
+| filetes + estrela inferior | 1.000 | 0.00 | 0.00 |
+| **Total** | **1.000** | | |
 
-Leitura: IoU 1,0 seria coincidência pixel a pixel. As diferenças remanescentes vêm de decisões documentadas —
-sulcos de ~1,6 px entre a mecha e as letras (na referência são sombras), fios da mecha reconstruídos como faixas lisas
-(a referência tem ranhuras de relevo), estrelas e filetes redesenhados geometricamente — e do halo de brilho da referência.
-Ver `nova-logo-comparacao.png` (vermelho = só na referência; azul = só no SVG) e `nova-logo-zoom.png`.
+Leitura: 1,000 seria coincidência pixel a pixel; o resíduo é antisserrilhado de borda. Ver `nova-logo-comparacao.png`
+(vermelho = só no master; azul = só no kit) e `nova-logo-zoom.png`.
 
-Estrelas (ajuste geométrico, IoU com a silhueta): superior 0.956, inferior 0.943.
+Para registro, a silhueta do kit coincide 0.474 (IoU) com o PNG conceitual original (`assets/brand/source/nova-logo-mcm-referencia.png`): a diferença é o redesenho aprovado — wordmark em três palavras, pingo do “i” redondo, C e fios redesenhados.
 
 ## Motores de renderização independentes
 
 | Motor A | Motor B | Diferença média de cobertura | Pixels com diferença > 25% |
 | --- | --- | --- | --- |
 | librsvg (rsvg-convert) | Inkscape 1.x | 0.0000 | 0.000% |
-| librsvg (rsvg-convert) | Chromium/Chrome (Playwright) | 0.0003 | 0.000% |
-| Inkscape 1.x | Chromium/Chrome (Playwright) | 0.0003 | 0.000% |
+| librsvg (rsvg-convert) | Chromium/Chrome (Playwright) | 0.0002 | 0.000% |
+| Inkscape 1.x | Chromium/Chrome (Playwright) | 0.0002 | 0.000% |
 
 Diferenças residuais concentram-se no antisserrilhado das bordas; nenhum motor perde ou acrescenta formas.
 
@@ -42,22 +41,19 @@ Diferenças residuais concentram-se no antisserrilhado das bordas; nenhum motor 
 
 | Arquivo | Paths | Segmentos Bézier/retos | Tamanho |
 | --- | --- | --- | --- |
-| `mcm-feminino-claro.svg` | 25 | 998 | 43 KB |
-| `mcm-flat-uma-cor.svg` | 25 | 998 | 43 KB |
-| `mcm-horizontal-masculino-azul.svg` | 22 | 986 | 43 KB |
-| `mcm-icone-masculino-azul.svg` | 7 | 505 | 22 KB |
-| `mcm-institucional.svg` | 25 | 998 | 43 KB |
-| `mcm-masculino-azul-metalico.svg` | 25 | 998 | 45 KB |
-| `mcm-masculino-azul.svg` | 25 | 998 | 43 KB |
-| `mcm-master-contornos.svg` | 25 | 998 | 43 KB |
-| `mcm-master-editavel.svg` | 25 | 998 | 45 KB |
-| `mcm-monograma.svg` | 8 | 509 | 22 KB |
-| `mcm-wordmark.svg` | 14 | 477 | 21 KB |
+| `mcm-feminino-claro.svg` | 15 | 312 | 11 KB |
+| `mcm-flat-uma-cor.svg` | 15 | 312 | 11 KB |
+| `mcm-horizontal-masculino-azul.svg` | 12 | 300 | 11 KB |
+| `mcm-icone-masculino-azul.svg` | 6 | 79 | 3 KB |
+| `mcm-institucional.svg` | 15 | 312 | 11 KB |
+| `mcm-masculino-azul-metalico.svg` | 15 | 312 | 13 KB |
+| `mcm-masculino-azul.svg` | 15 | 312 | 11 KB |
+| `mcm-master-contornos.svg` | 15 | 312 | 11 KB |
+| `mcm-master-editavel.svg` | 15 | 312 | 13 KB |
+| `mcm-monograma.svg` | 7 | 83 | 3 KB |
+| `mcm-wordmark.svg` | 5 | 217 | 7 KB |
 
 ## Limitações declaradas
 
-- Não é uma cópia literal: um único PNG com efeitos de luz não define a geometria exata de cada curva. O SVG é uma
-  reconstrução fiel da silhueta, com refinamentos óticos explícitos (acima), sujeita à aprovação da cliente.
-- A referência clara enviada pela cliente (`nova-logo-mcm-referencia-clara.png`) é outra geração da mesma ideia, com
-  proporções diferentes; ela orientou as cores do universo claro, não a geometria.
-- O wordmark é traçado da própria referência (não há fonte equivalente licenciada); por isso não existe versão com texto vivo.
+- O wordmark está em curvas no master; não existe versão com texto vivo (não depende de fonte instalada).
+- A referência clara enviada pela cliente (`nova-logo-mcm-referencia-clara.png`) orientou só as cores do universo claro.
