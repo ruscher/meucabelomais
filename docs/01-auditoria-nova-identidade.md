@@ -6,6 +6,7 @@
 | --- | --- | --- | --- |
 | `assets/brand/source/nova-logo-mcm-referencia.png` | kit `nova-logo-mcm.png` (= `logo-escuro-meumaiscabelo.png`, mesmo hash) | `4571d56c…7b49486` | **Master visual** da geometria |
 | `assets/brand/source/nova-logo-mcm-referencia-clara.png` | `logo-clara-meumaiscabelo.png`, enviada pela cliente | `770b1535…ee5beb9` | Referência de **cor** do universo claro |
+| `assets/brand/source/mcm-master-ajustado.svg` | `mcm-masculino-azul-metalico-com-fundo.svg` ajustado à mão no Inkscape (16/11/2026, 22h10) | `d90a45d7…0278361` | **Master da geometria** (substitui a vetorização automática) |
 | `assets/brand/source/paleta-oficial.png` | `paleta-oficial.png` | `761ea844…7848b0a` | Seis HEX prescritivos |
 | `assets/brand/source/paleta-vertical-para-consulta.png` | `paleta-vertical-para-consulta.png` | `85b26973…20e8` | Consulta (mesmos HEX) |
 
@@ -32,13 +33,30 @@ Os PNGs ficam arquivados sem edição. O prompt e o LEIA-ME do kit estão em `ma
 | Versão clara da cliente | Outra geração da mesma ideia, proporções diferentes (IoU 0,13 contra a escura) | Usada apenas para cores do universo claro |
 | Escala | Wordmark com ~100 px de versal na referência | Traçado em superamostragem 4× com limiar subpixel |
 
+## Master ajustado à mão (16/11/2026)
+
+A vetorização automática do PNG (seções acima) serviu de ponto de partida. Sobre ela, as curvas foram
+ajustadas à mão no Inkscape, e esse SVG passou a ser a **fonte única da geometria**:
+
+| Elemento | Mudança no master |
+| --- | --- |
+| C | Bojo e ponta que sobe redesenhados; o C é cortado onde os fios passam (sem sobreposição) |
+| Mecha | Dois fios (o fio acobreado separado deixou de existir), afastados ~2 px do C e entre si |
+| M direito | Haste interna ao bojo do C como peça própria; recortes onde os fios passam |
+| Wordmark | “Meu Cabelo Mais” em três palavras com espaço, desenho serifado novo, pingo do “i” redondo |
+| Estrelas e filetes | Reposicionados no eixo do conjunto |
+
+`python3 scripts/importar_master_svg.py` lê o master (sem transformações, coordenadas no quadro 1254 × 1254),
+converte cada path para comandos absolutos e grava `assets/brand/vector/mcm-partes.json`. As cores e gradientes do
+arquivo de origem não são copiados: o kit aplica a paleta oficial por papel (letra, cobre, fio, estrela, filete).
+
 ## Resultado medido
 
-- IoU de silhueta SVG × referência: **0,932** no total (monograma 0,937; wordmark 0,985; filetes 0,551 por decisão acima).
-- Distância P95 do contorno: 1,4 px no monograma, 0 px no wordmark (px da referência).
-- librsvg, Inkscape e Chromium: diferença média de cobertura ≤ 0,0003.
-- Detalhes, painéis e zoom: `assets/brand/audit/verificacao-svg.md`, `nova-logo-comparacao.png`, `nova-logo-zoom.png`.
+- IoU de silhueta kit × master: **1,000** no total (monograma 1,000; wordmark 0,999; filetes 1,000).
+- librsvg, Inkscape e Chromium: 0,000% de pixels com diferença acima de 25%.
+- Para registro: kit × PNG conceitual = 0,47 — é o tamanho do redesenho, não um erro.
+- Fios × letras: nenhuma sobreposição; folga mínima de 1,95 px (C) a 4,2 px (haste do M). As versões em uma cor
+  continuam legíveis e o 3D extruda cada peça sem interferência.
+- Detalhes e painéis: `assets/brand/audit/verificacao-svg.md`, `nova-logo-comparacao.png`, `nova-logo-zoom.png`.
 
-A queda de IoU de 0,940 para 0,932 na revisão de 16/11 é esperada: o C deixou de copiar as sombras da referência onde passa sob a mecha.
-
-**A reconstrução é fiel, não literal.** Os refinamentos acima precisam da aprovação da cliente.
+O desenho final do master ainda depende do aceite da cliente (doc 05).

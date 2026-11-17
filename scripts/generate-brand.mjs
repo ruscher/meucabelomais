@@ -1,5 +1,5 @@
 // Gera o kit da nova identidade MCM a partir de assets/brand/vector/mcm-partes.json
-// (reconstrução vetorial da referência, ver scripts/vetorizar_referencia.py).
+// (master SVG ajustado à mão, importado por scripts/importar_master_svg.py).
 // Todas as variantes compartilham exatamente a mesma geometria; só mudam cor e acabamento.
 import { execFileSync } from "node:child_process";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
@@ -123,7 +123,7 @@ const SHA = partes.sha256_fonte.slice(0, 8);
 const svgDoc = (titulo, vb, body, { defs = "", fundo, extra = "" } = {}) => `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(" ")}" width="${Math.round(vb[2] * 2)}" height="${Math.round(vb[3] * 2)}" role="img" aria-labelledby="titulo"${extra}>
 <title id="titulo">${titulo}</title>
-<!-- Meu Cabelo Mais · nova identidade MCM · reconstrução vetorial da referência (SHA-256 ${SHA}…) · paths Bézier, sem fontes nem imagens. -->
+<!-- Meu Cabelo Mais · nova identidade MCM · geometria do master SVG ajustado (SHA-256 ${SHA}…) · paths Bézier, sem fontes nem imagens. -->
 ${defs ? `<defs>${defs}</defs>` : ""}${fundo ? `<rect x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" fill="${fundo}"/>` : ""}
 ${body}
 </svg>
@@ -255,8 +255,8 @@ await cp(join(vector, "mcm-icone-masculino-azul.svg"), join(publicBrand, "icone.
 const lista = saidas.map(([n, t]) => `- \`${n}.svg\` — ${t}`).join("\n");
 await writeFile(join(deliver, "LEIA-ME.md"), `# Kit de identidade — MeuCabeloMais (nova marca MCM)
 
-Todos os arquivos derivam da reconstrução vetorial da referência
-\`assets/brand/source/nova-logo-mcm-referencia.png\` (SHA-256 \`${partes.sha256_fonte.slice(0, 8)}…\`).
+Todos os arquivos derivam do master vetorial ajustado à mão
+\`${partes.fonte}\` (SHA-256 \`${partes.sha256_fonte.slice(0, 8)}…\`), com a paleta oficial aplicada por papel.
 São paths Bézier reais: sem imagens embutidas, sem fontes, sem links externos.
 
 ## Qual arquivo usar

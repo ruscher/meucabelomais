@@ -10,13 +10,13 @@
 
 | Área | Antes | Agora |
 | --- | --- | --- |
-| Master | SVG do monograma em crescente | Reconstrução vetorial da referência PNG (`scripts/vetorizar_referencia.py` → `mcm-partes.json`) |
+| Master | SVG do monograma em crescente | Master SVG ajustado à mão (`assets/brand/source/mcm-master-ajustado.svg` → `scripts/importar_master_svg.py` → `mcm-partes.json`). A vetorização do PNG (`scripts/vetorizar_referencia.py`) fica como histórico |
 | Kit | 20 SVGs | 56 SVGs por universo + PDF/EPS/PNG/ícones (`scripts/generate-brand.mjs`) |
 | Cor | Prata/carvão (Editorial Silver) | Seis HEX oficiais + derivados rastreáveis (`src/content/paleta.mjs`) |
 | Site | Uma atmosfera, três rotas visuais | Tokens semânticos, seletor Claro/Azul, landing com hero 50/50 |
 | Manual / deck | v2.0 | Reescritos para a nova marca |
 | Mockups | 32, marca antiga | Re-renderizados por universo (cenas Blender existentes parametrizadas) |
-| Auditoria | — | `scripts/auditar_vetor.py` (IoU, contorno, três motores) |
+| Auditoria | — | `scripts/auditar_vetor.py` (kit × master: IoU, contorno, três motores) |
 
 ## Pipeline preservado
 
@@ -33,7 +33,7 @@ Mantidas: `/`, `/aplicacoes/`, `/manual/`, `/apresentacao/`, `/decisoes/` (agora
 
 ## Ordem de execução
 
-1. `python3 scripts/vetorizar_referencia.py` → geometria.
+1. `npm run generate:vector` (`scripts/importar_master_svg.py`) → geometria a partir do master SVG.
 2. `npm run generate:brand` → kit.
 3. `python3 scripts/auditar_vetor.py` → evidências.
 4. `npm run render` (Blender) → `npm run generate:mockups`.

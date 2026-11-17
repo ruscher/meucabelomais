@@ -15,6 +15,7 @@ test("referências e legado preservados por hash", async () => {
   const esperado = {
     "assets/brand/source/nova-logo-mcm-referencia.png": "4571d56cd3b5081b4b9e6e9a61feccf597b5d12c5988eb7970483c2657b49486",
     "assets/brand/source/nova-logo-mcm-referencia-clara.png": "770b1535bfc933ecfc375b89fabd9c336b1c80ab39ec94728939a3930ee5beb9",
+    "assets/brand/source/mcm-master-ajustado.svg": "d90a45d7258901f9766a9ea67e3d40d29f84c2dc8e21c5131d69f9e5a0278361",
     "assets/brand/source/paleta-oficial.png": "761ea844b72ab62de99036baee1223406634c566f6df6c0e19244297d7848b0a",
     "archive/identidade-v1/logo-meu-cabelo-mais.svg": "329ddae76900ba22e8f888f5e8cb507822444db386c5ea5b748316e08a1911fb",
     "material/logo-meu-cabelo-mais.svg": "329ddae76900ba22e8f888f5e8cb507822444db386c5ea5b748316e08a1911fb"
@@ -45,7 +46,7 @@ test("kit vetorial: arquivos exigidos, paths reais, sem raster, fonte ou link ex
 test("mesma geometria em todos os universos", async () => {
   const geometria = async (/** @type {string} */ f) => [...(await readFile(`${VEC}/${f}.svg`, "utf8")).matchAll(/<path id="([^"]+)"[^>]*\sd="([^"]+)"/g)].map((m) => `${m[1]}:${m[2]}`).sort();
   const base = await geometria("mcm-masculino-azul");
-  assert.ok(base.length >= 20);
+  assert.ok(base.length >= 15, `peças: ${base.length}`); // 6 do monograma + estrela + 5 do wordmark + 3 do ornamento
   for (const f of ["mcm-feminino-claro", "mcm-institucional", "mcm-flat-uma-cor", "mcm-masculino-azul-metalico", "mcm-feminino-claro-metalico", "mcm-master-contornos"]) {
     assert.deepEqual(await geometria(f), base, f);
   }
@@ -54,7 +55,7 @@ test("mesma geometria em todos os universos", async () => {
 test("reconstrução auditada: fidelidade e motores registrados", async () => {
   const md = await readFile("assets/brand/audit/verificacao-svg.md", "utf8");
   const iou = Number(md.match(/\*\*Total\*\* \| \*\*([\d.]+)\*\*/)?.[1]);
-  assert.ok(iou >= 0.9, `IoU ${iou}`);
+  assert.ok(iou >= 0.99, `IoU kit × master ${iou}`);
   assert.match(md, /Inkscape/);
   assert.match(md, /Chromium/);
   assert.ok(await exists("assets/brand/audit/nova-logo-comparacao.png"));

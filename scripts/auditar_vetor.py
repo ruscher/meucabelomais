@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Auditoria da reconstrução vetorial: referência PNG × SVG.
+"""Auditoria do kit vetorial: master SVG aprovado × arquivos gerados (e, para registro, × PNG de referência).
 
 Gera:
   assets/brand/audit/nova-logo-comparacao.png   original | vetor | sobreposição | diferença
   assets/brand/audit/nova-logo-zoom.png         recortes a 200% (curvas críticas)
   assets/brand/audit/verificacao-svg.md         métricas, motores de renderização e checagens dos arquivos
-Métricas honestas: a referência tem relevo, brilho e sombra; a silhueta dela é obtida pelo mesmo limiar
-usado na vetorização (L* > 36), e a comparação é de silhueta, não de cor.
+O master é o SVG ajustado à mão (assets/brand/source/mcm-master-ajustado.svg); o kit deve reproduzi-lo.
+A comparação com o PNG original é só informativa: o master redesenhou o wordmark e refinou as curvas.
 """
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
 REF = ROOT / "assets/brand/source/nova-logo-mcm-referencia.png"
+MASTER = ROOT / "assets/brand/source/mcm-master-ajustado.svg"
 VEC = ROOT / "assets/brand/vector"
 AUDIT = ROOT / "assets/brand/audit"
 N = 1254
@@ -52,7 +53,7 @@ def inkscape(svg: str) -> np.ndarray:
         p = Path(t) / "a.svg"
         p.write_text(svg)
         subprocess.run(["inkscape", str(p), "--export-type=png", f"--export-filename={t}/a.png",
-                        f"--export-width={N * 2}"], check=True, capture_output=True)
+                        f"--export-width={N * 2}", "--export-background-opacity=0"], check=True, capture_output=True)
         return cv2.imread(str(Path(t) / "a.png"), cv2.IMREAD_UNCHANGED)
 
 
@@ -81,6 +82,18 @@ def silhueta_ref() -> np.ndarray:
     return cv2.GaussianBlur(L, (0, 0), 0.6) > 36
 
 
+def master_svg(fundo: str | None = None) -> str:
+    """Master no quadro 0 0 1254 1254 (mesmas coordenadas), sem o retângulo de fundo."""
+    s = MASTER.read_text()
+    s = re.sub(r'<rect\b[^>]*id="rect16"[^>]*/>', "", s, flags=re.S)
+    s = re.sub(r'viewBox="[^"]*"', f'viewBox="0 0 {N} {N}"', s, count=1)
+    s = re.sub(r'(<svg\b[^>]*?)\swidth="[^"]*"', rf'\1 width="{N * 2}"', s, count=1, flags=re.S)
+    s = re.sub(r'(<svg\b[^>]*?)\sheight="[^"]*"', rf'\1 height="{N * 2}"', s, count=1, flags=re.S)
+    if fundo:
+        s = re.sub(r'(<metadata)', f'<rect width="{N}" height="{N}" fill="{fundo}"/>\\1', s, count=1)
+    return s
+
+
 def contorno(m: np.ndarray) -> np.ndarray:
     m8 = m.astype(np.uint8)
     return (m8 - cv2.erode(m8, np.ones((3, 3), np.uint8))).astype(bool)
@@ -88,8 +101,9 @@ def contorno(m: np.ndarray) -> np.ndarray:
 
 def main() -> None:
     AUDIT.mkdir(parents=True, exist_ok=True)
-    ref_rgb = cv2.imread(str(REF))
-    ref = silhueta_ref()
+    ref_png = silhueta_ref()
+    ref_rgb = cv2.resize(rsvg(master_svg("#244050"))[..., :3], (N, N), interpolation=cv2.INTER_AREA)
+    ref = alfa(rsvg(master_svg())) > 0.5
     flat = quadro("mcm-master-contornos")
     motores = {"librsvg (rsvg-convert)": rsvg(flat), "Inkscape 1.x": inkscape(flat), "Chromium/Chrome (Playwright)": chromium(flat)}
     alfas = {k: alfa(v) for k, v in motores.items()}
@@ -109,6 +123,7 @@ def main() -> None:
         linhas.append((nome, iou, float(np.median(d)), float(np.percentile(d, 95))))
     a, b = ref, vet
     iou_total = (a & b).sum() / max((a | b).sum(), 1)
+    iou_png = (ref_png & vet).sum() / max((ref_png | vet).sum(), 1)
 
     # Concordância entre motores (cobertura alfa).
     nomes = list(alfas)
@@ -130,7 +145,7 @@ def main() -> None:
     dif[~ref & vet] = (220, 140, 40)
     crop = (slice(250, 1000), slice(120, 1135))
     paineis = [ref_rgb[crop], metal[crop], sobre[crop], dif[crop]]
-    rot = ["Referencia PNG (sem alteracao)", "SVG reconstruido (metalico, paleta oficial)", "Contorno do SVG sobre a referencia", "Cinza: coincide  Vermelho: so na referencia  Azul: so no SVG"]
+    rot = ["Master SVG ajustado (sem alteracao)", "Kit gerado (metalico, paleta oficial)", "Contorno do kit sobre o master", "Cinza: coincide  Vermelho: so no master  Azul: so no kit"]
     out = []
     for img, t in zip(paineis, rot):
         img = img.copy()
@@ -176,20 +191,20 @@ def main() -> None:
 
     md = ["# Verificação do SVG — nova identidade MCM", "",
           "Gerado por `python3 scripts/auditar_vetor.py` (não editar à mão).", "",
-          "## Referência", "",
-          f"- Arquivo: `assets/brand/source/nova-logo-mcm-referencia.png` — SHA-256 `{partes['sha256_fonte']}`.",
-          "- A referência é um raster 1254 × 1254 px com relevo, brilho, sombra projetada e textura de fundo.",
-          "- A silhueta de comparação usa o mesmo limiar da vetorização (L* > 36 após desfoque de 0,6 px).", "",
-          "## Fidelidade de silhueta (SVG × referência)", "",
+          "## Master", "",
+          f"- Arquivo: `{partes['fonte']}` — SHA-256 `{partes['sha256_fonte']}`.",
+          "- SVG ajustado à mão no Inkscape (curvas do C, dos fios e do wordmark aprovadas). É a fonte única da geometria:",
+          "  `python3 scripts/importar_master_svg.py` grava `assets/brand/vector/mcm-partes.json`, de onde sai todo o kit.",
+          "- Cores e gradientes do arquivo de origem não são copiados: o kit aplica a paleta oficial por papel.", "",
+          "## Fidelidade de silhueta (kit × master)", "",
           "| Região | IoU | Distância mediana do contorno (px) | Distância P95 (px) |", "| --- | --- | --- | --- |"]
     md += [f"| {n} | {i:.3f} | {m:.2f} | {p:.2f} |" for n, i, m, p in linhas]
     md += [f"| **Total** | **{iou_total:.3f}** | | |", "",
-           "Leitura: IoU 1,0 seria coincidência pixel a pixel. As diferenças remanescentes vêm de decisões documentadas —",
-           "sulcos de ~1,6 px entre a mecha e as letras (na referência são sombras), fios da mecha reconstruídos como faixas lisas",
-           "(a referência tem ranhuras de relevo), estrelas e filetes redesenhados geometricamente — e do halo de brilho da referência.",
-           "Ver `nova-logo-comparacao.png` (vermelho = só na referência; azul = só no SVG) e `nova-logo-zoom.png`.", "",
-           "Estrelas (ajuste geométrico, IoU com a silhueta): superior "
-           f"{partes['estrelas']['superior']['iou']}, inferior {partes['estrelas']['inferior']['iou']}.", "",
+           "Leitura: 1,000 seria coincidência pixel a pixel; o resíduo é antisserrilhado de borda. Ver `nova-logo-comparacao.png`",
+           "(vermelho = só no master; azul = só no kit) e `nova-logo-zoom.png`.", "",
+           f"Para registro, a silhueta do kit coincide {iou_png:.3f} (IoU) com o PNG conceitual original "
+           "(`assets/brand/source/nova-logo-mcm-referencia.png`): a diferença é o redesenho aprovado — wordmark em três palavras, "
+           "pingo do “i” redondo, C e fios redesenhados.", "",
            "## Motores de renderização independentes", "",
            "| Motor A | Motor B | Diferença média de cobertura | Pixels com diferença > 25% |", "| --- | --- | --- | --- |"]
     md += [f"| {a} | {b} | {m:.4f} | {p:.3f}% |" for a, b, m, p in concord]
@@ -204,13 +219,10 @@ def main() -> None:
                                "mcm-feminino-claro.svg", "mcm-masculino-azul.svg", "mcm-institucional.svg", "mcm-flat-uma-cor.svg",
                                "mcm-masculino-azul-metalico.svg", "mcm-horizontal-masculino-azul.svg", "mcm-icone-masculino-azul.svg")]
     md += ["", "## Limitações declaradas", "",
-           "- Não é uma cópia literal: um único PNG com efeitos de luz não define a geometria exata de cada curva. O SVG é uma",
-           "  reconstrução fiel da silhueta, com refinamentos óticos explícitos (acima), sujeita à aprovação da cliente.",
-           "- A referência clara enviada pela cliente (`nova-logo-mcm-referencia-clara.png`) é outra geração da mesma ideia, com",
-           "  proporções diferentes; ela orientou as cores do universo claro, não a geometria.",
-           "- O wordmark é traçado da própria referência (não há fonte equivalente licenciada); por isso não existe versão com texto vivo."]
+           "- O wordmark está em curvas no master; não existe versão com texto vivo (não depende de fonte instalada).",
+           "- A referência clara enviada pela cliente (`nova-logo-mcm-referencia-clara.png`) orientou só as cores do universo claro."]
     (AUDIT / "verificacao-svg.md").write_text("\n".join(md) + "\n")
-    print(f"IoU total {iou_total:.3f}; zonas: " + "; ".join(f"{n} {i:.3f}" for n, i, _, _ in linhas))
+    print(f"IoU total {iou_total:.3f} (PNG {iou_png:.3f}); zonas: " + "; ".join(f"{n} {i:.3f}" for n, i, _, _ in linhas))
     print("motores: " + "; ".join(f"{a[:8]}×{b[:8]} {p:.3f}%" for a, b, _, p in concord))
     print(f"SVGs com problemas: {len(falhas)}")
 

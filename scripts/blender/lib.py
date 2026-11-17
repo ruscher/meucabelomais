@@ -169,15 +169,24 @@ def setup_render(width, height, samples=384, exposure=0.0, look="AgX - Medium Hi
     except TypeError:
         pass
     scene.view_settings.exposure = exposure
+    # GPU AMD via HIP (precisa de hip-runtime-amd). Sem GPU, para — CPU só com MCM_ALLOW_CPU=1.
     prefs = bpy.context.preferences.addons["cycles"].preferences
     try:
         prefs.compute_device_type = "HIP"
         prefs.get_devices()
         for device in prefs.devices:
             device.use = device.type == "HIP"
-        cycles.device = "GPU" if any(d.use for d in prefs.devices) else "CPU"
     except Exception:
+        pass
+    gpus = [d.name for d in prefs.devices if d.use]
+    if gpus:
+        cycles.device = "GPU"
+        print(f"MCM_DEVICE GPU {', '.join(gpus)}")
+    elif os.environ.get("MCM_ALLOW_CPU") == "1":
         cycles.device = "CPU"
+        print("MCM_DEVICE CPU (MCM_ALLOW_CPU=1)")
+    else:
+        raise SystemExit("GPU HIP não encontrada — instale hip-runtime-amd ou use MCM_ALLOW_CPU=1")
     return scene
 
 

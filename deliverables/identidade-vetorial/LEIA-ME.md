@@ -1,7 +1,7 @@
 # Kit de identidade — MeuCabeloMais (nova marca MCM)
 
-Todos os arquivos derivam da reconstrução vetorial da referência
-`assets/brand/source/nova-logo-mcm-referencia.png` (SHA-256 `4571d56c…`).
+Todos os arquivos derivam do master vetorial ajustado à mão
+`assets/brand/source/mcm-master-ajustado.svg` (SHA-256 `d90a45d7…`), com a paleta oficial aplicada por papel.
 São paths Bézier reais: sem imagens embutidas, sem fontes, sem links externos.
 
 ## Qual arquivo usar

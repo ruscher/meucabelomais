@@ -46,8 +46,8 @@ export function slides(ctx) {
       <div class="s-stack"><p class="s-lead">A nova arte chegou como imagem. Para virar marca, ela precisa de vetor real, cores exatas, regras e aplicações — e de espaço para dois públicos sem dividir a empresa em duas.</p>
       <ul class="s-list"><li>Uma referência PNG → um kit vetorial completo</li><li>Seis cores oficiais → um sistema de tokens</li><li>Duas atmosferas → uma única marca</li></ul></div></div>${foot(2)}` },
 
-    { titulo: "Da referência ao vetor", cls: "s-claro", html: `<div class="s-grid wide"><img class="s-figure" src="/images/auditoria/nova-logo-comparacao.webp" alt="Referência, vetor, sobreposição e diferenças" width="2030" height="1500">
-      <div class="s-stack"><p class="s-eyebrow">Reconstrução vetorial</p><h2 class="s-h2">93% de coincidência com a referência.</h2><p class="s-lead">Curvas Bézier reais, sem imagem embutida e sem fonte. O mesmo desenho em três motores de renderização.</p><p class="s-note">Fiel, não literal: refinamentos óticos declarados e sujeitos à sua aprovação.</p></div></div>${foot(3)}` },
+    { titulo: "Da referência ao vetor", cls: "s-claro", html: `<div class="s-grid wide"><img class="s-figure" src="/images/auditoria/nova-logo-comparacao.webp" alt="Master ajustado, kit gerado, sobreposição e diferenças" width="2030" height="1500">
+      <div class="s-stack"><p class="s-eyebrow">Master vetorial</p><h2 class="s-h2">Um desenho, ajustado à mão.</h2><p class="s-lead">C, fios e nome redesenhados em curvas Bézier a partir do conceito. Todo o kit sai desse master, ponto a ponto.</p><p class="s-note">Sem imagem embutida e sem fonte. Mesmo resultado em três motores de renderização.</p></div></div>${foot(3)}` },
 
     { titulo: "O monograma e a mecha", cls: "s-azul", html: `<div class="s-grid two center"><img class="s-logo" src="/brand/mcm-monograma-masculino-azul-metalico.svg" alt="Monograma MCM metálico">
       <div class="s-stack"><p class="s-eyebrow">O símbolo</p><h2 class="s-h2">M · C · M, atravessados por um fio.</h2>${SIMBOLO.slice(0, 3).map(([t, d]) => `<p class="s-body"><strong>${t}.</strong> ${d}</p>`).join("")}<p class="s-note">Leitura criativa proposta, não fato histórico.</p></div></div>${foot(4)}` },
@@ -86,7 +86,7 @@ export function slides(ctx) {
       <div class="s-cards">${ENTREGAVEIS.slice(0, 4).map(([t, d]) => `<div><strong>${t}</strong><p>${d}</p></div>`).join("")}</div>${foot(23)}` },
 
     { titulo: "Decisões para a cliente", cls: "s-claro", html: `<div class="s-grid two"><div><p class="s-eyebrow">Para aprovar</p><h2 class="s-h2">O que precisamos de você.</h2></div>
-      <ul class="s-list">${["A reconstrução vetorial representa a nova marca", "Versão Feminino — Claro (ou tom sobre tom)", "Versão Masculino — Azul", "Assinatura institucional em bronze", "Grafia: MeuCabeloMais / Meu Cabelo Mais", "Segmento, oferta e dados reais de contato"].map((t) => `<li>${t}</li>`).join("")}</ul></div>${foot(24)}` },
+      <ul class="s-list">${["O master vetorial representa a nova marca", "Versão Feminino — Claro (ou tom sobre tom)", "Versão Masculino — Azul", "Assinatura institucional em bronze", "Grafia: MeuCabeloMais / Meu Cabelo Mais", "Segmento, oferta e dados reais de contato"].map((t) => `<li>${t}</li>`).join("")}</ul></div>${foot(24)}` },
 
     { titulo: "Próximas etapas", cls: "s-claro", html: `<p class="s-eyebrow">Próximas etapas</p><h2 class="s-h2">Da aprovação à produção.</h2>
       <ol class="s-steps">${PROXIMOS_PASSOS.map(([a, b]) => `<li><strong>${a}</strong><span>${b}</span></li>`).join("")}</ol>${foot(25)}` },

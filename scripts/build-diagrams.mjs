@@ -85,16 +85,16 @@ const write = async (/** @type {string} */ name, /** @type {string} */ svg, /** 
 // 3. Grade construtiva: módulo X/2, eixo central, alinhamentos do monograma e do wordmark.
 {
   const g = X / 2;
-  const vb = [vx - g, vy - g, vw + 2 * g, vh + 2 * g];
+  const vb = [vx - 2 * g, vy - g, vw + 4 * g, vh + 2 * g];
   let linhas = "";
-  for (let x = vx - g; x <= vx + vw + g; x += g) linhas += `<line x1="${x}" y1="${vb[1]}" x2="${x}" y2="${vb[1] + vb[3]}" stroke="${petroleo}" stroke-width=".5" opacity=".14"/>`;
+  for (let x = vx - 2 * g; x <= vx + vw + 2 * g; x += g) linhas += `<line x1="${x}" y1="${vb[1]}" x2="${x}" y2="${vb[1] + vb[3]}" stroke="${petroleo}" stroke-width=".5" opacity=".14"/>`;
   for (let y = vy - g; y <= vy + vh + g; y += g) linhas += `<line x1="${vb[0]}" y1="${y}" x2="${vb[0] + vb[2]}" y2="${y}" stroke="${petroleo}" stroke-width=".5" opacity=".14"/>`;
   const eixo = sup.cx;
   const inner = `${linhas}${body(master)}
   <line x1="${eixo}" y1="${vb[1]}" x2="${eixo}" y2="${vb[1] + vb[3]}" stroke="${GUIA}" stroke-width="1.2" stroke-dasharray="6 5"/>
   ${[monoBox.y0, monoBox.y1, wTop, wBase].map((y) => `<line x1="${vb[0]}" y1="${y}" x2="${vb[0] + vb[2]}" y2="${y}" stroke="${GUIA}" stroke-width=".9"/>`).join("")}
   <text x="${eixo + 8}" y="${vb[1] + 20}" ${LABEL}>EIXO DAS ESTRELAS</text>
-  <text x="${vb[0] + 8}" y="${wBase - 6}" ${LABEL}>LINHA DE BASE</text>`;
+  <text x="${vb[0] + 8}" y="${wBase + 18}" ${LABEL}>LINHA DE BASE</text>`;
   await write("grade", svgDoc(vb, inner));
 }
 

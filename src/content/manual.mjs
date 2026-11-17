@@ -68,10 +68,10 @@ export function manualPages(ctx) {
       <div class="cols-2">${UNIVERSOS.map((u) => { const [m] = escolher(ctx, { universo: /** @type {any} */ (u.esquema) }); return `<div class="stack"><p class="eyebrow">${u.nome}</p>${m ? fig(m.slug) : plate(`/brand/mcm-${u.esquema}.svg`, u.nome, u.nome, u.id === "azul" ? PALETA.petroleo.hex : MARFIM)}<div class="chips" style="display:flex;gap:.4rem">${u.cores.map((c) => `<span style="--c:${c}"></span>`).join("")}</div><p>${u.resumo}</p><p class="note">Materiais: ${u.materiais.join("; ")}.</p></div>`; }).join("")}</div>
       <p class="note">Moodboard composto só com imagens produzidas neste projeto. Referências de navegação e conteúdo (manual.com.br, forhers.com) foram estudadas como padrões abstratos; nenhum layout, texto ou imagem foi copiado.</p>` },
 
-    { id: "referencia-vetor", titulo: "A nova marca: da referência ao vetor", status: "validado", html: `
-      <img class="diagram" src="/images/auditoria/nova-logo-comparacao.webp" alt="Referência PNG, SVG reconstruído, contorno sobreposto e mapa de diferenças" loading="lazy">
-      <div class="cols-2"><div class="stack">${spec([["Método", "Sementes por limiar de luminância, crescimento por vizinhança, potrace por peça; bojo do C por duas elipses ajustadas; fios da mecha (incluindo o fio acobreado) como faixas geométricas; estrelas e filetes por ajuste geométrico."], ["Fidelidade", "IoU de silhueta 0,93 (monograma 0,94; wordmark 0,985). Filetes redesenhados mais finos que o brilho da referência."], ["Motores", "librsvg, Inkscape e Chromium com a mesma cobertura."]])}</div>
-      <div class="stack"><p>A referência é um raster com relevo, brilho e sombra: ela não define cada curva sozinha. O SVG é uma <strong>reconstrução fiel</strong>, não uma cópia literal, e os refinamentos estão declarados.</p><p class="note">Relatório completo: assets/brand/audit/verificacao-svg.md.</p></div></div>` },
+    { id: "referencia-vetor", titulo: "A nova marca: o master vetorial", status: "validado", html: `
+      <img class="diagram" src="/images/auditoria/nova-logo-comparacao.webp" alt="Master ajustado, kit gerado na paleta oficial, contorno sobreposto e mapa de diferenças" loading="lazy">
+      <div class="cols-2"><div class="stack">${spec([["Origem", "Conceito em PNG vetorizado e depois ajustado à mão no Inkscape: bojo do C, os dois fios da mecha e o nome em três palavras, com pingo do “i” redondo."], ["Fonte única", "O master SVG alimenta todas as peças: um script lê as curvas e gera cores, versões, ícones, diagramas e mockups 3D."], ["Fidelidade", "Kit × master: IoU 1,000 em todas as regiões. librsvg, Inkscape e Chromium com a mesma cobertura."]])}</div>
+      <div class="stack"><p>O master é o desenho: <strong>as cores dele não são copiadas</strong>. Cada peça recebe a paleta oficial pelo papel que tem (letra, cobre, fio, estrela, filete). Para ajustar uma curva, edite o master e gere o kit de novo.</p><p class="note">Relatório completo: assets/brand/audit/verificacao-svg.md.</p></div></div>` },
 
     { id: "anatomia", titulo: "Anatomia da marca", status: "validado", html: `
       <img class="diagram" src="/brand/diagramas/anatomia.webp" alt="Anatomia: estrela superior, M esquerdo, C central, mecha com dois fios, M direito, wordmark, filetes e estrela" loading="lazy">
@@ -84,13 +84,13 @@ export function manualPages(ctx) {
 
     { id: "wordmark", titulo: "Wordmark e grafia", status: "pendente", html: `
       ${plate("/brand/mcm-wordmark-masculino-azul.svg", "Wordmark MeuCabeloMais", "Wordmark · azul", PALETA.petroleo.hex, "", "")}
-      <div class="cols-2"><div class="stack"><p>O wordmark foi traçado da própria referência e entregue em curvas. As três palavras ficam unidas visualmente — “Cabelo” ao centro, em cobre — e o espaçamento é parte do desenho.</p>
-      ${spec([["No logotipo", "MeuCabeloMais (unido, M, C e M maiúsculos)"], ["Em textos corridos", "Meu Cabelo Mais (separado) — proposta"], ["Em URLs e @", "meucabelomais (minúsculas)"]])}</div>
+      <div class="cols-2"><div class="stack"><p>O wordmark está desenhado no master e é entregue em curvas. São três palavras com espaço entre elas — “Cabelo” ao centro, em cobre — e o pingo do “i” é redondo. O espaçamento é parte do desenho.</p>
+      ${spec([["No logotipo", "Meu Cabelo Mais (três palavras, M, C e M maiúsculos)"], ["Em textos corridos", "Meu Cabelo Mais (separado) — proposta"], ["Em URLs e @", "meucabelomais (minúsculas)"]])}</div>
       <div class="stack"><p class="eyebrow">Regras</p>${lista(["Não redigitar o nome em outra fonte para substituir o logotipo", "Não alterar o espacejamento entre letras ou palavras", "Não colorir “Meu” e “Mais” em cobre: o cobre é de “Cabelo”", "Wordmark isolado só onde o monograma já aparece por perto"])}</div></div>` },
 
     { id: "grade", titulo: "Grade e proporção", status: "validado", html: `
       <img class="diagram" src="/brand/diagramas/grade.webp" alt="Assinatura vertical sobre grade de módulo X/2, com eixo das estrelas e linhas de alinhamento" loading="lazy">
-      <div class="cols-2"><p>Módulo de construção: <strong>X/2</strong>, sendo X a altura do “M” de “Meu”. As duas estrelas compartilham o mesmo eixo vertical, que é o eixo ótico da assinatura.</p><p class="note">A grade documenta a geometria reconstruída; ela não força o desenho a coincidir com a grade, que serve para posicionar a marca em layouts.</p></div>` },
+      <div class="cols-2"><p>Módulo de construção: <strong>X/2</strong>, sendo X a altura do “M” de “Meu”. As duas estrelas compartilham o mesmo eixo vertical, que é o eixo ótico da assinatura.</p><p class="note">A grade documenta a geometria do master; ela não força o desenho a coincidir com a grade, que serve para posicionar a marca em layouts.</p></div>` },
 
     { id: "protecao", titulo: "Área de proteção", status: "conceito", html: `
       <div class="cols-2"><img class="diagram" src="/brand/diagramas/protecao.webp" alt="Área de proteção de 1 X em volta da assinatura" loading="lazy">
@@ -207,7 +207,7 @@ export function manualPages(ctx) {
       <p class="note">Filetes finos e pontas da mecha são os pontos críticos de produção: validar escala mínima com cada fornecedor.</p>` },
 
     { id: "fornecedores", titulo: "Limitações, segurança e fornecedores", status: "pendente", html: `
-      <div class="cols-2"><div class="stack"><p class="eyebrow">Limitações conhecidas</p>${lista(["A reconstrução não é cópia literal de um PNG com efeitos", "Gradiente metálico não existe em produção física: usar foil ou pintura", "Cores impressas variam com papel, tinta e luz", "Mockups não substituem arte-final com medidas"])}</div>
+      <div class="cols-2"><div class="stack"><p class="eyebrow">Limitações conhecidas</p>${lista(["Qualquer ajuste de curva entra pelo master SVG, nunca nas variantes", "Gradiente metálico não existe em produção física: usar foil ou pintura", "Cores impressas variam com papel, tinta e luz", "Mockups não substituem arte-final com medidas"])}</div>
       <div class="stack"><p class="eyebrow">Ao contratar fornecedores</p>${lista(["Enviar PDF vetorial + este manual", "Exigir prova física ou virtual antes do lote", "Registrar Pantone/foil escolhidos após a prova", "Arquivar a arte-final aprovada com data"])}</div></div>` },
 
     { id: "arquivos", titulo: "Arquivos finais e handoff", status: "validado", html: `

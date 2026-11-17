@@ -39,7 +39,7 @@ export const ESSENCIA = {
 /** Leitura do símbolo — interpretação criativa proposta, não fato histórico. */
 export const SIMBOLO = [
   ["M · C · M", "As iniciais formam um monograma simétrico: dois Ms serifados de alto contraste emolduram o C central, que pertence a “Cabelo”."],
-  ["A mecha", "Um fio em movimento cruza o C e sobe para a direita. É o gesto da marca: fluidez, cuidado e direção para cima, sem desenhar um rosto ou um corpo."],
+  ["A mecha", "Dois fios em movimento cruzam o C e sobem para a direita. É o gesto da marca: fluidez, cuidado e direção para cima, sem desenhar um rosto ou um corpo."],
   ["A estrela", "O brilho de quatro pontas marca o ápice. Abaixo do nome, a segunda estrela entre filetes fecha a composição como um selo."],
   ["Cobre e luz", "O C e “Cabelo” levam o tom acobreado; as letras de apoio ficam em champagne (azul) ou petróleo (claro). O metal muda de leitura, não de forma."]
 ];
@@ -118,7 +118,7 @@ export const CORES = Object.values(PALETA).map((t) => ({
 export { DERIVADOS, ESQUEMAS };
 
 export const TIPOGRAFIA = [
-  { familia: "Wordmark MeuCabeloMais", uso: "Desenho próprio reconstruído da referência e entregue em curvas. Não é uma fonte: nunca redigitar o nome em outra tipografia para substituir o logotipo.", licenca: "Arte da marca" },
+  { familia: "Wordmark MeuCabeloMais", uso: "Desenho próprio, ajustado no master e entregue em curvas. Não é uma fonte: nunca redigitar o nome em outra tipografia para substituir o logotipo.", licenca: "Arte da marca" },
   { familia: "Bodoni Moda", uso: "Títulos, citações e números de destaque. Didone de alto contraste, em diálogo com as serifas do monograma.", licenca: "SIL OFL 1.1" },
   { familia: "Lato", uso: "Texto corrido, interface, legendas e rótulos em caixa alta com espacejamento.", licenca: "SIL OFL 1.1" }
 ];
@@ -126,12 +126,12 @@ export const TIPOGRAFIA = [
 /** Itens de decisão: o que a cliente aprova, valida ou informa. [título, status, descrição] */
 export const DECISOES = [
   { grupo: "Aprovar", itens: [
-    ["Reconstrução vetorial da nova marca", "pendente", "Conferir a comparação com a referência (IoU 0,93) e os refinamentos: mecha lisa, sulcos entre fios, estrelas e filetes geométricos."],
+    ["Master vetorial da nova marca", "pendente", "Conferir o desenho ajustado à mão: C, dois fios da mecha, nome em três palavras (Meu Cabelo Mais) com pingo do “i” redondo."],
     ["Versão Feminino — Claro", "pendente", "Petróleo + terracota sobre marfim, a partir da versão clara enviada. Alternativa: tom sobre tom (terracota e bronze)."],
     ["Versão Masculino — Azul", "pendente", "Champagne + bronze sobre azul-petróleo."],
     ["Assinatura institucional em bronze", "pendente", "Mesma peça sobre champagne e sobre petróleo."],
     ["Assinatura horizontal e símbolo reduzido", "pendente", "Derivações para testeiras, cabeçalhos, favicon e avatar."],
-    ["Grafia do nome", "pendente", "“MeuCabeloMais” no logotipo; “Meu Cabelo Mais” em textos corridos e documentos — confirmar."],
+    ["Grafia do nome", "pendente", "O logotipo agora escreve “Meu Cabelo Mais” em três palavras. Confirmar se textos, domínio e @ seguem “Meu Cabelo Mais” ou “MeuCabeloMais”."],
     ["Tipografia de apoio", "pendente", "Bodoni Moda (títulos) e Lato (texto), ambas OFL, hospedadas localmente."],
     ["Tagline", "pendente", "Escolher uma entre as propostas ou seguir sem tagline."]
   ] },
@@ -166,7 +166,7 @@ export const ENTREGAVEIS = [
 ];
 
 export const PROXIMOS_PASSOS = [
-  ["Aprovar a reconstrução", "Vetor, versões clara e azul, institucional e grafia."],
+  ["Aprovar o master vetorial", "Vetor, versões clara e azul, institucional e grafia."],
   ["Discovery comercial", "Segmento, público, oferta e diferenciais."],
   ["Dados reais", "Contatos, equipe, endereço e textos legais."],
   ["Fornecedores e provas", "Orçamentos, amostras físicas e provas de cor."],

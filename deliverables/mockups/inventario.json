@@ -13,7 +13,7 @@
       "origem": "Imagem-base gerada por IA, sem marca nem texto (no universo claro, recolorida para a paleta). Letras 3D renderizadas a partir do SVG e aplicadas por composição.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Letras-caixa: laca acetinada petróleo (#244050) e bronze escovado; monograma 40 mm e wordmark 15 mm de espessura; medidas, fixação e licenças a validar.",
-      "sha256": "25bc0ce6620908e6561dd89e29f279fcff2e02e59e880587af14b5d9df37ca9c"
+      "sha256": "7d1969dc9b1d51b31f4e052f122284f8a7895a7911f691b0e4e48baf48e0a777"
     },
     {
       "arquivo": "a02-letreiro-pedra-clara.jpg",
@@ -26,7 +26,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Ms e “Meu”/“Mais” em laca petróleo; C, “Cabelo” e estrela em bronze escovado; mecha em nude metálico; afastadores de 40 mm.",
-      "sha256": "924b265a11b3ef995b640dba2b6353399b04daceb8e7973704ff1499c7956d26"
+      "sha256": "06adb8703bd96fb1520ee8ea6e6892e4eac1bfade0192ddf9ee0ebc8e28a71a2"
     },
     {
       "arquivo": "a03-recepcao-clara.jpg",
@@ -39,7 +39,7 @@
       "origem": "Imagem-base gerada por IA, sem marca nem texto (no universo claro, recolorida para a paleta). Letras 3D renderizadas a partir do SVG e aplicadas por composição.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Monograma de 90 cm em laca petróleo, bronze e nude metálico; parede em acabamento mineral nude; iluminação de sanca 3000 K.",
-      "sha256": "17fcd55ec5ae0392363421652ba635334220653c3910ff6437a58ec409de38ec"
+      "sha256": "91f5f3139de3f839efd5f970cce887a45d54bf1deb156b3e760a46786cb4a4e8"
     },
     {
       "arquivo": "a04-balcao-recepcao-claro.jpg",
@@ -52,7 +52,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Monograma em metal; tampo e painéis ilustrativos; medidas e marcenaria a definir com o projeto de interiores.",
-      "sha256": "bf5e3180bee1e746bf2e4cdf03d2648ab53ad8286793ea52d92017a80f094ec2"
+      "sha256": "77c83c46776f597cb9e92fb74e750b0e1d92dd934db22307be7eddd7e00e7ee2"
     },
     {
       "arquivo": "a05-cartao-de-visita-claro.jpg",
@@ -65,7 +65,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "90 × 50 mm, papel algodão 600 g/m²; hot stamping e impressão em tons da paleta; dados de contato são placeholders.",
-      "sha256": "fb593c3805f184fc67115c50f21135398f47d441ad43c0e04add723c46d4b5c4"
+      "sha256": "a543be7170215dcab77a6b41f05eeb03c6703008d963f567ec2a3b1f7d4788af"
     },
     {
       "arquivo": "a06-papel-timbrado-claro.jpg",
@@ -78,7 +78,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "A4, papel offset 120 g/m²; impressão digital ou offset; texto de exemplo (lorem ipsum).",
-      "sha256": "a11c6688a24fcbab96f6c204e68b8c2c1a1971c276292a482e55a1a2db065b1f"
+      "sha256": "89cd87ad9c6b0e82b9112f2d2f6d3471d3b5f801b00580aa7163c47170c45974"
     },
     {
       "arquivo": "a07-envelope-claro.jpg",
@@ -91,7 +91,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "DL 220 × 110 mm, papel 120 g/m²; dados do remetente a confirmar.",
-      "sha256": "b1dd229857ce0fc03d6e9d3eef79be58643bde13127488f826ce2fef8ef3c72f"
+      "sha256": "eb136dce070573cd88f718df57d6dc8ff8796bf424c102f4703fb6e210d2f2ce"
     },
     {
       "arquivo": "a08-sacola-clara.jpg",
@@ -104,7 +104,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Papel 210 g/m² laminado fosco; hot stamping bronze; fita gorgorão; formato e fornecedor a definir.",
-      "sha256": "497d27ea101dff46d9cfbf4152abab6f620301d1272fa4af2bf457f5b1748461"
+      "sha256": "e3d3dd429aea6a97dfb4fca44cf9b182b173a2f62efb4779f9a89b8b700c984b"
     },
     {
       "arquivo": "a09-caixa-rigida-clara.jpg",
@@ -117,7 +117,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Papelão rígido revestido; hot stamping bronze; dimensões a definir.",
-      "sha256": "2165e094c6bd2e4cac829f9bd15115a8210d26e21aba9032b78c8fe7d291ec70"
+      "sha256": "a5d3f5efc05d5dec4d3b5a6741dce1917aacb6fe4cabeef0dc88a5f033270541"
     },
     {
       "arquivo": "a10-frasco-claro.jpg",
@@ -130,7 +130,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Embalagem ilustrativa: nenhum produto, fórmula ou claim existe; rótulo final depende de regulação.",
-      "sha256": "edfd9ea928855dd4dfc2bb5b0cd1071712a15787b7e007e5f63b30d20f1f2792"
+      "sha256": "42e92c1a54ec7da1d852504eac6b364a1683ff2c26c7dc3e05669b017b29cb81"
     },
     {
       "arquivo": "a11-etiqueta-clara.jpg",
@@ -143,7 +143,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Adesivo couché com hot stamping; diâmetro e acabamento a definir.",
-      "sha256": "5f28f1e9f8530a73f267db0b57504f4525ca251d02f2c1af97998ce9112e2f40"
+      "sha256": "13bf29103dbfd7ed549a71696e9684a73492f1022f49a1aaa5b543995f3474bb"
     },
     {
       "arquivo": "a12-necessaire-clara.jpg",
@@ -156,7 +156,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Tecido e bordado a definir com fornecedor; monograma ≥ 25 mm de altura.",
-      "sha256": "b0b2c517ee47b9d1022d8bb66c20491f28e6ee5da96b83d95b686f747c76726a"
+      "sha256": "2580039da45103ea3928d76bbcd999dd18bde014bd93baa3103cf63a1836dcbf"
     },
     {
       "arquivo": "a13-uniforme-claro.jpg",
@@ -169,7 +169,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Sarja ou linho; bordado em linha terracota; modelagem e tamanhos a definir.",
-      "sha256": "bbf3f1a016d322c1d993239a588383e82655bb1a634683ec72b96d913059cf81"
+      "sha256": "fe04608ec59fbe103dffc1f702b06ea433a545399c062bf3bd592c11c031644d"
     },
     {
       "arquivo": "a14-post-claro.jpg",
@@ -182,7 +182,7 @@
       "origem": "Peça gráfica composta em HTML com os vetores, as fontes OFL e a paleta oficial do projeto.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Arquivo digital; fotografia editorial gerada por IA apenas como referência de direção de arte.",
-      "sha256": "85aef8503ebcabb356cf4aaf926041a26662e6865194ef4175361d9962e07c79"
+      "sha256": "7f4a1241e291747a15d2a4b1fdf3062a663eb1b8b65842330c14c7b645755fbb"
     },
     {
       "arquivo": "a15-story-claro.jpg",
@@ -195,7 +195,7 @@
       "origem": "Peça gráfica composta em HTML com os vetores, as fontes OFL e a paleta oficial do projeto.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Arquivo digital; texto conceitual, sem alegações.",
-      "sha256": "4c6129f80b36dd1546d018dec5efec9ebef48789bc5ea34b968a8260f89d76d6"
+      "sha256": "1f3247b1ddff1e315e7be91034746fec63f8b1fc4875c97fb5cc45dc91f41d91"
     },
     {
       "arquivo": "a16-smartphone-claro.jpg",
@@ -208,7 +208,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Tela capturada do protótipo do projeto; dispositivo ilustrativo.",
-      "sha256": "31350b1c0bd8d9f866e6423c65bb467bd5caf5f9207db496acf4de87caf80cc1"
+      "sha256": "d44697870de771ae33cbca93d8b9ee9991b62cd70ed122b658599093e7c430a0"
     },
     {
       "arquivo": "b01-fachada-azul.jpg",
@@ -221,7 +221,7 @@
       "origem": "Imagem-base gerada por IA, sem marca nem texto (no universo claro, recolorida para a paleta). Letras 3D renderizadas a partir do SVG e aplicadas por composição.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Letras-caixa em metal champagne e bronze escovado; espessuras 40/15 mm; medidas e licenças a validar.",
-      "sha256": "7c0f6bbfb64d0db41b954b7c1936ef937c8fbee67cacd3a82eedfe4ed59930a7"
+      "sha256": "fd08eb602101f8bc1c2ad5cecff65a13ed5ab3ff00f7d5e00b1da32a1eb5bcaf"
     },
     {
       "arquivo": "b02-letreiro-azul-dia.jpg",
@@ -234,7 +234,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Ms e “Meu”/“Mais” em metal champagne; C, “Cabelo” e estrela em bronze; mecha nude metálico; afastadores de 40 mm.",
-      "sha256": "8048769e22b37581865c60edeabf5ff9d47039847682309f9660c187441aba1f"
+      "sha256": "b04b8b79fb9aac2592ffe69e463ab3a3427062f354019244095d58b6620674f4"
     },
     {
       "arquivo": "b03-letreiro-noturno.jpg",
@@ -247,7 +247,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "LED 3000 K atrás das letras; potência, fonte e aprovação municipal a definir.",
-      "sha256": "aff78b8795524d328e3575bf2691164457e8d2cca3494436a798f40f7cbe4bd4"
+      "sha256": "5ece147ebdd171d9e0d9f312f49463b4b03630cbe238e7864cc8f8549f97e8e3"
     },
     {
       "arquivo": "b04-recepcao-azul.jpg",
@@ -260,7 +260,7 @@
       "origem": "Imagem-base gerada por IA, sem marca nem texto (no universo claro, recolorida para a paleta). Letras 3D renderizadas a partir do SVG e aplicadas por composição.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Monograma de 90 cm em metal champagne, bronze e nude; parede em acabamento mineral azul-petróleo.",
-      "sha256": "9edfae18364570d3655806b700e6f3359ad8b8149ef734b6bb493c8a5d64c815"
+      "sha256": "f2ba7d51922c3ace59859f25c4af1143398ee8741b6f259c9b75823654f66678"
     },
     {
       "arquivo": "b05-balcao-recepcao-azul.jpg",
@@ -273,7 +273,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Medidas e marcenaria a definir com o projeto de interiores.",
-      "sha256": "e0297bbd36189cd4e7777ef91997f9cd64541b57171ef4d8fe21dc8a2b2b0a71"
+      "sha256": "a543f7575e566f685a559c4ec8e720bb42be04e14dbddc6b2ad792d4b12b0539"
     },
     {
       "arquivo": "b06-cartao-de-visita-azul.jpg",
@@ -286,7 +286,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "90 × 50 mm, papel tingido na massa 600 g/m²; dados de contato são placeholders.",
-      "sha256": "a51cf3b7b6aeec831e36ffc2ef0de47b98e8c18405663e3ed585a7c096eec206"
+      "sha256": "297b7817db26fcf722c40c417613f2af8a828aae4654547f9b9eab30ed19c56b"
     },
     {
       "arquivo": "b07-conjunto-papelaria-azul.jpg",
@@ -299,7 +299,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Gramaturas e acabamentos conforme cada peça; textos de exemplo.",
-      "sha256": "bc831dc1d50a1935d85114c7b58a0b629280ba802aad6e6946d3158063a8cd4f"
+      "sha256": "5ef66b23f37adb5dc0f327753c67d76e823d7080a946e006f8b7ecb3a388c445"
     },
     {
       "arquivo": "b08-caixa-rigida-azul.jpg",
@@ -312,7 +312,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Papelão rígido revestido; hot stamping champagne; dimensões a definir.",
-      "sha256": "fb855fdbf595b1b2b36947c9895c30fdb5bdf5e71935246e0b1840d62ec672e6"
+      "sha256": "d76cd7d659c893911e63b031d11c7fbafde2100eefd81c3e69aa8f77208ba8db"
     },
     {
       "arquivo": "b09-frasco-azul.jpg",
@@ -325,7 +325,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Embalagem ilustrativa: nenhum produto ou claim existe.",
-      "sha256": "451083ff21c70add59e5f6da8ef6f66dc864cf739ebab0c8c10576ae8e94a47c"
+      "sha256": "72a16752608dbb4e93affd7767d4560ec6c96a975aff2834fdad56a507ac5c16"
     },
     {
       "arquivo": "b10-sacola-azul.jpg",
@@ -338,7 +338,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Papel 210 g/m² laminado fosco; fita gorgorão; fornecedor a definir.",
-      "sha256": "8bea31789e2d5f7218dd41d802c13cb2c3182c4d98f327f5259b425309fd5a47"
+      "sha256": "fd399505d5155b54b716167ab55eb34d3ce4526009fb32ae88013188aca12296"
     },
     {
       "arquivo": "b11-uniforme-azul.jpg",
@@ -351,7 +351,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Sarja; bordado em linha champagne; modelagem e tamanhos a definir.",
-      "sha256": "b60f39e65b00534f65d73a36cdc87e8d2d7febe44abd931a3456e8bc33438d39"
+      "sha256": "c878b276727a65f1696961c422e580a44f1d674af9f67e3bc9288c3695141cfc"
     },
     {
       "arquivo": "b12-sinalizacao-interna-azul.jpg",
@@ -364,7 +364,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Chapa metálica e vinil recortado; textos e rotas a definir; acessibilidade (NBR 9050) a verificar.",
-      "sha256": "2d272b1b6454a3b7067f6fe3a659d8b714aa9f5f7b10be8131dc7755021e5908"
+      "sha256": "507542af0b78132f6011904fca0c23e95395439eeb3b94a972b7cf0de69901d6"
     },
     {
       "arquivo": "b13-post-azul.jpg",
@@ -377,7 +377,7 @@
       "origem": "Peça gráfica composta em HTML com os vetores, as fontes OFL e a paleta oficial do projeto.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Arquivo digital; texto conceitual.",
-      "sha256": "52ec3deb765ca8f2168854c0a197b82c67cf642fa01061de5a2337654880505b"
+      "sha256": "40e2d1155b46579b9489aa4819d6b82a6d965dd1e695b702b29e5dddbecc7f6d"
     },
     {
       "arquivo": "b14-story-azul.jpg",
@@ -390,7 +390,7 @@
       "origem": "Peça gráfica composta em HTML com os vetores, as fontes OFL e a paleta oficial do projeto.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Arquivo digital; texto conceitual.",
-      "sha256": "793ac398e4ca7fa82b113a6ee7c1ae3690b85a34c0ea5d564bd1f9ab90fe0395"
+      "sha256": "56d321b0801c0b6479cfe31e6e09517a29bae7926e358bfcc121f10050b72b47"
     },
     {
       "arquivo": "b15-notebook-azul.jpg",
@@ -403,7 +403,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Tela capturada do protótipo do projeto; dispositivo ilustrativo.",
-      "sha256": "e60b8259d901e5155f795f848dfe418ccebbf7f6b734fa812bd662492d92a4c1"
+      "sha256": "631c833d8b43d62728b5c757dded3e7a3c2c4aa05462f161ec8f680b02497774"
     },
     {
       "arquivo": "b16-cracha-azul.jpg",
@@ -416,7 +416,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Chapa metálica gravada; fixação magnética; dados de pessoas não definidos.",
-      "sha256": "bd0a92e6cda750b80dd8398e85dbfdaedbbc0fdd9fed59831649a608c59b1f16"
+      "sha256": "0f61637929fa63d493ba34ff73b6d5624e9add34723f3104856def0056ec4474"
     },
     {
       "arquivo": "c03-cartao-agendamento.jpg",
@@ -429,7 +429,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Papel 350 g/m²; campos de data e horário em branco.",
-      "sha256": "eb0e468f95fa4aeb104932189aa873a609d0672639b57b45aa323e1f00b6d470"
+      "sha256": "771e6cbc87329b778ede8d259309082eb1ae240ff7f8f9a063c464d0efc0067c"
     },
     {
       "arquivo": "c04-conjunto-papelaria-institucional.jpg",
@@ -442,7 +442,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Gramaturas e acabamentos conforme cada peça.",
-      "sha256": "6e967658a1cd964915943aab5303aa9dae9c2f7c5d807b358cc40ba3bbf7e83a"
+      "sha256": "d3f160e3ca981d5df76a99c8bee8e3ee3ed4074429412f38c1eebc3731d44327"
     },
     {
       "arquivo": "c05-placa-de-porta.jpg",
@@ -455,7 +455,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Chapa metálica escovada; medidas e fixação a definir.",
-      "sha256": "909b6ec46bc4d237a82a9daac0a522ed8a5111e838c3da7d6727e8eae0a29093"
+      "sha256": "686ed9fc64202204c8e884e17904d7eb4142cab96937ab828b48e7df05d2f3c6"
     },
     {
       "arquivo": "c06-vidro-jateado.jpg",
@@ -468,7 +468,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Vinil jateado recortado; altura de instalação a definir.",
-      "sha256": "b4d37c405bba017f679a07cc6facc83775ef50fd606ecbe214a7115915b0fa82"
+      "sha256": "a4f0609ac504275ca4d3a5e49f03ad4b150de436bc48e903df93cc98f99a07a4"
     },
     {
       "arquivo": "c07-pasta-institucional.jpg",
@@ -481,7 +481,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Papel 350 g/m² com faca especial; verniz localizado.",
-      "sha256": "117f9ebedabf4584b86c96e0e5c0d617c075c3ff83f23a70eb7c197d4fda628a"
+      "sha256": "9ce073443eead3a179c60497191dc6a48d04ea2300ecf50a3b533d0d15c1ec82"
     },
     {
       "arquivo": "c08-mesa-de-boas-vindas.jpg",
@@ -494,7 +494,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Cartão em tenda com hot stamping; mobiliário ilustrativo.",
-      "sha256": "2f2b97845bc3ef5eb269a876a07915eef9da3618c1e7928dbbae1d8cd2e88994"
+      "sha256": "d2945ba90e9e50b961936547852a77dc8367ef60aac0f29862b503efbed131c2"
     },
     {
       "arquivo": "c09-cracha-institucional.jpg",
@@ -507,7 +507,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Chapa metálica gravada; dados de pessoas não definidos.",
-      "sha256": "295ca20a047a66573d32689584fd1372f8542539c37da88f9a022722a89e83fc"
+      "sha256": "cbc5326eb60a0d72f40a5ff1591b66397e8e57b7b71aff68b3cd87ca7172c455"
     },
     {
       "arquivo": "c10-assinatura-email.jpg",
@@ -520,7 +520,7 @@
       "origem": "Peça gráfica composta em HTML com os vetores, as fontes OFL e a paleta oficial do projeto.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "HTML de e-mail a ser testado nos clientes de e-mail da cliente.",
-      "sha256": "dc31783c1d933e99b76422ff6847296e431af7bc85ccd3f9b8ab9e1043e3331f"
+      "sha256": "b5225e6711e29c610b4f9aee6e2adbf931c8ba5ae9b57171ce21c2afc66c08f9"
     },
     {
       "arquivo": "c11-carrossel.jpg",
@@ -533,7 +533,7 @@
       "origem": "Peça gráfica composta em HTML com os vetores, as fontes OFL e a paleta oficial do projeto.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Arquivo digital; textos conceituais.",
-      "sha256": "d1147d2c630c201c166846c19b909a62bf21144727bafde43346338241a57142"
+      "sha256": "49631588c0c7e06ae54300951278648de4a3f45bd4014de886d578786d86e3cd"
     },
     {
       "arquivo": "c12-kit-presente-aberto.jpg",
@@ -546,7 +546,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Itens internos ilustrativos; nenhum produto definido.",
-      "sha256": "c96ae566899ad63d138f9dce2c9adb42ae31ff890463bd6efb71487bd32ee76c"
+      "sha256": "6e4d7481ac73b81a98e3ee49c2a1f2f339433d0f9219750ca3b89307ca70bb7b"
     },
     {
       "arquivo": "c13-bordado-macro.jpg",
@@ -559,7 +559,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Bordado plano; monograma ≥ 25 mm; arquivo de pontos a digitalizar com o fornecedor.",
-      "sha256": "29cba4dd5ae9d05fef65b7aefd5857a9e3caac0bd7769b757176bc759cfc0184"
+      "sha256": "f4f353162f7fdc3261f81e0512386c57a133c8954f0f8813c297520863cdc42b"
     },
     {
       "arquivo": "c14-fita-personalizada.jpg",
@@ -572,7 +572,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Fita de cetim ou gorgorão com impressão; largura a definir.",
-      "sha256": "9ef52edc1daccaa9fbb33a755c84bb5187f87cdccd62c062638b6cf325896aca"
+      "sha256": "2062c11e81b585fd636d330593180dd014944c210968f22a6cc6047018656477"
     },
     {
       "arquivo": "c15-cartao-agradecimento.jpg",
@@ -585,7 +585,7 @@
       "origem": "Render 3D original (Blender/Cycles). Logotipo importado dos vetores da nova marca MCM — nenhuma IA desenhou a marca.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Papel algodão; hot stamping; texto final a aprovar.",
-      "sha256": "85959f256c54567442d816c19e6caef1e657cac5d7786108bab4b12a7c3d2c13"
+      "sha256": "60ba01266f9d5dd65d2481a20fd71ccfa4fd3081837e3451d11ae5ef63517025"
     },
     {
       "arquivo": "c01-dupla-fachada.jpg",
@@ -598,7 +598,7 @@
       "origem": "Painel comparativo montado com renders deste catálogo: a mesma peça nos dois universos.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Painel de apresentação; cada peça segue a especificação do item correspondente.",
-      "sha256": "33a7ef8d611ec0a643291e930ea10ec0b30b4766e616a942cc7d16a355b46f68"
+      "sha256": "43b132251dd64d31b4a10d7535959921eadf55a50af1c3b0166b8ca5dabb0aca"
     },
     {
       "arquivo": "c02-grade-aplicacoes.jpg",
@@ -611,7 +611,7 @@
       "origem": "Painel comparativo montado com renders deste catálogo: a mesma peça nos dois universos.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Painel de apresentação; cada peça segue a especificação do item correspondente.",
-      "sha256": "8b8a0474f420c93ab46c522b5b5a09f724e5aa5249c36137a2bc5edf01aa2cee"
+      "sha256": "c85bf4beb364b01823e31d54b22ee6bafa0124f162d3a78a64bd767a23c41c28"
     },
     {
       "arquivo": "c16-landing-dispositivos.jpg",
@@ -624,7 +624,7 @@
       "origem": "Painel comparativo montado com renders deste catálogo: a mesma peça nos dois universos.",
       "situacao": "Conceito — simulação de aplicação, não arte-final de produção",
       "producao": "Painel de apresentação; cada peça segue a especificação do item correspondente.",
-      "sha256": "bef392da2f9f20b094f83658ec60ca9187d93f1249b1b7e617b3c07702558429"
+      "sha256": "88f9dd5d5f70dac10daef88061c901282a5e9dbb0d1d844c8de39e8f301861ce"
     }
   ]
 }
